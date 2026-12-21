@@ -24,7 +24,13 @@ export type Doodle = { at?: number } & (
   | { kind: "circle"; cx: number; cy: number; rx: number; ry: number }
   | { kind: "underline"; y: number; x0: number; x1: number }
   | { kind: "waves"; x: number; y: number }
-  | { kind: "timeline"; y: number; from: string; to: string; mid: string; cross?: boolean }
+  | { kind: "timeline"; y: number; from: string; to: string; mid: string; cross?: boolean; travel?: [number, number] }
+  // étiquette collée : papier, tampon rouge ou pastille rouge
+  | { kind: "sticker"; x: number; y: number; text: string; style?: "paper" | "stamp" | "red"; rotate?: number; size?: number }
+  // ligne de découpe pointillée qui traverse le sujet
+  | { kind: "cutline"; y: number; x0: number; x1: number }
+  // obélisque dessiné (repère de hauteur)
+  | { kind: "obelisk"; x: number; bottom: number; height: number }
 );
 
 // Illustrations qui expliquent le propos.
@@ -49,7 +55,17 @@ export type Illus =
       refFrom: number;
     }
   | { kind: "stack"; top: number; every: number; photos: { src: string; date: string }[] }
-  | { kind: "morse"; top: number; word: string; plain: string; translation: string };
+  | { kind: "morse"; top: number; word: string; plain: string; translation: string; sound?: string }
+  | {
+      kind: "frontmap"; // carte régionale posée en feuille : villes, poussée, barrage
+      at: number;
+      top: number;
+      height: number;
+      center: [number, number];
+      zoom: number; // px par degré environ
+      cities: { name: string; at: [number, number] }[];
+      push: { from: [number, number]; to: [number, number]; label: string };
+    };
 
 // Apparitions, au choix par scène pour éviter la répétition.
 export type TitleIn = "letters" | "stamp" | "type" | "wipe";
@@ -75,7 +91,7 @@ export type CollageScene = {
   band?: Band;
   cut?: Cutout;
   doodles?: Doodle[];
-  illus?: Illus;
+  illus?: Illus | Illus[];
   credit?: string;
 };
 

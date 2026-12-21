@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Easing, Img, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, Easing, Img, interpolate, random, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Arrow, draw, roughPath, Waves } from "./hand";
 import { BandIn, CollageScene, CutIn, Doodle, TitleIn } from "./types";
 import { body, display, EASE_OUT, Theme } from "./theme";
@@ -8,6 +8,13 @@ import { Grain } from "./ui";
 
 const ease = Easing.bezier(...EASE_OUT);
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+
+// Bruitage ponctuel, calé sur l'image où l'élément arrive.
+export const Sfx: React.FC<{ at: number; name: string; volume?: number }> = ({ at, name, volume = 0.5 }) => (
+  <Sequence from={Math.max(0, Math.round(at))} layout="none">
+    <Audio src={staticFile(`sfx/${name}.wav`)} volume={volume} />
+  </Sequence>
+);
 
 // Palette des deux modes : le sombre reprend la charte (#0E100F, crème #FFFCE1).
 export const MODES = {
@@ -168,6 +175,8 @@ const BigTitle: React.FC<{ scene: CollageScene; color: string; accent: string }>
   return (
     <div style={{ position: "absolute", left: 0, right: 0, top: scene.bigTop ?? 250, transform: `translateY(${y}px)`, textAlign: "center" }}>
       {body}
+      {mode === "stamp" ? <Sfx at={(scene.bigDelay ?? 0) + 6} name="mouse-click" volume={0.7} /> : null}
+      {mode === "wipe" ? <Sfx at={(scene.bigDelay ?? 0) + 2} name="whoosh" volume={0.35} /> : null}
     </div>
   );
 };
@@ -200,6 +209,7 @@ const TornBand: React.FC<{ scene: CollageScene; edge: string }> = ({ scene, edge
   const seed = band.src;
   return (
     <div style={{ position: "absolute", left: -40, right: -40, top: band.top, height: band.height, transform, clipPath: clip, opacity }}>
+      <Sfx at={mode === "slap" ? 3 : 0} name="page-turn" volume={0.55} />
       <div style={{ position: "absolute", inset: -22, backgroundColor: edge, clipPath: torn(`${seed}e`, 2.6), filter: "drop-shadow(0 18px 30px rgba(0,0,0,.35))" }} />
       <div style={{ position: "absolute", inset: 0, clipPath: torn(seed, 2.2), overflow: "hidden", backgroundColor: "#111" }}>
         <Img
@@ -271,6 +281,7 @@ const Cut: React.FC<{ scene: CollageScene }> = ({ scene }) => {
         clipPath: clip,
       }}
     >
+      {mode === "reveal" ? null : <Sfx at={4} name="whoosh" volume={0.4} />}
       <Img
         src={staticFile(cut.src)}
         style={{
@@ -292,11 +303,101 @@ const Line: React.FC<{ d: string; p: number; color: string; w: number }> = ({ d,
   <path d={d} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - p} stroke={color} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" fill="none" />
 );
 
+// Un point qui parcourt la frise ; s'il y a des nombres aux extrémités, il les compte.
+const Traveller: React.FC<{ d: Extract<Doodle, { kind: "timeline" }>; x0: number; x1: number; y: number; color: string; ink: string }> = ({ d, x0, x1, y, color, ink }) => {
+  const frame = useCurrentFrame();
+  const [a, b] = d.travel!;
+  const p = interpolate(frame, [a, b], [0, 1], { ...clamp, easing: Easing.inOut(Easing.sin) });
+  if (frame < a) return null;
+  const x = x0 + (x1 - x0) * p;
+  const from = parseInt(d.from, 10);
+  const to = parseInt(d.to, 10);
+  const label = Number.isNaN(from) || Number.isNaN(to) ? null : String(Math.round(from + (to - from) * p));
+  return (
+    <>
+      <div style={{ position: "absolute", left: x - 20, top: y - 20, width: 40, height: 40, borderRadius: 20, backgroundColor: color, boxShadow: `0 0 0 10px ${color}33` }} />
+      {label ? (
+        <div style={{ position: "absolute", left: x - 120, width: 240, top: y + 120, textAlign: "center", fontFamily: display, fontWeight: 600, fontSize: 64, color }}>{label}</div>
+      ) : null}
+    </>
+  );
+};
+
+// Étiquette collée par-dessus le collage.
+const Sticker: React.FC<{ d: Extract<Doodle, { kind: "sticker" }>; theme: Theme; start: number }> = ({ d, theme, start }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const s = spring({ frame: frame - start, fps, config: { damping: 12, mass: 0.5, stiffness: 190 } });
+  if (frame < start) return null;
+  const style = d.style ?? "paper";
+  const size = d.size ?? 44;
+  const look: React.CSSProperties =
+    style === "stamp"
+      ? { border: `6px solid ${theme.accent}`, color: theme.accent, backgroundColor: "rgba(255,255,255,.06)", textTransform: "uppercase", letterSpacing: 1 }
+      : style === "red"
+        ? { backgroundColor: theme.accent, color: "#fff" }
+        : { backgroundColor: "#FFFCE1", color: "#171717", boxShadow: "0 10px 24px rgba(0,0,0,.3)", clipPath: torn(`st${d.text}`, 4, 10) };
+  return (
+    <>
+      <div
+        style={{
+          position: "absolute",
+          left: d.x,
+          top: d.y,
+          padding: style === "paper" ? "18px 30px 22px" : "8px 22px 12px",
+          borderRadius: style === "paper" ? 0 : 14,
+          fontFamily: display,
+          fontWeight: 600,
+          fontSize: size,
+          letterSpacing: -size * 0.02,
+          whiteSpace: "pre",
+          transform: `rotate(${(d.rotate ?? -3) + (1 - s) * 12}deg) scale(${1.5 - 0.5 * s})`,
+          opacity: Math.min(1, s * 3),
+          ...look,
+        }}
+      >
+        {d.text}
+      </div>
+      <Sfx at={start} name={style === "stamp" ? "mouse-click" : "page-turn"} volume={style === "stamp" ? 0.7 : 0.45} />
+    </>
+  );
+};
+
 const DoodleView: React.FC<{ d: Doodle; theme: Theme; ink: string; i: number }> = ({ d, theme, ink, i }) => {
   const frame = useCurrentFrame();
   const start = d.at ?? 16 + i * 10;
   if (d.kind === "arrow") return <Arrow from={d.from} to={d.to} color={theme.accent} start={start} />;
   if (d.kind === "waves") return <Waves x={d.x} y={d.y} color={theme.accent} start={start} />;
+  if (d.kind === "sticker") return <Sticker d={d} theme={theme} start={start} />;
+  if (d.kind === "cutline") {
+    // pointillés rouges qui traversent le sujet, avec une paire de ciseaux qui suit
+    const p = draw(frame, start, 24);
+    const x = d.x0 + (d.x1 - d.x0) * p;
+    return (
+      <AbsoluteFill>
+        <Svg>
+          <line x1={d.x0} x2={x} y1={d.y} y2={d.y} stroke={theme.accent} strokeWidth={8} strokeDasharray="26 16" strokeLinecap="round" />
+        </Svg>
+        {p > 0 && p < 1.01 ? (
+          <div style={{ position: "absolute", left: x - 34, top: d.y - 44, fontSize: 64, color: theme.accent, transform: "rotate(-90deg)", opacity: p >= 1 ? 0 : 1 }}>✂</div>
+        ) : null}
+        <Sfx at={start} name="whip" volume={0.3} />
+      </AbsoluteFill>
+    );
+  }
+  if (d.kind === "obelisk") {
+    // obélisque à l'encre, tracé de bas en haut
+    const w = d.height * 0.14;
+    const top = d.bottom - d.height;
+    const pts: [number, number][] = [
+      [d.x - w / 2, d.bottom], [d.x - w / 2.6, top + w * 1.2], [d.x, top], [d.x + w / 2.6, top + w * 1.2], [d.x + w / 2, d.bottom], [d.x - w / 2, d.bottom],
+    ];
+    return (
+      <Svg>
+        <Line d={roughPath(pts, `ob${i}`, 2)} p={draw(frame, start, 22)} color={ink} w={8} />
+      </Svg>
+    );
+  }
   if (d.kind === "underline") {
     const pts: [number, number][] = [];
     for (let k = 0; k <= 6; k++) pts.push([d.x0 + ((d.x1 - d.x0) * k) / 6, d.y + (k % 2 ? 8 : -6)]);
@@ -320,10 +421,10 @@ const DoodleView: React.FC<{ d: Doodle; theme: Theme; ink: string; i: number }> 
   }
   // Frise : de A à B, croix rouge sur l'échéance.
   const y = d.y;
-  const x0 = 150;
-  const x1 = 930;
+  const x0 = 200;
+  const x1 = 880;
   const ticks = d.cross === false ? [0, 1] : [0, 0.25, 0.5, 0.75, 1];
-  const label = (txt: string, x: number, from: number, color = ink, size = 64) => {
+  const label = (txt: string, x: number, from: number, color = ink, size = txt.length > 6 ? 50 : 64) => {
     const s = interpolate(frame, [from, from + 8], [0, 1], { ...clamp, easing: ease });
     return (
       <div style={{ position: "absolute", left: x - 160, width: 320, top: y + 44, textAlign: "center", fontFamily: display, fontWeight: 600, fontSize: size, letterSpacing: -size * 0.03, color, opacity: s, transform: `scale(${1.6 - 0.6 * s})` }}>
@@ -351,6 +452,7 @@ const DoodleView: React.FC<{ d: Doodle; theme: Theme; ink: string; i: number }> 
       <div style={{ position: "absolute", left: 0, right: 0, top: y - 100, textAlign: "center", fontFamily: display, fontWeight: 600, fontSize: 44, color: ink, opacity: draw(frame, start + 14, 8) * 0.7 }}>
         {d.mid}
       </div>
+      {d.travel ? <Traveller d={d} x0={x0} x1={x1} y={y} color={theme.accent} ink={ink} /> : null}
     </AbsoluteFill>
   );
 };
@@ -409,7 +511,8 @@ const Signoff: React.FC<{ frames: number; ink: string }> = ({ frames, ink }) => 
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const s = spring({ frame: frame - (frames - 34), fps, config: { damping: 10, mass: 0.5, stiffness: 200 } });
-  if (frame < frames - 34) return null;
+  const sound = <Sfx at={frames - 32} name="mouse-click" volume={0.7} />;
+  if (frame < frames - 34) return sound;
   return (
     <div style={{ position: "absolute", left: 0, right: 0, top: 1580, display: "flex", justifyContent: "center" }}>
       <div
@@ -428,6 +531,7 @@ const Signoff: React.FC<{ frames: number; ink: string }> = ({ frames, ink }) => 
       >
         Cortex
       </div>
+      {sound}
     </div>
   );
 };
@@ -436,16 +540,35 @@ export const Collage: React.FC<{ scene: CollageScene; theme: Theme; paper: strin
   const frame = useCurrentFrame();
   const m = MODES[scene.mode];
   const dateIn = spring({ frame: frame - 6, fps: 30, config: { damping: 12, mass: 0.5 } });
+  // Caméra lente et continue sur toute la scène (sans à-coup) : les couches
+  // glissent à des vitesses différentes, donc la parallaxe reste vivante.
+  const c = interpolate(frame, [0, scene.frames], [0, 1], { ...clamp, easing: Easing.inOut(Easing.sin) });
+  const layer = (dy: number, ds = 0): React.CSSProperties => ({ transform: `translateY(${-dy * 1.5 * c}px) scale(${1 + ds * c})` });
+  const illus = scene.illus ? (Array.isArray(scene.illus) ? scene.illus : [scene.illus]) : [];
   return (
     <AbsoluteFill>
-      <PaperBg src={paper} mode={scene.mode} seed={`p${index}`} />
-      <AbsoluteFill>
-        {scene.band ? <TornBand scene={scene} edge={m.edge} /> : null}
-        {scene.big ? <BigTitle scene={scene} color={m.ink} accent={theme.accent} /> : null}
-        {scene.cut ? <Cut scene={scene} /> : null}
-        {scene.illus ? <IllusView il={scene.illus} theme={theme} ink={m.ink} /> : null}
-        {(scene.doodles ?? []).map((d, i) => (
-          <DoodleView key={i} d={d} theme={theme} ink={m.ink} i={i} />
+      <AbsoluteFill style={layer(14, 0.03)}>
+        <PaperBg src={paper} mode={scene.mode} seed={`p${index}`} />
+      </AbsoluteFill>
+      <AbsoluteFill style={{ transform: `scale(${1 + 0.05 * c})` }}>
+        {scene.band ? (
+          <AbsoluteFill style={layer(30, 0.02)}>
+            <TornBand scene={scene} edge={m.edge} />
+          </AbsoluteFill>
+        ) : null}
+        {scene.big ? (
+          <AbsoluteFill style={layer(18)}>
+            <BigTitle scene={scene} color={m.ink} accent={theme.accent} />
+          </AbsoluteFill>
+        ) : null}
+        <AbsoluteFill style={layer(46, 0.03)}>
+          {scene.cut ? <Cut scene={scene} /> : null}
+          {(scene.doodles ?? []).map((d, i) => (
+            <DoodleView key={i} d={d} theme={theme} ink={m.ink} i={i} />
+          ))}
+        </AbsoluteFill>
+        {illus.map((il, i) => (
+          <IllusView key={i} il={il} theme={theme} ink={m.ink} />
         ))}
       </AbsoluteFill>
       {scene.date ? (

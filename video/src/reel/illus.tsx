@@ -2,10 +2,12 @@ import React, { useMemo } from "react";
 import { geoAzimuthalEquidistant, geoCircle, geoPath } from "d3-geo";
 import type { FeatureCollection } from "geojson";
 import { AbsoluteFill, Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { Sfx } from "./collage";
 import { draw, roughPath } from "./hand";
 import { Illus } from "./types";
 import { display, EASE_OUT, Theme } from "./theme";
 import land from "../geo/land-110m.json";
+import land50 from "../geo/land-50m.json";
 
 // Illustrations qui expliquent le propos : chaque élément entre, puis s'arrête.
 const ease = Easing.bezier(...EASE_OUT);
@@ -50,17 +52,23 @@ const RadiusMap: React.FC<{ il: Extract<Illus, { kind: "map" }>; theme: Theme; i
   const R = 430; // px pour radiusKm
   const cx = 540;
   const cy = il.cy;
+  // Caméra : on part serré sur la ville, on recule pendant que le rayon s'ouvre,
+  // puis le globe tourne lentement jusqu'à la fin de la scène.
+  const zoom = interpolate(frame, [0, 26, 66], [2.6, 2.6, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  const spin = interpolate(frame, [66, 240], [0, 8], { ...clamp });
   const projection = useMemo(
     () =>
       geoAzimuthalEquidistant()
-        .rotate([-il.center[0], -il.center[1]])
-        .scale(R / (il.radiusKm / EARTH_KM))
+        .rotate([-il.center[0] + spin, -il.center[1]])
+        .scale((R / (il.radiusKm / EARTH_KM)) * zoom)
         .translate([cx, cy])
         .clipAngle(95),
-    [il.center, il.radiusKm, cy],
+    [il.center, il.radiusKm, cy, zoom, spin],
   );
   const path = useMemo(() => geoPath(projection), [projection]);
   const landD = useMemo(() => path(land as unknown as FeatureCollection) ?? "", [path]);
+  // ondes qui partent de la ville, en continu et sans à-coup
+  const pulses = [0, 1, 2].map((k) => ((frame - 20 + k * 25) % 75) / 75);
   const grow = interpolate(frame, [26, 62], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
   const circle = geoCircle()
     .center(il.center)
@@ -71,6 +79,7 @@ const RadiusMap: React.FC<{ il: Extract<Illus, { kind: "map" }>; theme: Theme; i
   const ringLabel = interpolate(frame, [62, 72], [0, 1], clamp);
   return (
     <AbsoluteFill>
+      <Sfx at={26} name="whoosh" volume={0.45} />
       <svg style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
         <defs>
           <clipPath id="mapclip">
@@ -80,6 +89,16 @@ const RadiusMap: React.FC<{ il: Extract<Illus, { kind: "map" }>; theme: Theme; i
         <g clipPath="url(#mapclip)" opacity={landIn}>
           <path d={landD} fill={ink} fillOpacity={0.1} stroke={ink} strokeOpacity={0.75} strokeWidth={2.2} strokeLinejoin="round" />
         </g>
+        {pulses.map((q, k) => (frame < 20 ? null : (
+          <path
+            key={k}
+            d={path(geoCircle().center(il.center).radius(Math.max(0.01, (il.radiusKm / EARTH_KM) * (180 / Math.PI) * q))()) ?? ""}
+            fill="none"
+            stroke={theme.accent}
+            strokeWidth={4}
+            opacity={(1 - q) * 0.7}
+          />
+        )))}
         <path d={circleD} fill={theme.accent} fillOpacity={0.14 * grow} stroke={theme.accent} strokeWidth={7} strokeDasharray="22 14" />
         <circle cx={px} cy={py} r={14 * spring({ frame: frame - 12, fps, config: { damping: 12 } })} fill={theme.accent} />
       </svg>
@@ -151,7 +170,7 @@ const PhotoStack: React.FC<{ il: Extract<Illus, { kind: "stack" }>; theme: Theme
       {il.photos.map((ph, i) => {
         const at = 6 + i * il.every;
         const s = spring({ frame: frame - at, fps, config: { damping: 15, mass: 0.7 } });
-        if (frame < at) return null;
+        if (frame < at) return <Sfx key={ph.src} at={at + 5} name="shutter-old" volume={0.55} />;
         const rot = [-6, 4, -3, 5, -2][i % 5];
         const x = [120, 300, 160, 330, 220][i % 5];
         return (
@@ -170,6 +189,7 @@ const PhotoStack: React.FC<{ il: Extract<Illus, { kind: "stack" }>; theme: Theme
           >
             <Img src={staticFile(ph.src)} style={{ width: "100%", height: 560, objectFit: "cover", objectPosition: "50% 30%", filter: "grayscale(1) contrast(1.3) brightness(0.92)" }} />
             <div style={{ position: "absolute", left: 22, bottom: 14, fontFamily: display, fontWeight: 600, fontSize: 38, letterSpacing: -0.8, color: theme.accent }}>{ph.date}</div>
+            <Sfx at={at + 5} name="shutter-old" volume={0.55} />
           </div>
         );
       })}
@@ -186,13 +206,15 @@ const MorseDecode: React.FC<{ il: Extract<Illus, { kind: "morse" }>; theme: Them
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const symbols = [...il.word].flatMap((ch) => [...(MORSE[ch] ?? ""), " "]);
-  const shownSym = Math.floor(interpolate(frame, [8, 8 + symbols.length * 1.2], [0, symbols.length], clamp));
-  const decodeAt = 12 + symbols.length * 1.2;
+  const shownSym = Math.floor(interpolate(frame, [8, 8 + symbols.length * 2], [0, symbols.length], clamp));
+  const decodeAt = 12 + symbols.length * 2;
   const letters = Math.floor(interpolate(frame, [decodeAt, decodeAt + il.plain.length * 1.4], [0, il.plain.length], clamp));
   const tr = spring({ frame: frame - (decodeAt + il.plain.length * 1.4 + 6), fps, config: { damping: 14 } });
   let x = 0;
   return (
     <AbsoluteFill>
+      {il.sound ? <Sfx at={0} name={il.sound} volume={0.6} /> : null}
+      <Sfx at={decodeAt + il.plain.length * 1.4 + 6} name="mouse-click" volume={0.6} />
       <svg style={{ position: "absolute", left: 80, top: il.top, width: 920, height: 60, overflow: "visible" }}>
         {symbols.slice(0, shownSym).map((sym, i) => {
           const el =
@@ -227,9 +249,91 @@ const MorseDecode: React.FC<{ il: Extract<Illus, { kind: "morse" }>; theme: Them
   );
 };
 
+// Carte régionale posée comme une feuille : villes, poussée ennemie, barrage dessiné.
+const FrontMap: React.FC<{ il: Extract<Illus, { kind: "frontmap" }>; theme: Theme; ink: string }> = ({ il, theme, ink }) => {
+  const frame = useCurrentFrame() - il.at;
+  const { fps } = useVideoConfig();
+  const W = 1000;
+  const H = il.height;
+  const projection = useMemo(
+    () => geoAzimuthalEquidistant().rotate([-il.center[0], -il.center[1]]).scale(il.zoom * (180 / Math.PI)).translate([W / 2, H / 2]),
+    [il.center, il.zoom, H],
+  );
+  const path = useMemo(() => geoPath(projection), [projection]);
+  const landD = useMemo(() => path(land50 as unknown as FeatureCollection) ?? "", [path]);
+  if (frame < 0) return <Sfx at={il.at} name="page-turn" volume={0.55} />;
+  const s = spring({ frame, fps, config: { damping: 14, mass: 0.6 } });
+  const slow = interpolate(frame, [0, 200], [1, 1.08]);
+  const [fx, fy] = projection(il.push.from) ?? [0, 0];
+  const [tx, ty] = projection(il.push.to) ?? [0, 0];
+  // la poussée s'arrête avant la ville, puis un barrage rouge la bloque
+  const stopX = fx + (tx - fx) * 0.55;
+  const stopY = fy + (ty - fy) * 0.55;
+  const arrowP = draw(frame, 16, 26);
+  const ang = Math.atan2(stopY - fy, stopX - fx);
+  const bar = draw(frame, 46, 10);
+  const nx = -Math.sin(ang);
+  const ny = Math.cos(ang);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 40,
+        top: il.top,
+        width: W,
+        height: H,
+        backgroundColor: "#FFFCE1",
+        boxShadow: "0 20px 40px rgba(0,0,0,.45)",
+        transform: `translateY(${(1 - s) * -1300}px) rotate(${-1.5 + (1 - s) * 8}deg)`,
+        overflow: "hidden",
+      }}
+    >
+      <Sfx at={0} name="page-turn" volume={0.55} />
+      <Sfx at={46} name="mouse-click" volume={0.6} />
+      <svg width={W} height={H} style={{ position: "absolute", inset: 0, transform: `scale(${slow})` }}>
+        <rect width={W} height={H} fill="#E9E4CC" />
+        <path d={landD} fill="#FFFCE1" stroke="#171717" strokeWidth={3} strokeLinejoin="round" />
+        <path d={`M ${fx} ${fy} L ${fx + (stopX - fx) * arrowP} ${fy + (stopY - fy) * arrowP}`} stroke={theme.accent} strokeWidth={22} strokeLinecap="round" />
+        {arrowP > 0.98 ? (
+          <path
+            d={`M ${stopX - Math.cos(ang - 0.5) * 60} ${stopY - Math.sin(ang - 0.5) * 60} L ${stopX} ${stopY} L ${stopX - Math.cos(ang + 0.5) * 60} ${stopY - Math.sin(ang + 0.5) * 60}`}
+            stroke={theme.accent}
+            strokeWidth={20}
+            fill="none"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        ) : null}
+        <path
+          d={roughPath([[stopX + (stopX - fx) * 0.12 + nx * 130, stopY + (stopY - fy) * 0.12 + ny * 130], [stopX + (stopX - fx) * 0.12 - nx * 130 * (bar * 2 - 1), stopY + (stopY - fy) * 0.12 - ny * 130 * (bar * 2 - 1)]], "bar", 4)}
+          stroke="#171717"
+          strokeWidth={bar > 0 ? 26 : 0}
+          strokeLinecap="round"
+        />
+        {il.cities.map((c) => {
+          const [x, y] = projection(c.at) ?? [0, 0];
+          return <circle key={c.name} cx={x} cy={y} r={16} fill="#171717" />;
+        })}
+      </svg>
+      {il.cities.map((c, k) => {
+        const [x, y] = projection(c.at) ?? [0, 0];
+        return (
+          <div key={c.name} style={{ position: "absolute", left: x + 26, top: y - 30, fontFamily: display, fontWeight: 600, fontSize: 46, color: "#171717", opacity: interpolate(frame, [6 + k * 4, 12 + k * 4], [0, 1], clamp) }}>
+            {c.name}
+          </div>
+        );
+      })}
+      <div style={{ position: "absolute", left: 30, bottom: 26, fontFamily: display, fontWeight: 600, fontSize: 48, color: theme.accent, opacity: interpolate(frame, [58, 66], [0, 1], clamp) }}>
+        {il.push.label}
+      </div>
+    </div>
+  );
+};
+
 export const IllusView: React.FC<{ il: Illus; theme: Theme; ink: string }> = ({ il, theme, ink }) => {
   if (il.kind === "map") return <RadiusMap il={il} theme={theme} ink={ink} />;
   if (il.kind === "ruler") return <HeightRuler il={il} theme={theme} ink={ink} />;
   if (il.kind === "stack") return <PhotoStack il={il} theme={theme} />;
+  if (il.kind === "frontmap") return <FrontMap il={il} theme={theme} ink={ink} />;
   return <MorseDecode il={il} theme={theme} ink={ink} />;
 };

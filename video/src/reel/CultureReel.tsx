@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, random, Sequence, useCurrentFrame } from "remotion";
-import { Collage } from "./collage";
+import { Collage, Sfx } from "./collage";
 import { Chrome } from "./chrome";
 import { EASE_OUT, THEMES } from "./theme";
 import { Episode, Transition } from "./types";
@@ -100,6 +100,12 @@ export const CultureReel: React.FC<{ episode: Episode }> = ({ episode }) => {
             )}
           </Sequence>
         );
+      })}
+      {episode.scenes.map((s, i) => {
+        if (i === 0) return null;
+        const t = s.transition ?? "tear";
+        const name = t === "flash" ? "shutter-modern" : t === "push" || t === "zoom" ? "whoosh" : "page-turn";
+        return <Sfx key={`t${i}`} at={t === "flash" ? starts[i] : starts[i] - TR} name={name} volume={0.5} />;
       })}
       {flash > 0 ? <AbsoluteFill style={{ backgroundColor: "#FFFCE1", opacity: flash }} /> : null}
       <Chrome theme={theme} starts={starts} total={total} dark={dark} />
