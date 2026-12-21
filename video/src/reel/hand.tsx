@@ -42,58 +42,6 @@ const Stroke: React.FC<{ d: string; progress: number; color: string; width: numb
   />
 );
 
-// Soulignement au feutre sous un mot (comme le h2 de la charte « à la main »).
-export const Marker: React.FC<{ children: React.ReactNode; color: string; start: number; seed: string }> = ({
-  children,
-  color,
-  start,
-  seed,
-}) => {
-  const frame = useCurrentFrame();
-  const pts: [number, number][] = [
-    [2, 12], [40, 8], [80, 13], [120, 9], [160, 12], [198, 9],
-  ];
-  return (
-    <span style={{ position: "relative", display: "inline-block" }}>
-      <svg
-        viewBox="0 0 200 20"
-        preserveAspectRatio="none"
-        style={{ position: "absolute", left: "-3%", width: "106%", bottom: "-0.12em", height: "0.32em", overflow: "visible" }}
-      >
-        <Stroke d={roughPath(pts, seed, 2)} progress={draw(frame, start, 14)} color={color} width={9} />
-      </svg>
-      <span style={{ position: "relative" }}>{children}</span>
-    </span>
-  );
-};
-
-// Cercle tracé à la main autour d'un mot.
-export const Circled: React.FC<{ children: React.ReactNode; color: string; start: number; seed: string }> = ({
-  children,
-  color,
-  start,
-  seed,
-}) => {
-  const frame = useCurrentFrame();
-  const pts: [number, number][] = [];
-  for (let i = 0; i <= 26; i++) {
-    const a = -Math.PI * 0.7 + (i / 26) * Math.PI * 2.15;
-    pts.push([100 + Math.cos(a) * 96, 50 + Math.sin(a) * 44]);
-  }
-  return (
-    <span style={{ position: "relative", display: "inline-block" }}>
-      <svg
-        viewBox="0 0 200 100"
-        preserveAspectRatio="none"
-        style={{ position: "absolute", left: "-9%", top: "-24%", width: "118%", height: "148%", overflow: "visible" }}
-      >
-        <Stroke d={roughPath(pts, seed, 2.5)} progress={draw(frame, start, 18)} color={color} width={5} />
-      </svg>
-      <span style={{ position: "relative" }}>{children}</span>
-    </span>
-  );
-};
-
 // Ondes radio dessinées, qui partent d'un point.
 export const Waves: React.FC<{ x: number; y: number; color: string; start: number }> = ({ x, y, color, start }) => {
   const frame = useCurrentFrame();
@@ -140,32 +88,3 @@ export const Arrow: React.FC<{ from: [number, number]; to: [number, number]; col
   );
 };
 
-// Transition : un gros feutre noir balaie l'écran en zigzag, puis se retire.
-export const InkWipe: React.FC<{ dur: number }> = ({ dur }) => {
-  const frame = useCurrentFrame();
-  const pts: [number, number][] = [];
-  const rows = 9;
-  for (let i = 0; i <= rows; i++) {
-    const y = -120 + (i / rows) * 2160;
-    pts.push(i % 2 === 0 ? [-200, y] : [1280, y + 60]);
-  }
-  const d = roughPath(pts, "wipe", 30);
-  const half = dur / 2;
-  const head = draw(frame, 0, half);
-  const tail = draw(frame, half, half);
-  return (
-    <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
-      <path
-        d={d}
-        pathLength={1}
-        strokeDasharray={`${Math.max(head - tail, 0.0001)} 2`}
-        strokeDashoffset={-tail}
-        stroke={ui.ink}
-        strokeWidth={330}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        fill="none"
-      />
-    </svg>
-  );
-};

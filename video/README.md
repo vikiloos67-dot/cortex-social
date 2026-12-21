@@ -4,7 +4,7 @@ Gabarit vidéo 1080×1920, 30 i/s, en collage : photo d'archive détourée devan
 bandes de papier déchiré, parallaxe, légendes en pastilles noires, traits à la main
 couleur de la thématique (charte Cortex, `src/reel/theme.ts`).
 
-- Un épisode = un fichier `src/episodes/<slug>.ts` (liste de scènes `collage` + `flashcard`),
+- Un épisode = un fichier `src/episodes/<slug>.ts` (liste de scènes `collage` : apparitions, transitions et traits au choix par scène),
   à déclarer dans `src/Root.tsx`.
 - Images dans `public/<slug>/` (domaine public), détourages PNG dans `public/<slug>/cut/`
   (faits avec `rembg`, modèles `u2net_human_seg` pour les portraits, `isnet-general-use` pour les objets).

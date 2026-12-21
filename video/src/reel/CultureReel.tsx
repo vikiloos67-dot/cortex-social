@@ -1,65 +1,108 @@
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, random, Sequence, useCurrentFrame } from "remotion";
 import { Collage } from "./collage";
-import { Chrome, FlashcardScene } from "./scenes";
+import { Chrome } from "./chrome";
 import { EASE_OUT, THEMES } from "./theme";
-import { Episode, Scene } from "./types";
+import { Episode, Transition } from "./types";
 
-// Changement de plan : la feuille suivante monte par-dessus, bord haut déchiré.
-export const TEAR = 14;
+// Durée d'une transition (images). La scène suivante démarre TR images avant
+// la fin de la précédente ; chaque type règle l'entrée ET la sortie.
+export const TR = 12;
 
 export const episodeFrames = (ep: Episode) => ep.scenes.reduce((a, s) => a + s.frames, 0);
 
-const tornTop = (seed: string) => {
+const ease = Easing.bezier(...EASE_OUT);
+const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+
+const jagged = (seed: string, axis: "x" | "y", at: number, amp: number) => {
   const pts: string[] = [];
-  const steps = 40;
-  for (let i = 0; i <= steps; i++) pts.push(`${(i / steps) * 100}% ${0.6 + random(`${seed}${i}`) * 1.4}%`);
-  return `polygon(${pts.join(",")}, 100% 100%, 0% 100%)`;
+  for (let i = 0; i <= 30; i++) {
+    const t = (i / 30) * 100;
+    const v = at + (random(`${seed}${i}`) - 0.5) * amp;
+    pts.push(axis === "y" ? `${t}% ${v}%` : `${v}% ${t}%`);
+  }
+  return pts;
 };
+const tornTop = (seed: string) => `polygon(${jagged(seed, "y", 1.2, 2.4).join(",")}, 100% 100%, 0% 100%)`;
+const leftHalf = (seed: string) => `polygon(0% 0%, ${jagged(seed, "x", 50, 5).join(",")}, 0% 100%)`;
+const rightHalf = (seed: string) => `polygon(100% 0%, ${jagged(seed, "x", 50, 5).join(",")}, 100% 100%)`;
 
-const Sheet: React.FC<{ children: React.ReactNode; first: boolean; seed: string }> = ({ children, first, seed }) => {
-  const frame = useCurrentFrame();
-  if (first) return <AbsoluteFill>{children}</AbsoluteFill>;
-  const p = interpolate(frame, [0, TEAR], [0, 1], { extrapolateRight: "clamp", easing: Easing.bezier(...EASE_OUT) });
-  return (
-    <AbsoluteFill
-      style={{
-        transform: `translateY(${(1 - p) * 2000}px) rotate(${(1 - p) * 4}deg)`,
+const enterStyle = (t: Transition, p: number, seed: string): React.CSSProperties => {
+  const e = ease(p);
+  switch (t) {
+    case "push":
+      return { transform: `translateX(${(1 - e) * 1080}px) rotate(${(1 - e) * 5}deg)` };
+    case "zoom":
+      return { transform: `scale(${1.6 - 0.6 * e})`, opacity: Math.min(1, p * 2.2) };
+    case "split":
+      return { transform: `scale(${1.12 - 0.12 * e})` };
+    case "flash":
+      return { opacity: p >= 1 ? 1 : 0 };
+    default:
+      return {
+        transform: `translateY(${(1 - e) * 2000}px) rotate(${(1 - e) * 4}deg)`,
         clipPath: p < 1 ? tornTop(seed) : undefined,
-      }}
-    >
-      {children}
-    </AbsoluteFill>
-  );
+      };
+  }
 };
 
-const SceneView: React.FC<{ scene: Scene; ep: Episode; index: number }> = ({ scene, ep, index }) => {
-  const theme = THEMES[ep.theme];
-  if (scene.kind === "flashcard") return <FlashcardScene scene={scene} theme={theme} />;
-  return <Collage scene={scene} theme={theme} paper={ep.paper} index={index} />;
+const exitStyle = (t: Transition, p: number): React.CSSProperties => {
+  const e = ease(p);
+  switch (t) {
+    case "push":
+      return { transform: `translateX(${-e * 700}px) rotate(${-e * 6}deg) scale(${1 - e * 0.1})` };
+    case "zoom":
+      return { transform: `scale(${1 + e * 0.7})`, opacity: 1 - p };
+    case "flash":
+      return {};
+    case "tear":
+      return { transform: `scale(${1 - e * 0.08})`, filter: `brightness(${1 - e * 0.45})` };
+    default:
+      return {};
+  }
 };
 
 export const CultureReel: React.FC<{ episode: Episode }> = ({ episode }) => {
   const frame = useCurrentFrame();
+  const theme = THEMES[episode.theme];
   const starts: number[] = [];
   episode.scenes.reduce((a, s) => (starts.push(a), a + s.frames), 0);
   const total = episodeFrames(episode);
   const current = starts.reduce((acc, s, i) => (frame >= s ? i : acc), 0);
-  const cur = episode.scenes[current];
-  const dark = cur.kind === "collage" && cur.mode === "dark";
+  const dark = episode.scenes[current].mode === "dark";
+  // Flash blanc sur les coupes franches.
+  const flashAt = episode.scenes.map((s, i) => (i > 0 && s.transition === "flash" ? starts[i] : -1)).filter((x) => x >= 0);
+  const flash = flashAt.reduce((a, s) => Math.max(a, interpolate(frame, [s, s + 7], [0.85, 0], clamp) * (frame >= s ? 1 : 0)), 0);
   return (
     <AbsoluteFill style={{ backgroundColor: "#0E100F" }}>
       {episode.scenes.map((s, i) => {
-        const from = i === 0 ? 0 : starts[i] - TEAR;
+        const from = i === 0 ? 0 : starts[i] - TR;
+        const inT: Transition = s.transition ?? "tear";
+        const next = episode.scenes[i + 1];
+        const outT: Transition = next?.transition ?? "tear";
+        const pIn = i === 0 ? 1 : interpolate(frame, [starts[i] - TR, starts[i]], [0, 1], clamp);
+        const nextStart = starts[i] + s.frames;
+        const pOut = next ? interpolate(frame, [nextStart - TR, nextStart], [0, 1], clamp) : 0;
+        const view = <Collage scene={s} theme={theme} paper={episode.paper} index={i} />;
+        const style: React.CSSProperties = { ...(pIn < 1 ? enterStyle(inT, pIn, `s${i}`) : {}), ...(pOut > 0 ? exitStyle(outT, pOut) : {}) };
+        // Sortie « coupée en deux » : la feuille se déchire au milieu et s'écarte.
+        const splitting = pOut > 0 && outT === "split";
+        const e = ease(pOut);
         return (
           <Sequence key={i} from={from} durationInFrames={starts[i] + s.frames - from}>
-            <Sheet first={i === 0} seed={`sheet${i}`}>
-              <SceneView scene={s} ep={episode} index={i} />
-            </Sheet>
+            {splitting ? (
+              <>
+                <AbsoluteFill style={{ ...style, zIndex: 3, clipPath: leftHalf(`k${i}`), transform: `translateX(${-e * 760}px) rotate(${-e * 9}deg)` }}>{view}</AbsoluteFill>
+                <AbsoluteFill style={{ ...style, zIndex: 3, clipPath: rightHalf(`k${i}`), transform: `translateX(${e * 760}px) rotate(${e * 9}deg)` }}>{view}</AbsoluteFill>
+              </>
+            ) : (
+              <AbsoluteFill style={style}>{view}</AbsoluteFill>
+            )}
           </Sequence>
         );
       })}
-      <Chrome theme={THEMES[episode.theme]} starts={starts} total={total} dark={dark} />
+      {flash > 0 ? <AbsoluteFill style={{ backgroundColor: "#FFFCE1", opacity: flash }} /> : null}
+      <Chrome theme={theme} starts={starts} total={total} dark={dark} />
     </AbsoluteFill>
   );
 };

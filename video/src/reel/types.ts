@@ -18,11 +18,21 @@ export type Cutout = {
   x?: number; // décalage horizontal du centre (px)
 };
 
-export type Doodle =
+// at = image de départ dans la scène (sinon calé automatiquement).
+export type Doodle = { at?: number } & (
   | { kind: "arrow"; from: [number, number]; to: [number, number] }
   | { kind: "circle"; cx: number; cy: number; rx: number; ry: number }
+  | { kind: "underline"; y: number; x0: number; x1: number }
   | { kind: "waves"; x: number; y: number }
-  | { kind: "timeline"; y: number; from: string; to: string; mid: string };
+  | { kind: "timeline"; y: number; from: string; to: string; mid: string }
+);
+
+// Apparitions, au choix par scène pour éviter la répétition.
+export type TitleIn = "letters" | "stamp" | "type" | "wipe";
+export type CutIn = "rise" | "drop" | "pop" | "slide" | "reveal";
+export type BandIn = "slap" | "unroll" | "drop";
+// Façon dont la scène remplace la précédente.
+export type Transition = "tear" | "push" | "zoom" | "split" | "flash";
 
 export type CollageScene = {
   kind: "collage";
@@ -30,6 +40,10 @@ export type CollageScene = {
   mode: "dark" | "light";
   big: string; // gros titre, derrière le sujet
   bigTop?: number;
+  count?: { to: number; suffix?: string }; // gros titre en compteur
+  enter?: { title?: TitleIn; cut?: CutIn; band?: BandIn };
+  transition?: Transition;
+  signoff?: boolean; // tampon Cortex en fin de scène
   date?: string;
   caption: string; // légende en pastilles, découpée automatiquement
   captionTop?: number;
@@ -39,14 +53,7 @@ export type CollageScene = {
   credit?: string;
 };
 
-export type FlashcardScene = {
-  kind: "flashcard";
-  frames: number;
-  question: string;
-  answer: string;
-};
-
-export type Scene = CollageScene | FlashcardScene;
+export type Scene = CollageScene;
 
 export type Episode = {
   id: string;
