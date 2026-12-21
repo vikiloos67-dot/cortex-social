@@ -24,8 +24,32 @@ export type Doodle = { at?: number } & (
   | { kind: "circle"; cx: number; cy: number; rx: number; ry: number }
   | { kind: "underline"; y: number; x0: number; x1: number }
   | { kind: "waves"; x: number; y: number }
-  | { kind: "timeline"; y: number; from: string; to: string; mid: string }
+  | { kind: "timeline"; y: number; from: string; to: string; mid: string; cross?: boolean }
 );
+
+// Illustrations qui expliquent le propos.
+export type Illus =
+  | {
+      kind: "map"; // rayon en km autour d'un point
+      center: [number, number]; // [lon, lat]
+      centerLabel: string;
+      radiusKm: number;
+      ringLabel: string;
+      cy: number;
+      places: { name: string; at: [number, number]; km: number; label: string }[];
+    }
+  | {
+      kind: "ruler"; // règle de hauteur à côté du sujet
+      x: number;
+      top: number;
+      bottom: number;
+      max: number;
+      step: number;
+      ref: { value: number; label: string };
+      refFrom: number;
+    }
+  | { kind: "stack"; top: number; every: number; photos: { src: string; date: string }[] }
+  | { kind: "morse"; top: number; word: string; plain: string; translation: string };
 
 // Apparitions, au choix par scène pour éviter la répétition.
 export type TitleIn = "letters" | "stamp" | "type" | "wipe";
@@ -38,8 +62,9 @@ export type CollageScene = {
   kind: "collage";
   frames: number;
   mode: "dark" | "light";
-  big: string; // gros titre, derrière le sujet
+  big?: string; // gros titre, derrière le sujet
   bigTop?: number;
+  bigDelay?: number; // le gros titre attend que l'illustration soit posée
   count?: { to: number; suffix?: string }; // gros titre en compteur
   enter?: { title?: TitleIn; cut?: CutIn; band?: BandIn };
   transition?: Transition;
@@ -50,6 +75,7 @@ export type CollageScene = {
   band?: Band;
   cut?: Cutout;
   doodles?: Doodle[];
+  illus?: Illus;
   credit?: string;
 };
 

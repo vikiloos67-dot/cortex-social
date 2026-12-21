@@ -7,7 +7,7 @@ import { Episode, Transition } from "./types";
 
 // Durée d'une transition (images). La scène suivante démarre TR images avant
 // la fin de la précédente ; chaque type règle l'entrée ET la sortie.
-export const TR = 12;
+export const TR = 16;
 
 export const episodeFrames = (ep: Episode) => ep.scenes.reduce((a, s) => a + s.frames, 0);
 
@@ -33,7 +33,7 @@ const enterStyle = (t: Transition, p: number, seed: string): React.CSSProperties
     case "push":
       return { transform: `translateX(${(1 - e) * 1080}px) rotate(${(1 - e) * 5}deg)` };
     case "zoom":
-      return { transform: `scale(${1.6 - 0.6 * e})`, opacity: Math.min(1, p * 2.2) };
+      return { transform: `scale(${1.25 - 0.25 * e})`, opacity: Math.min(1, p * 2) };
     case "split":
       return { transform: `scale(${1.12 - 0.12 * e})` };
     case "flash":
@@ -52,7 +52,7 @@ const exitStyle = (t: Transition, p: number): React.CSSProperties => {
     case "push":
       return { transform: `translateX(${-e * 700}px) rotate(${-e * 6}deg) scale(${1 - e * 0.1})` };
     case "zoom":
-      return { transform: `scale(${1 + e * 0.7})`, opacity: 1 - p };
+      return { transform: `scale(${1 + e * 0.25})`, opacity: 1 - p };
     case "flash":
       return {};
     case "tear":

@@ -3,6 +3,7 @@ import { AbsoluteFill, Easing, Img, interpolate, random, spring, staticFile, use
 import { Arrow, draw, roughPath, Waves } from "./hand";
 import { BandIn, CollageScene, CutIn, Doodle, TitleIn } from "./types";
 import { body, display, EASE_OUT, Theme } from "./theme";
+import { IllusView } from "./illus";
 import { Grain } from "./ui";
 
 const ease = Easing.bezier(...EASE_OUT);
@@ -27,9 +28,10 @@ const torn = (seed: string, amp = 2.2, steps = 34) => {
 };
 
 // Parallaxe : chaque couche dérive à sa vitesse pendant toute la scène.
-const useDrift = (frames: number, speed: number) => {
+// Parallaxe à l'entrée seulement : chaque couche arrive à sa vitesse, puis tout s'arrête.
+const useSettle = (dist: number, dur: number, delay = 0) => {
   const frame = useCurrentFrame();
-  return -speed * interpolate(frame, [0, frames], [0, 1], clamp);
+  return dist * (1 - interpolate(frame, [delay, delay + dur], [0, 1], { ...clamp, easing: ease }));
 };
 
 // Rythme : un léger à-coup de cadre à chaque nouvelle légende.
@@ -56,8 +58,8 @@ const captionTiming = (text: string, frames: number) => {
   return { chunks, per, beats: chunks.map((_, i) => LEAD + i * per) };
 };
 
-const PaperBg: React.FC<{ src: string; mode: "dark" | "light"; frames: number; seed: string }> = ({ src, mode, frames, seed }) => {
-  const y = useDrift(frames, 50);
+const PaperBg: React.FC<{ src: string; mode: "dark" | "light"; seed: string }> = ({ src, mode, seed }) => {
+  const y = useSettle(40, 26);
   const rot = (random(seed) - 0.5) * 10;
   return (
     <AbsoluteFill style={{ backgroundColor: MODES[mode].bg, overflow: "hidden" }}>
@@ -80,18 +82,18 @@ const PaperBg: React.FC<{ src: string; mode: "dark" | "light"; frames: number; s
 
 // Gros titre, quatre apparitions possibles ; en compteur si `count`.
 const BigTitle: React.FC<{ scene: CollageScene; color: string; accent: string }> = ({ scene, color, accent }) => {
-  const frame = useCurrentFrame();
+  const frame = useCurrentFrame() - (scene.bigDelay ?? 0);
   const { fps } = useVideoConfig();
   const mode: TitleIn = scene.enter?.title ?? "letters";
-  let text = scene.big;
+  let text = scene.big ?? "";
   if (scene.count) {
     const v = Math.round(scene.count.to * interpolate(frame, [4, 34], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) }));
     text = v.toLocaleString("fr-FR").replace(/[\u202F\u00A0,]/g, "\u00A0") + (scene.count.suffix ?? "");
   }
-  const lines = scene.big.split("\n");
+  const lines = (scene.big ?? "").split("\n");
   const longest = Math.max(...lines.map((l) => l.length));
   const size = Math.min(330, Math.floor(1720 / Math.max(longest, 4)));
-  const y = useDrift(scene.frames, 80);
+  const y = useSettle(70, 22, scene.bigDelay ?? 0);
   const base: React.CSSProperties = {
     fontFamily: display,
     fontWeight: 600,
@@ -121,7 +123,7 @@ const BigTitle: React.FC<{ scene: CollageScene; color: string; accent: string }>
       return (
         <div key={li} style={base}>
           {part}
-          {li === shown.length - 1 && frame % 16 < 9 ? (
+          {li === shown.length - 1 && n < text.length ? (
             <span style={{ display: "inline-block", width: size * 0.08, height: size * 0.72, backgroundColor: accent, marginLeft: size * 0.04, verticalAlign: "-0.06em" }} />
           ) : null}
         </div>
@@ -176,8 +178,8 @@ const TornBand: React.FC<{ scene: CollageScene; edge: string }> = ({ scene, edge
   const { fps } = useVideoConfig();
   const band = scene.band!;
   const mode: BandIn = scene.enter?.band ?? "drop";
-  const y = useDrift(scene.frames, 120);
-  const zoom = interpolate(frame, [0, scene.frames], [1.06, 1.18]);
+  const y = useSettle(120, 24);
+  const zoom = 1.06;
   const rot = band.rotate ?? -2;
   let transform = `translateY(${y}px) rotate(${rot}deg)`;
   let clip: string | undefined;
@@ -223,8 +225,8 @@ const Cut: React.FC<{ scene: CollageScene }> = ({ scene }) => {
   const { fps } = useVideoConfig();
   const cut = scene.cut!;
   const mode: CutIn = scene.enter?.cut ?? "rise";
-  const y = useDrift(scene.frames, 190);
-  const scale = interpolate(frame, [0, scene.frames], [1, 1.07]);
+  const y = useSettle(190, 26, 4);
+  const scale = 1;
   const x0 = cut.x ?? 0;
   let tx = x0;
   let ty = y;
@@ -320,7 +322,7 @@ const DoodleView: React.FC<{ d: Doodle; theme: Theme; ink: string; i: number }> 
   const y = d.y;
   const x0 = 150;
   const x1 = 930;
-  const ticks = [0, 0.25, 0.5, 0.75, 1];
+  const ticks = d.cross === false ? [0, 1] : [0, 0.25, 0.5, 0.75, 1];
   const label = (txt: string, x: number, from: number, color = ink, size = 64) => {
     const s = interpolate(frame, [from, from + 8], [0, 1], { ...clamp, easing: ease });
     return (
@@ -337,8 +339,12 @@ const DoodleView: React.FC<{ d: Doodle; theme: Theme; ink: string; i: number }> 
           const x = x0 + (x1 - x0) * t;
           return <Line key={k} d={roughPath([[x, y - 28], [x, y + 28]], `t${k}`, 2)} p={draw(frame, start + t * 28, 5)} color={ink} w={10} />;
         })}
-        <Line d={roughPath([[x1 - 52, y - 52], [x1 + 52, y + 52]], "x0", 3)} p={draw(frame, start + 32, 7)} color={theme.accent} w={18} />
-        <Line d={roughPath([[x1 + 52, y - 52], [x1 - 52, y + 52]], "x1", 3)} p={draw(frame, start + 38, 7)} color={theme.accent} w={18} />
+        {d.cross === false ? null : (
+          <>
+            <Line d={roughPath([[x1 - 52, y - 52], [x1 + 52, y + 52]], "x0", 3)} p={draw(frame, start + 32, 7)} color={theme.accent} w={18} />
+            <Line d={roughPath([[x1 + 52, y - 52], [x1 - 52, y + 52]], "x1", 3)} p={draw(frame, start + 38, 7)} color={theme.accent} w={18} />
+          </>
+        )}
       </Svg>
       {label(d.from, x0, start)}
       {label(d.to, x1, start + 28, theme.accent)}
@@ -358,14 +364,7 @@ const Captions: React.FC<{ text: string; frames: number; theme: Theme; top: numb
   if (frame < LEAD) return null;
   const idx = Math.min(chunks.length - 1, Math.floor((frame - LEAD) / per));
   const local = frame - LEAD - idx * per;
-  const pop = spring({ frame: local, fps, config: { damping: 13, mass: 0.45 } });
-  const side = idx % 3;
-  const enter =
-    side === 0
-      ? `scale(${0.8 + pop * 0.2})`
-      : side === 1
-        ? `translateX(${(1 - pop) * -120}px) rotate(${(1 - pop) * -4}deg)`
-        : `translateY(${(1 - pop) * 60}px) rotate(${(1 - pop) * 3}deg)`;
+  const pop = spring({ frame: local, fps, config: { damping: 200, mass: 0.4 } });
   return (
     <div style={{ position: "absolute", left: 60, right: 60, top, display: "flex", justifyContent: "center" }}>
       <div
@@ -385,8 +384,8 @@ const Captions: React.FC<{ text: string; frames: number; theme: Theme; top: numb
           padding: "14px 30px 18px",
           borderRadius: 22,
           boxShadow: "0 12px 28px rgba(0,0,0,.28)",
-          transform: `${enter} rotate(${idx % 2 ? 1 : -1}deg)`,
-          opacity: Math.min(1, pop * 2.5),
+          transform: `scale(${0.94 + pop * 0.06})`,
+          opacity: Math.min(1, pop * 2),
         }}
       >
         {chunks[idx].map((w, k) => {
@@ -436,23 +435,15 @@ const Signoff: React.FC<{ frames: number; ink: string }> = ({ frames, ink }) => 
 export const Collage: React.FC<{ scene: CollageScene; theme: Theme; paper: string; index: number }> = ({ scene, theme, paper, index }) => {
   const frame = useCurrentFrame();
   const m = MODES[scene.mode];
-  // À-coup de cadre à chaque légende, et secousse quand un tampon tombe.
-  const { beats } = captionTiming(scene.caption, scene.frames);
-  let punch = 0;
-  beats.forEach((b) => {
-    if (frame >= b) punch += 0.016 * Math.exp(-(frame - b) / 4);
-  });
-  const stampHit = scene.enter?.title === "stamp" ? interpolate(frame, [7, 9, 15], [0, 1, 0], clamp) : 0;
-  const shakeX = stampHit * (random(`sx${frame}`) - 0.5) * 26;
-  const shakeY = stampHit * (random(`sy${frame}`) - 0.5) * 26;
   const dateIn = spring({ frame: frame - 6, fps: 30, config: { damping: 12, mass: 0.5 } });
   return (
     <AbsoluteFill>
-      <PaperBg src={paper} mode={scene.mode} frames={scene.frames} seed={`p${index}`} />
-      <AbsoluteFill style={{ transform: `translate(${shakeX}px, ${shakeY}px) scale(${1 + punch})` }}>
+      <PaperBg src={paper} mode={scene.mode} seed={`p${index}`} />
+      <AbsoluteFill>
         {scene.band ? <TornBand scene={scene} edge={m.edge} /> : null}
-        <BigTitle scene={scene} color={m.ink} accent={theme.accent} />
+        {scene.big ? <BigTitle scene={scene} color={m.ink} accent={theme.accent} /> : null}
         {scene.cut ? <Cut scene={scene} /> : null}
+        {scene.illus ? <IllusView il={scene.illus} theme={theme} ink={m.ink} /> : null}
         {(scene.doodles ?? []).map((d, i) => (
           <DoodleView key={i} d={d} theme={theme} ink={m.ink} i={i} />
         ))}

@@ -1,19 +1,14 @@
 import React from "react";
-import { AbsoluteFill, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, staticFile } from "remotion";
 import { display, ui } from "./theme";
 
-// Grain argentique, déplacé à chaque image (12 i/s pour rester « pellicule »).
+// Grain argentique.
 export const Grain: React.FC<{ opacity?: number }> = ({ opacity = 0.16 }) => {
-  const frame = useCurrentFrame();
-  const step = Math.floor(frame / 2.5);
-  const x = (step * 137) % 512;
-  const y = (step * 271) % 512;
   return (
     <AbsoluteFill
       style={{
         backgroundImage: `url(${staticFile("grain.png")})`,
-        backgroundPosition: `${x}px ${y}px`,
-        mixBlendMode: "overlay",
+                mixBlendMode: "overlay",
         opacity,
         pointerEvents: "none",
       }}

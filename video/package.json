@@ -12,6 +12,8 @@
     "@remotion/cli": "4.0.550",
     "@remotion/fonts": "^4.0.550",
     "@remotion/paths": "^4.0.550",
+    "@types/d3-geo": "^3.1.1",
+    "d3-geo": "^3.1.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remotion": "4.0.550"

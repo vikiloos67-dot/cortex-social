@@ -42,7 +42,7 @@ const Stroke: React.FC<{ d: string; progress: number; color: string; width: numb
   />
 );
 
-// Ondes radio dessinées, qui partent d'un point.
+// Ondes radio dessinées une fois, puis immobiles.
 export const Waves: React.FC<{ x: number; y: number; color: string; start: number }> = ({ x, y, color, start }) => {
   const frame = useCurrentFrame();
   return (
@@ -54,14 +54,7 @@ export const Waves: React.FC<{ x: number; y: number; color: string; start: numbe
           const a = -Math.PI * 0.82 + (k / 8) * Math.PI * 0.64;
           pts.push([x + Math.cos(a) * r, y + Math.sin(a) * r]);
         }
-        const cycle = (frame - start - i * 6) % 45;
-        const p = frame - start - i * 6 < 0 ? 0 : draw(cycle, 0, 14);
-        const fade = interpolate(cycle, [24, 44], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-        return (
-          <g key={i} opacity={fade}>
-            <Stroke d={roughPath(pts, `w${i}`, 2)} progress={p} color={color} width={12} />
-          </g>
-        );
+        return <Stroke key={i} d={roughPath(pts, `w${i}`, 2)} progress={draw(frame, start + i * 6, 12)} color={color} width={12} />;
       })}
     </svg>
   );
