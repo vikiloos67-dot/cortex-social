@@ -1,0 +1,152 @@
+{
+  "scenes": [
+    {
+      "src": "voix/lever-de-terre/01.mp3",
+      "duree": 3.264,
+      "phrases": [
+        [
+          0,
+          1.964
+        ],
+        [
+          2.362,
+          3.264
+        ]
+      ]
+    },
+    {
+      "src": "voix/lever-de-terre/02.mp3",
+      "duree": 6.624,
+      "phrases": [
+        [
+          0,
+          4.024
+        ],
+        [
+          4.526,
+          6.624
+        ]
+      ]
+    },
+    {
+      "src": "voix/lever-de-terre/03.mp3",
+      "duree": 5.976,
+      "phrases": [
+        [
+          0,
+          1.155
+        ],
+        [
+          1.506,
+          5.976
+        ]
+      ]
+    },
+    {
+      "src": "voix/lever-de-terre/04.mp3",
+      "duree": 6.24,
+      "phrases": [
+        [
+          0,
+          2.081
+        ],
+        [
+          2.448,
+          6.24
+        ]
+      ]
+    },
+    {
+      "src": "voix/lever-de-terre/05.mp3",
+      "duree": 3.888,
+      "phrases": [
+        [
+          0,
+          2.378
+        ],
+        [
+          2.812,
+          3.888
+        ]
+      ]
+    },
+    {
+      "src": "voix/lever-de-terre/06.mp3",
+      "duree": 5.904,
+      "phrases": [
+        [
+          0,
+          0.832
+        ],
+        [
+          1.195,
+          4.327
+        ],
+        [
+          4.832,
+          5.904
+        ]
+      ]
+    },
+    {
+      "src": "voix/lever-de-terre/07.mp3",
+      "duree": 4.128,
+      "phrases": [
+        [
+          0,
+          1.571
+        ],
+        [
+          1.949,
+          4.128
+        ]
+      ]
+    },
+    {
+      "src": "voix/lever-de-terre/08.mp3",
+      "duree": 5.544,
+      "phrases": [
+        [
+          0,
+          0.425
+        ],
+        [
+          0.95,
+          3.16
+        ],
+        [
+          3.64,
+          5.544
+        ]
+      ]
+    },
+    {
+      "src": "voix/lever-de-terre/09.mp3",
+      "duree": 6.984,
+      "phrases": [
+        [
+          0,
+          3.857
+        ],
+        [
+          4.326,
+          6.984
+        ]
+      ]
+    },
+    {
+      "src": "voix/lever-de-terre/10.mp3",
+      "duree": 5.04,
+      "phrases": [
+        [
+          0,
+          2.307
+        ],
+        [
+          2.804,
+          5.04
+        ]
+      ]
+    }
+  ]
+}

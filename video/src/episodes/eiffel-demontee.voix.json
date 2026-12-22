@@ -1,0 +1,148 @@
+{
+  "scenes": [
+    {
+      "src": "voix/eiffel-demontee/01.mp3",
+      "duree": 3.744,
+      "phrases": [
+        [
+          0,
+          1.803
+        ],
+        [
+          2.215,
+          3.744
+        ]
+      ]
+    },
+    {
+      "src": "voix/eiffel-demontee/02.mp3",
+      "duree": 6.888,
+      "phrases": [
+        [
+          0,
+          2.952
+        ],
+        [
+          3.28,
+          6.888
+        ]
+      ]
+    },
+    {
+      "src": "voix/eiffel-demontee/03.mp3",
+      "duree": 7.104,
+      "phrases": [
+        [
+          0,
+          1.869
+        ],
+        [
+          2.357,
+          3.267
+        ],
+        [
+          3.621,
+          7.104
+        ]
+      ]
+    },
+    {
+      "src": "voix/eiffel-demontee/04.mp3",
+      "duree": 5.76,
+      "phrases": [
+        [
+          0,
+          2.569
+        ],
+        [
+          2.967,
+          5.76
+        ]
+      ]
+    },
+    {
+      "src": "voix/eiffel-demontee/05.mp3",
+      "duree": 4.728,
+      "phrases": [
+        [
+          0,
+          2.115
+        ],
+        [
+          2.549,
+          4.728
+        ]
+      ]
+    },
+    {
+      "src": "voix/eiffel-demontee/06.mp3",
+      "duree": 4.488,
+      "phrases": [
+        [
+          0,
+          1.961
+        ],
+        [
+          2.376,
+          4.488
+        ]
+      ]
+    },
+    {
+      "src": "voix/eiffel-demontee/07.mp3",
+      "duree": 3.984,
+      "phrases": [
+        [
+          0,
+          2.3
+        ],
+        [
+          2.517,
+          3.984
+        ]
+      ]
+    },
+    {
+      "src": "voix/eiffel-demontee/08.mp3",
+      "duree": 3.768,
+      "phrases": [
+        [
+          0,
+          2.28
+        ],
+        [
+          2.627,
+          3.768
+        ]
+      ]
+    },
+    {
+      "src": "voix/eiffel-demontee/09.mp3",
+      "duree": 5.952,
+      "phrases": [
+        [
+          0,
+          1.89
+        ],
+        [
+          2.277,
+          5.952
+        ]
+      ]
+    },
+    {
+      "src": "voix/eiffel-demontee/10.mp3",
+      "duree": 5.472,
+      "phrases": [
+        [
+          0,
+          2.372
+        ],
+        [
+          2.69,
+          5.472
+        ]
+      ]
+    }
+  ]
+}

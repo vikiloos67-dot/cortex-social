@@ -6,12 +6,12 @@ import { AnyIllus, CollageScene, Doodle, Episode } from "./types";
 export type VoixScene = {
   src: string; // fichier dans public/
   duree: number; // secondes
-  phrases: [number, number][]; // début et fin de chaque phrase (s)
+  phrases: number[][]; // début et fin de chaque phrase (s)
 };
 
 const IPS = 30;
 export const DEPART_VOIX = 10; // la voix part quand la scène est presque en place
-const RESPIRATION = 9; // silence entre deux scènes
+const RESPIRATION = 14; // silence entre deux scènes
 const FIN = 40; // le tampon Cortex arrive après le dernier mot
 const RECOUVREMENT = 16; // durée d'une transition (TR dans CultureReel)
 

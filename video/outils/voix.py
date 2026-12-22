@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Prépare la voix off d'un épisode à partir d'un enregistrement par scène.
+"""Prépare la voix off d'un épisode à partir de la lecture ElevenLabs.
 
-  voix.py <slug> <dossier>
+  voix.py <slug> <lecture.mp3 | dossier>
 
-Le dossier contient 01.mp3, 02.mp3… dans l'ordre de planning/voix/<slug>.json.
+Soit une lecture complète, coupée sur les longues pauses entre scènes, soit un
+dossier avec 01.mp3, 02.mp3… dans l'ordre de planning/voix/<slug>.json.
 Coupe les silences aux bords, règle le volume, repère les phrases, puis écrit
 public/voix/<slug>/NN.mp3 et src/episodes/<slug>.voix.json.
 """
-import itertools, json, re, subprocess, sys
+import itertools, json, re, subprocess, sys, tempfile
 from pathlib import Path
 
 VIDEO = Path(__file__).resolve().parent.parent
@@ -48,13 +49,30 @@ def reperes(f, texte, total):
     return [[round(a, 3), round(b, 3)] for a, b in zip(debuts, fins)]
 
 
-def main(slug, dossier):
+def couper(f, n):
+    """Coupe une lecture complète sur ses n - 1 plus longues pauses."""
+    log = ff("-i", f, "-af", "silencedetect=noise=-40dB:d=0.3", "-f", "null", "-")
+    fins = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", log)]
+    durees = [float(x) for x in re.findall(r"silence_duration: ([\d.]+)", log)]
+    total = duree(f)
+    sil = sorted(((d, b) for d, b in zip(durees, fins) if b < total - 0.2 and b - d > 0.2), reverse=True)
+    if len(sil) >= n and sil[n - 2][0] < sil[n - 1][0] + 0.15:
+        sys.exit(f"{f} : pauses entre scènes trop proches des pauses entre phrases ({sil[n - 2][0]:.2f} s et {sil[n - 1][0]:.2f} s)")
+    milieux = sorted(b - d / 2 for d, b in sil[: n - 1])
+    dossier = Path(tempfile.mkdtemp())
+    for i, (a, b) in enumerate(zip([0, *milieux], [*milieux, total]), 1):
+        ff("-i", f, "-ss", a, "-to", b, dossier / f"{i:02d}.wav")
+    return dossier
+
+
+def main(slug, source):
     textes = json.loads((VIDEO.parent / "planning" / "voix" / f"{slug}.json").read_text())["scenes"]
+    dossier = Path(source) if Path(source).is_dir() else couper(source, len(textes))
     sortie = VIDEO / "public" / "voix" / slug
     sortie.mkdir(parents=True, exist_ok=True)
     scenes = []
     for i, texte in enumerate(textes, 1):
-        brut = next(iter(sorted(Path(dossier).glob(f"{i:02d}.*"))), None)
+        brut = next(iter(sorted(dossier.glob(f"{i:02d}.*"))), None)
         if brut is None:
             sys.exit(f"enregistrement {i:02d} absent de {dossier}")
         final = sortie / f"{i:02d}.mp3"

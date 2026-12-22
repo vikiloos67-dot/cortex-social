@@ -1,4 +1,6 @@
 import { Episode } from "../reel/types";
+import { avecVoix } from "../reel/voix";
+import voix from "./lever-de-terre.voix.json";
 
 // « Lever de Terre » : la photo imprévue d'Apollo 8, 24 décembre 1968 (≈ 1 min).
 // Sources : NASA, The Story Behind Apollo 8's Famous Earthrise Photo (dialogue de
@@ -10,7 +12,7 @@ import { Episode } from "../reel/types";
 // Images : NASA, domaine public (public/apollo8/credits.json).
 const n = "\u00A0";
 
-export const leverDeTerre: Episode = {
+const episode: Episode = {
   id: "lever-de-terre",
   theme: "voyages-decouvertes",
   paper: "apollo8/lune-1.jpg",
@@ -41,7 +43,7 @@ export const leverDeTerre: Episode = {
         { kind: "sticker", x: 450, y: 800, text: "Lovell", style: "red", rotate: 3, at: 78 },
         { kind: "sticker", x: 800, y: 1010, text: "Borman", style: "red", rotate: 4, at: 94 },
       ],
-      caption: "Trois Américains quittent la Terre. Ils vont plus loin que *tout humain* avant eux.",
+      caption: `Le 21${n}décembre 1968, trois Américains quittent la Terre. Ils vont plus loin que *tout humain* avant eux.`,
       credit: "Photo : NASA, 1968",
     },
     {
@@ -113,7 +115,7 @@ export const leverDeTerre: Episode = {
       doodles: [
         { kind: "sticker", x: 70, y: 1240, text: `«${n}Mon Dieu, regardez ça${n}!${n}»`, style: "red", rotate: -3, size: 58, at: 112 },
       ],
-      caption: "Quatrième tour. Le vaisseau pivote, et Bill Anders regarde par son *hublot*.",
+      caption: "Quatrième tour. Le vaisseau pivote, et Bill Anders regarde par son *hublot*. La Terre *apparaît*.",
     },
     {
       kind: "collage",
@@ -153,7 +155,7 @@ export const leverDeTerre: Episode = {
       enter: { title: "wipe" },
       illus: { kind: "proportion", top: 540, total: 350, lit: 100, cols: 25, legende: "Un point = 10 millions de personnes en 1968" },
       doodles: [{ kind: "sticker", x: 520, y: 1200, text: "64 pays", style: "stamp", rotate: -5, size: 80, at: 120 }],
-      caption: `Le soir du réveillon, environ *un milliard* de personnes suivent leur message. Plus d'un humain sur quatre.`,
+      caption: `Le soir du réveillon, environ *un milliard* de personnes suivent leur message. Plus d'un humain sur quatre, dans 64${n}pays.`,
     },
     {
       kind: "collage",
@@ -170,3 +172,5 @@ export const leverDeTerre: Episode = {
     },
   ],
 };
+
+export const leverDeTerre = avecVoix(episode, voix);

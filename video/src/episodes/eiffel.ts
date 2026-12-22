@@ -1,4 +1,6 @@
 import { Episode } from "../reel/types";
+import { avecVoix } from "../reel/voix";
+import voix from "./eiffel-demontee.voix.json";
 
 // Pilote : « La tour Eiffel devait être démontée » (≈ 1 min).
 // Sources : toureiffel.paris (permis de 20 ans, radio 1898, 6 000 km en 1908,
@@ -7,7 +9,7 @@ import { Episode } from "../reel/types";
 // Images : Wikimedia Commons, domaine public. Détourages : public/eiffel/cut.
 const n = "\u00A0";
 
-export const eiffel: Episode = {
+const episode: Episode = {
   id: "eiffel-demontee",
   theme: "histoire",
   paper: "eiffel/journal-le-temps-1887-b.jpg",
@@ -24,7 +26,7 @@ export const eiffel: Episode = {
         { kind: "arrow", from: [930, 1200], to: [660, 980], at: 24 },
         { kind: "cutline", y: 1010, x0: 200, x1: 880, at: 46 },
       ],
-      caption: "La tour Eiffel devait être *démontée*.",
+      caption: "La tour Eiffel devait être *démontée*. Voici comment elle a *survécu*.",
     },
     {
       kind: "collage",
@@ -89,7 +91,7 @@ export const eiffel: Episode = {
         { kind: "sticker", x: 690, y: 1250, text: "Washington, 1884", rotate: 3, size: 38, at: 112 },
         { kind: "sticker", x: 70, y: 1300, text: "Record jusqu'en 1930", style: "red", rotate: -3, at: 140 },
       ],
-      caption: `300 mètres${n}: le plus haut monument du monde. Elle écrase le *monument de Washington*.`,
+      caption: `300 mètres${n}: le plus haut monument du monde. Elle écrase le *monument de Washington*, l'ancien record.`,
     },
     {
       kind: "collage",
@@ -202,8 +204,10 @@ export const eiffel: Episode = {
       doodles: [
         { kind: "sticker", x: 600, y: 800, text: "Radio · Télévision", style: "red", rotate: 3, at: 96 },
       ],
-      caption: `Aujourd'hui, elle mesure 330${n}m. Et ses antennes diffusent toujours la *radio*.`,
+      caption: `Aujourd'hui, elle mesure 330${n}m. Et ses antennes diffusent toujours la *radio* et la *télévision*.`,
       signoff: true,
     },
   ],
 };
+
+export const eiffel = avecVoix(episode, voix);

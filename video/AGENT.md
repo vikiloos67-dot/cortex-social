@@ -37,18 +37,21 @@ Organisation « My organization » `6b17effeaa0b5c0fc1f0d6fb`, canal Instagram `
 
 ## Son
 
-Chaque vidéo a une voix off ElevenLabs (demande de Victor, 22/12/2026) : narrateur français posé, style documentaire,
-toujours la même voix. Les générations consomment ses crédits : relire le texte avant, une prise par scène, ne refaire
-que les scènes ratées.
+Chaque vidéo a une voix off ElevenLabs (demande de Victor, 22/12/2026), toujours la même : « Guillaume »,
+`ohItIVrXTBI80RrUECOD`, modèle `eleven_v4`, `language_code: fr`. Une lecture coûte environ 550 crédits, le forfait en
+donne 40 000 par mois : relire le texte avant de générer, `generations_count: 1`, pas de seconde prise sans raison.
 
 1. Texte lu dans `planning/voix/<slug>.json`, une entrée par scène. Même nombre de phrases que la légende, nombres et
-   dates en toutes lettres. Compter 52 à 62 s de lecture, environ 15 caractères par seconde.
-2. Générer un fichier par scène avec les outils ElevenLabs (`creative_generate_speech`), les ranger dans un dossier hors
-   du dépôt sous les noms `01.mp3`, `02.mp3`…
-3. `python3 outils/voix.py <slug> <dossier>` coupe les bords, règle le volume, repère les phrases et écrit
-   `public/voix/<slug>/` et `src/episodes/<slug>.voix.json`.
-4. Dans l'épisode, passer les scènes par `avecVoix(episode, voix)` (`src/reel/voix.ts`) : durées, légendes et repères
-   d'animation suivent la voix, les bruitages passent dessous.
+   dates en toutes lettres. Viser 52 à 58 s de lecture, soit 920 à 1 000 caractères au total.
+2. `creative_generate_speech` avec tout le texte d'un coup (le ton reste égal), une scène par paragraphe, chaque
+   paragraphe suivi de `[long pause]` sauf le dernier. Puis `creative_get_flow_run_status` jusqu'à la fin (15 à 60 s).
+3. Télécharger par `fallback_download_url` (storage.googleapis.com) : l'autre adresse est bloquée ici.
+4. `python3 outils/voix.py <slug> <lecture.mp3>` coupe la lecture par scène, règle le volume, repère les phrases et
+   écrit `public/voix/<slug>/` et `src/episodes/<slug>.voix.json`. Il s'arrête si les pauses ne collent pas au texte.
+5. L'épisode exporte `avecVoix(episode, voix)` (`src/reel/voix.ts`) : durées, légendes et repères d'animation suivent
+   la voix, les bruitages passent dessous. La durée totale doit rester au-dessus de 60,5 s.
+
+Un nom propre difficile se vérifie par transcription du fichier audio (environ 400 crédits) : à réserver aux doutes.
 
 Si les outils ElevenLabs manquent au moment du passage, produire la vidéo sans voix, le dire à Victor en une phrase,
 et ne pas reproposer le connecteur.
