@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Easing, interpolate, random, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, Img, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Sfx } from "./collage";
 import { draw, roughPath } from "./hand";
 import { body, display, Theme } from "./theme";
@@ -320,6 +320,61 @@ const Ciseaux: React.FC<Props<"ciseaux">> = ({ il, theme }) => {
   );
 };
 
+// Échange de tirs dans la nuit : traçantes dans les deux sens, éclairs, puis le silence.
+const Tirs: React.FC<Props<"tirs">> = ({ il }) => {
+  const frame = useCurrentFrame();
+  const tirs = Array.from({ length: Math.floor(il.stop / 2) }, (_, i) => ({ debut: i * 2, gauche: i % 2 === 0, y: il.y + random(`tir${i}`) * il.h, pente: (random(`pente${i}`) - 0.5) * 160 }));
+  return (
+    <AbsoluteFill>
+      {tirs.filter((_, i) => i % 6 === 0).map((t) => (
+        <Sfx key={t.debut} at={t.debut} name="whip" volume={0.3} />
+      ))}
+      <svg style={plein}>
+        {tirs.map((t, i) => {
+          const p = (frame - t.debut) / 9;
+          if (p < 0 || p > 1) return null;
+          const x = (q: number) => (t.gauche ? -100 + 1280 * q : 1180 - 1280 * q);
+          const q0 = Math.max(0, p - 0.22);
+          return (
+            <g key={i}>
+              <line x1={x(q0)} y1={t.y + t.pente * q0} x2={x(p)} y2={t.y + t.pente * p} stroke={FLAMME} strokeWidth={14} strokeLinecap="round" />
+              <line x1={x((q0 + p) / 2)} y1={t.y + (t.pente * (q0 + p)) / 2} x2={x(p)} y2={t.y + t.pente * p} stroke="#fff" strokeWidth={6} strokeLinecap="round" />
+              <circle cx={t.gauche ? 0 : 1080} cy={t.y} r={120 * (1 - p)} fill={FLAMME} opacity={0.75 * (1 - p)} />
+            </g>
+          );
+        })}
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
+// Portraits ronds, posés un à un sur une ligne.
+const Medaillons: React.FC<Props<"medaillons">> = ({ il, theme }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const D = 270;
+  return (
+    <AbsoluteFill>
+      {il.photos.map((ph, i) => {
+        const at = il.at + i * il.every;
+        const s = spring({ frame: frame - at, fps, config: { damping: 12, mass: 0.6 } });
+        const cx = 540 + (i - (il.photos.length - 1) / 2) * (D + 50);
+        return (
+          <React.Fragment key={ph.src}>
+            <Sfx at={at + 2} name="mouse-click" volume={0.6} />
+            {frame >= at ? (
+              <div style={{ position: "absolute", left: cx - D / 2, top: il.y - D / 2 + (i % 2 ? -26 : 12), width: D, height: D, transform: `scale(${s}) rotate(${(1 - s) * -30}deg)` }}>
+                <Img src={staticFile(ph.src)} style={{ width: D, height: D, boxSizing: "border-box", borderRadius: "50%", border: `10px solid ${PAPIER}`, objectFit: "cover", filter: "grayscale(1) contrast(1.08)", boxShadow: "0 18px 36px rgba(0,0,0,.45)" }} />
+                {ph.nom ? <div style={{ position: "absolute", left: 0, right: 0, bottom: -26, textAlign: "center" }}><span style={{ ...texte(38, "#fff"), backgroundColor: theme.accent, padding: "6px 18px 10px", borderRadius: 10 }}>{ph.nom}</span></div> : null}
+              </div>
+            ) : null}
+          </React.Fragment>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
 export const ExplainIllusView: React.FC<{ il: ExplainIllus; theme: Theme; ink: string }> = ({ il, theme, ink }) => {
   switch (il.kind) {
     case "ephemeride":
@@ -330,6 +385,10 @@ export const ExplainIllusView: React.FC<{ il: ExplainIllus; theme: Theme; ink: s
       return <Solstice il={il} theme={theme} ink={ink} />;
     case "mois":
       return <Mois il={il} theme={theme} ink={ink} />;
+    case "tirs":
+      return <Tirs il={il} theme={theme} ink={ink} />;
+    case "medaillons":
+      return <Medaillons il={il} theme={theme} ink={ink} />;
     case "ciseaux":
       return <Ciseaux il={il} theme={theme} ink={ink} />;
     case "tranchees":

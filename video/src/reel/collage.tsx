@@ -593,6 +593,7 @@ const Feuille: React.FC<CollageProps> = ({ scene, theme, paper, index }) => {
         ) : null}
         {scene.big ? (
           <AbsoluteFill style={layer(18)}>
+            {scene.bigAvant && frame < (scene.bigDelay ?? 0) + 4 ? <BigTitle scene={{ ...scene, big: scene.bigAvant, bigDelay: 0 }} color={theme.accent} accent={theme.accent} /> : null}
             <BigTitle scene={scene} color={m.ink} accent={theme.accent} />
           </AbsoluteFill>
         ) : null}

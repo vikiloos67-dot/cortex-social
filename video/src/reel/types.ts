@@ -54,6 +54,8 @@ export type Illus =
       step: number;
       ref: { value: number; label: string };
       refFrom: number;
+      refLabel?: [number, number]; // position de l'étiquette du repère (sinon au début du trait)
+      sujets?: { src: string; x: number; valeur: number; at: number }[]; // photos détourées posées à l'échelle, x = centre, valeur = hauteur réelle
     }
   | { kind: "stack"; top: number; every: number; photos: { src: string; date: string }[] }
   | { kind: "morse"; top: number; word: string; plain: string; translation: string; sound?: string }
@@ -122,6 +124,8 @@ export type ExplainIllus =
       chant?: number; // image où le chant part de la droite
       reponse?: number; // image où la gauche répond
     }
+  | { kind: "tirs"; y: number; h: number; stop: number } // balles traçantes et éclairs dans les deux sens, puis plus rien à l'image `stop`
+  | { kind: "medaillons"; y: number; at: number; every: number; photos: { src: string; nom?: string }[] } // portraits ronds posés un à un
   | { kind: "ciseaux"; x: number; y: number; at: number; every: number; coupes: number; depuis?: "gauche" | "droite" }; // ciseaux qui coupent, pointes en (x, y), mèches qui tombent
 
 export type AnyIllus = Illus | PhotoIllus | ExplainIllus;
@@ -139,6 +143,7 @@ export type CollageScene = {
   mode: "dark" | "light";
   big?: string; // gros titre, derrière le sujet
   bigTop?: number;
+  bigAvant?: string; // premier gros titre, chassé par `big` à l'image bigDelay
   bigDelay?: number; // le gros titre attend que l'illustration soit posée
   count?: { to: number; suffix?: string }; // gros titre en compteur
   enter?: { title?: TitleIn; cut?: CutIn; band?: BandIn };

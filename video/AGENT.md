@@ -72,7 +72,8 @@ et ne pas reproposer le connecteur.
 Demande de Victor du 22/12/2026 : l'ouverture doit pousser à la curiosité. Elle décide si la vidéo est regardée.
 
 - Écrire cinq accroches avant de choisir. Garder celle qui ouvre une question dont la réponse n'arrive que plus loin.
-- La première phrase tient en moins de 3 s et montre un fait concret et surprenant : une contradiction (« Un soldat coupe les cheveux de l'ennemi qu'il est censé tuer »), un échec (« Ils ont raté cette photo trois fois ») ou un doute sur une évidence (« Et si on fêtait Noël le mauvais jour ? »). La deuxième relance.
+- La première phrase dit l'enjeu en clair, et se comprend sans rien savoir du sujet : pourquoi c'est énorme, et ce qui cloche. Victor a refusé les énigmes et les détails (« Ils ont raté cette photo trois fois », « Un soldat coupe les cheveux de l'ennemi ») : pas assez attrayants. Il a demandé pour Lever de Terre : « photographie légendaire, n'était pas prévue ».
+- Forme qui marche : le grand mot (légendaire, guerre, disparue), puis la contradiction (« Cette photo légendaire n'était pas prévue », « En pleine guerre, des milliers de soldats arrêtent de tirer. Personne ne leur en a donné l'ordre »). La deuxième phrase relance.
 - Jamais de date, de contexte ou de « Saviez-vous que » en ouverture. Jamais la réponse. La date vient à la deuxième phrase au plus tôt.
 - Tout doit être vrai et payé plus loin dans la vidéo. Une accroche exagérée est refusée, même si elle attire.
 - À l'image : gros titre d'un mot fort et sujet visibles dès la première image (le gabarit avance l'ouverture de 8 images, `AVANCE`), voix immédiate, un élément qui bouge avant 1 s. Regarder les images 0, 10, 25 et 55.
@@ -105,7 +106,7 @@ Issues des retours de Victor sur les pilotes.
 | Distance sur une carte | `map` |
 | Avancée, front, région | `frontmap` |
 | Trajet avec compteur | `voyage` |
-| Hauteur comparée | `ruler`, `obelisk` |
+| Hauteur comparée | `ruler` avec `sujets` : vraies photos détourées, à la même échelle (demande de Victor) |
 | Part d'un tout | `proportion` |
 | Répétition, rotation | `orbite` |
 | Apparition derrière un horizon, vue par un hublot | `lever` |
@@ -118,4 +119,7 @@ Issues des retours de Victor sur les pilotes.
 | Durée du jour, solstice | `solstice` |
 | Deux camps face à face (distance, ou nuit et chants) | `tranchees` |
 | Coupe de cheveux, coupure | `ciseaux` |
+| Échange de tirs, puis le silence | `tirs` |
+| Portraits d'un groupe | `medaillons` |
+| Titre qui en remplace un autre (guerre, silence) | `bigAvant` |
 | Nom, citation, chiffre | `sticker` |

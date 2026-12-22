@@ -135,8 +135,24 @@ const HeightRuler: React.FC<{ il: Extract<Illus, { kind: "ruler" }>; theme: Them
   const ticks = Array.from({ length: Math.floor(il.max / il.step) + 1 }, (_, i) => i * il.step);
   const refY = il.bottom - il.ref.value * pxPerUnit;
   const refP = draw(frame, 54, 16);
+  const { fps } = useVideoConfig();
   return (
     <AbsoluteFill>
+      {(il.sujets ?? []).map((sj) => {
+        const s = spring({ frame: frame - sj.at, fps, config: { damping: 17, mass: 0.8 } });
+        const h = sj.valeur * pxPerUnit;
+        return (
+          <React.Fragment key={sj.src}>
+            <Sfx at={sj.at + 2} name="whoosh" volume={0.35} />
+            {frame >= sj.at ? (
+              <Img
+                src={staticFile(sj.src)}
+                style={{ position: "absolute", left: sj.x, top: il.bottom - h, height: h, transform: `translate(-50%, ${(1 - s) * 420}px)`, opacity: Math.min(1, s * 1.6), filter: "grayscale(1) contrast(1.05) drop-shadow(0 16px 24px rgba(0,0,0,.28))" }}
+              />
+            ) : null}
+          </React.Fragment>
+        );
+      })}
       <svg style={{ position: "absolute", inset: 0, width: "100%", height: "100%", overflow: "visible" }}>
         <path
           d={roughPath([[il.x, il.bottom], [il.x + 2, (il.bottom + il.top) / 2], [il.x, il.top]], "rul", 2)}
@@ -152,13 +168,13 @@ const HeightRuler: React.FC<{ il: Extract<Illus, { kind: "ruler" }>; theme: Them
           const y = il.bottom - t * pxPerUnit;
           return y >= tip - 1 ? <line key={t} x1={il.x - 22} x2={il.x + 22} y1={y} y2={y} stroke={theme.accent} strokeWidth={8} strokeLinecap="round" /> : null;
         })}
-        <line x1={il.refFrom} x2={il.refFrom + (il.x + 40 - il.refFrom) * refP} y1={refY} y2={refY} stroke={ink} strokeWidth={6} strokeDasharray="18 14" />
+        <line x1={il.refFrom} x2={il.refFrom + ((il.refLabel ? il.refLabel[0] : il.x + 40) - il.refFrom) * refP} y1={refY} y2={refY} stroke={ink} strokeWidth={6} strokeDasharray="18 14" />
       </svg>
       <div style={{ position: "absolute", left: il.x + 40, top: tip - 80, fontFamily: display, fontWeight: 600, fontSize: 150, letterSpacing: -5, color: ink, opacity: grow > 0 ? 1 : 0 }}>
         {value}
         <span style={{ fontSize: 80 }}>{"\u00A0"}m</span>
       </div>
-      <Label x={il.refFrom} y={refY - 44} text={il.ref.label} color={ink} size={36} p={interpolate(frame, [62, 72], [0, 1], clamp)} />
+      <Label x={il.refLabel?.[0] ?? il.refFrom} y={il.refLabel?.[1] ?? refY - 44} text={il.ref.label} color={ink} size={il.refLabel ? 60 : 36} p={interpolate(frame, [62, 72], [0, 1], clamp)} />
     </AbsoluteFill>
   );
 };
@@ -338,6 +354,6 @@ export const IllusView: React.FC<{ il: AnyIllus; theme: Theme; ink: string }> = 
   if (il.kind === "stack") return <PhotoStack il={il} theme={theme} />;
   if (il.kind === "frontmap") return <FrontMap il={il} theme={theme} />;
   if (il.kind === "morse") return <MorseDecode il={il} theme={theme} ink={ink} />;
-  if (il.kind === "ephemeride" || il.kind === "compte" || il.kind === "solstice" || il.kind === "mois" || il.kind === "tranchees" || il.kind === "ciseaux") return <ExplainIllusView il={il} theme={theme} ink={ink} />;
+  if (il.kind === "ephemeride" || il.kind === "compte" || il.kind === "solstice" || il.kind === "mois" || il.kind === "tranchees" || il.kind === "ciseaux" || il.kind === "tirs" || il.kind === "medaillons") return <ExplainIllusView il={il} theme={theme} ink={ink} />;
   return <PhotoIllusView il={il} theme={theme} ink={ink} />;
 };
