@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Easing, Img, interpolate, random, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Arrow, draw, roughPath, Waves } from "./hand";
 import { BandIn, CollageScene, CutIn, Doodle, TitleIn } from "./types";
-import { body, display, EASE_OUT, Theme } from "./theme";
+import { accentOnDark, body, display, EASE_OUT, Theme } from "./theme";
 import { IllusView } from "./illus";
 import { Grain } from "./ui";
 
@@ -41,7 +41,9 @@ const useSettle = (dist: number, dur: number, delay = 0) => {
   return dist * (1 - interpolate(frame, [delay, delay + dur], [0, 1], { ...clamp, easing: ease }));
 };
 
-// Rythme : un léger à-coup de cadre à chaque nouvelle légende.
+// Une pastille ne finit jamais sur un petit mot (« la », « de », « et »…) :
+// il passe au début de la suivante.
+const LIAISON = /^(le|la|les|l'|un|une|de|du|des|d'|à|au|aux|en|et|ou|que|qui|ne|n'est|se|sa|son|ses|lui|leur|leurs|par|pour|sur|dans|est|ils|elle|il|on|plus)$/i;
 export const chunk = (text: string) => {
   const words = text.split(" ").filter(Boolean);
   const out: string[][] = [];
@@ -51,8 +53,10 @@ export const chunk = (text: string) => {
     const plain = w.replace(/\*/g, "");
     const ends = /[.:,!?»]$/.test(plain) || /^\u00A0?[:?!]$/.test(plain);
     if (cur.length >= 4 || (ends && cur.length >= 2)) {
+      const report: string[] = [];
+      while (!ends && cur.length > 2 && LIAISON.test(cur[cur.length - 1].replace(/\*/g, ""))) report.unshift(cur.pop()!);
       out.push(cur);
-      cur = [];
+      cur = report;
     }
   });
   if (cur.length) out.push(cur);
@@ -77,6 +81,8 @@ const PaperBg: React.FC<{ src: string; mode: "dark" | "light"; seed: string }> =
           left: -260,
           top: -200,
           width: 1600,
+          height: 2400,
+          objectFit: "cover",
           opacity: MODES[mode].paperOpacity,
           filter: MODES[mode].paperFilter,
           transform: `translateY(${y}px) rotate(${rot}deg)`,
@@ -160,7 +166,7 @@ const BigTitle: React.FC<{ scene: CollageScene; color: string; accent: string }>
     // Lettres qui montent derrière un cache.
     let k = 0;
     body = shown.map((line, li) => (
-      <div key={li} style={{ overflow: "hidden", height: size * 0.92 }}>
+      <div key={li} style={{ overflow: "hidden", height: size * 1.1, paddingTop: size * 0.18, marginTop: -size * 0.18, boxSizing: "border-box" }}>
         {[...line].map((ch) => {
           const s = spring({ frame: frame - 2 - k++ * 1.6, fps, config: { damping: 200, mass: 0.7 } });
           return (
@@ -304,7 +310,7 @@ const Line: React.FC<{ d: string; p: number; color: string; w: number }> = ({ d,
 );
 
 // Un point qui parcourt la frise ; s'il y a des nombres aux extrémités, il les compte.
-const Traveller: React.FC<{ d: Extract<Doodle, { kind: "timeline" }>; x0: number; x1: number; y: number; color: string; ink: string }> = ({ d, x0, x1, y, color, ink }) => {
+const Traveller: React.FC<{ d: Extract<Doodle, { kind: "timeline" }>; x0: number; x1: number; y: number; color: string }> = ({ d, x0, x1, y, color }) => {
   const frame = useCurrentFrame();
   const [a, b] = d.travel!;
   const p = interpolate(frame, [a, b], [0, 1], { ...clamp, easing: Easing.inOut(Easing.sin) });
@@ -452,7 +458,7 @@ const DoodleView: React.FC<{ d: Doodle; theme: Theme; ink: string; i: number }> 
       <div style={{ position: "absolute", left: 0, right: 0, top: y - 100, textAlign: "center", fontFamily: display, fontWeight: 600, fontSize: 44, color: ink, opacity: draw(frame, start + 14, 8) * 0.7 }}>
         {d.mid}
       </div>
-      {d.travel ? <Traveller d={d} x0={x0} x1={x1} y={y} color={theme.accent} ink={ink} /> : null}
+      {d.travel ? <Traveller d={d} x0={x0} x1={x1} y={y} color={theme.accent} /> : null}
     </AbsoluteFill>
   );
 };
@@ -496,7 +502,7 @@ const Captions: React.FC<{ text: string; frames: number; theme: Theme; top: numb
           // les mots apparaissent l'un après l'autre dans la pastille
           const wk = interpolate(local, [k * 2, k * 2 + 4], [0, 1], clamp);
           return (
-            <span key={k} style={{ opacity: wk, color: hot ? (theme.accent === "#DC2626" ? "#FF5A5A" : theme.accent) : undefined }}>
+            <span key={k} style={{ opacity: wk, color: hot ? accentOnDark(theme.accent) : undefined }}>
               {clean}
             </span>
           );
@@ -561,15 +567,19 @@ export const Collage: React.FC<{ scene: CollageScene; theme: Theme; paper: strin
             <BigTitle scene={scene} color={m.ink} accent={theme.accent} />
           </AbsoluteFill>
         ) : null}
+        {scene.cut ? (
+          <AbsoluteFill style={layer(46, 0.03)}>
+            <Cut scene={scene} />
+          </AbsoluteFill>
+        ) : null}
+        {illus.map((il, i) => (
+          <IllusView key={i} il={il} theme={theme} ink={m.ink} />
+        ))}
         <AbsoluteFill style={layer(46, 0.03)}>
-          {scene.cut ? <Cut scene={scene} /> : null}
           {(scene.doodles ?? []).map((d, i) => (
             <DoodleView key={i} d={d} theme={theme} ink={m.ink} i={i} />
           ))}
         </AbsoluteFill>
-        {illus.map((il, i) => (
-          <IllusView key={i} il={il} theme={theme} ink={m.ink} />
-        ))}
       </AbsoluteFill>
       {scene.date ? (
         <div style={{ position: "absolute", left: 80, top: 170 }}>

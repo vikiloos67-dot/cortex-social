@@ -51,3 +51,11 @@ export type Theme = (typeof THEMES)[ThemeSlug];
 
 // Courbe de la charte : cubicBezier(0.23, 1, 0.32, 1).
 export const EASE_OUT = [0.23, 1, 0.32, 1] as const;
+
+// Accent éclairci pour rester lisible sur les pastilles noires.
+export const accentOnDark = (hex: string) => {
+  if (hex === "#DC2626") return "#FF5A5A";
+  const v = parseInt(hex.slice(1), 16);
+  const mix = (c: number) => Math.round(c + (255 - c) * 0.38);
+  return `rgb(${mix(v >> 16)}, ${mix((v >> 8) & 255)}, ${mix(v & 255)})`;
+};

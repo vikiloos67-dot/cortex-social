@@ -67,6 +67,44 @@ export type Illus =
       push: { from: [number, number]; to: [number, number]; label: string };
     };
 
+// Illustrations animées à base de photos (src/reel/photo-illus.tsx).
+export type PhotoIllus =
+  | {
+      kind: "voyage"; // trajet entre deux astres ou deux lieux, avec compteur de distance
+      from: { src: string; label: string; size?: number };
+      to: { src: string; label: string; size?: number };
+      km: number;
+      days?: string[]; // jalons répartis sur le trajet
+    }
+  | { kind: "orbite"; src: string; cy: number; r: number; tours: number; every: number; label: string; lointain?: string } // lointain = astre qui se lève derrière à chaque tour
+  | {
+      kind: "lever"; // un astre se lève derrière un horizon ; cadré par un hublot si `hublot`
+      sol: string;
+      astre: string;
+      size: number; // largeur de l'astre (px)
+      x: number; // position finale de l'astre
+      y: number;
+      depart: number; // position verticale de départ
+      horizon: number; // haut du sol (px)
+      at: number;
+      dur: number;
+      couleur?: boolean;
+      hublot?: { cx: number; cy: number; r: number };
+    }
+  | {
+      kind: "tirage"; // un tirage tombe, tourne vers son sens publié et passe en couleur
+      src: string;
+      top: number;
+      size: number;
+      angle?: number;
+      turnAt?: number;
+      colorAt?: number;
+      legende?: string;
+    }
+  | { kind: "proportion"; top: number; total: number; lit: number; cols: number; legende: string }; // un point = une part du tout
+
+export type AnyIllus = Illus | PhotoIllus;
+
 // Apparitions, au choix par scène pour éviter la répétition.
 export type TitleIn = "letters" | "stamp" | "type" | "wipe";
 export type CutIn = "rise" | "drop" | "pop" | "slide" | "reveal";
@@ -91,7 +129,7 @@ export type CollageScene = {
   band?: Band;
   cut?: Cutout;
   doodles?: Doodle[];
-  illus?: Illus | Illus[];
+  illus?: AnyIllus | AnyIllus[];
   credit?: string;
 };
 

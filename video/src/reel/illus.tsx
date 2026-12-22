@@ -4,7 +4,8 @@ import type { FeatureCollection } from "geojson";
 import { AbsoluteFill, Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Sfx } from "./collage";
 import { draw, roughPath } from "./hand";
-import { Illus } from "./types";
+import { PhotoIllusView } from "./photo-illus";
+import { AnyIllus, Illus } from "./types";
 import { display, EASE_OUT, Theme } from "./theme";
 import land from "../geo/land-110m.json";
 import land50 from "../geo/land-50m.json";
@@ -250,7 +251,7 @@ const MorseDecode: React.FC<{ il: Extract<Illus, { kind: "morse" }>; theme: Them
 };
 
 // Carte régionale posée comme une feuille : villes, poussée ennemie, barrage dessiné.
-const FrontMap: React.FC<{ il: Extract<Illus, { kind: "frontmap" }>; theme: Theme; ink: string }> = ({ il, theme, ink }) => {
+const FrontMap: React.FC<{ il: Extract<Illus, { kind: "frontmap" }>; theme: Theme }> = ({ il, theme }) => {
   const frame = useCurrentFrame() - il.at;
   const { fps } = useVideoConfig();
   const W = 1000;
@@ -330,10 +331,11 @@ const FrontMap: React.FC<{ il: Extract<Illus, { kind: "frontmap" }>; theme: Them
   );
 };
 
-export const IllusView: React.FC<{ il: Illus; theme: Theme; ink: string }> = ({ il, theme, ink }) => {
+export const IllusView: React.FC<{ il: AnyIllus; theme: Theme; ink: string }> = ({ il, theme, ink }) => {
   if (il.kind === "map") return <RadiusMap il={il} theme={theme} ink={ink} />;
   if (il.kind === "ruler") return <HeightRuler il={il} theme={theme} ink={ink} />;
   if (il.kind === "stack") return <PhotoStack il={il} theme={theme} />;
-  if (il.kind === "frontmap") return <FrontMap il={il} theme={theme} ink={ink} />;
-  return <MorseDecode il={il} theme={theme} ink={ink} />;
+  if (il.kind === "frontmap") return <FrontMap il={il} theme={theme} />;
+  if (il.kind === "morse") return <MorseDecode il={il} theme={theme} ink={ink} />;
+  return <PhotoIllusView il={il} theme={theme} ink={ink} />;
 };
