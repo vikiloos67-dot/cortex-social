@@ -1,20 +1,27 @@
-import React from "react";
+import React, { createContext, useContext } from "react";
 import { AbsoluteFill, Audio, Easing, Img, interpolate, random, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Arrow, draw, roughPath, Waves } from "./hand";
 import { BandIn, CollageScene, CutIn, Doodle, TitleIn } from "./types";
 import { accentOnDark, body, display, EASE_OUT, Theme } from "./theme";
 import { IllusView } from "./illus";
 import { Grain } from "./ui";
+import { DEPART_VOIX, reperesVoix, VoixScene } from "./voix";
 
 const ease = Easing.bezier(...EASE_OUT);
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 // Bruitage ponctuel, calé sur l'image où l'élément arrive.
-export const Sfx: React.FC<{ at: number; name: string; volume?: number }> = ({ at, name, volume = 0.5 }) => (
-  <Sequence from={Math.max(0, Math.round(at))} layout="none">
-    <Audio src={staticFile(`sfx/${name}.wav`)} volume={volume} />
-  </Sequence>
-);
+// Sous une voix off, les bruitages passent à l'arrière-plan.
+export const SOUS_VOIX = 0.35;
+const NiveauSfx = createContext(1);
+export const Sfx: React.FC<{ at: number; name: string; volume?: number }> = ({ at, name, volume = 0.5 }) => {
+  const niveau = useContext(NiveauSfx);
+  return (
+    <Sequence from={Math.max(0, Math.round(at))} layout="none">
+      <Audio src={staticFile(`sfx/${name}.wav`)} volume={volume * niveau} />
+    </Sequence>
+  );
+};
 
 // Palette des deux modes : le sombre reprend la charte (#0E100F, crème #FFFCE1).
 export const MODES = {
@@ -45,11 +52,17 @@ const useSettle = (dist: number, dur: number, delay = 0) => {
 // il passe au début de la suivante.
 const LIAISON = /^(le|la|les|l'|un|une|de|du|des|d'|à|au|aux|en|et|ou|que|qui|ne|n'est|se|sa|son|ses|lui|leur|leurs|par|pour|sur|dans|est|ils|elle|il|on|plus)$/i;
 export const chunk = (text: string) => {
-  const words = text.split(" ").filter(Boolean);
+  // *plusieurs mots* : chaque mot garde sa marque de couleur une fois séparé
+  const words = text
+    .replace(/\*([^*]+)\*/g, (_, g: string) => g.split(" ").map((w) => `*${w}*`).join(" "))
+    .split(" ")
+    .filter(Boolean);
   const out: string[][] = [];
   let cur: string[] = [];
-  words.forEach((w) => {
+  words.forEach((w, i) => {
     cur.push(w);
+    // le dernier mot d'une phrase reste avec elle, jamais au début de la suivante
+    if (cur.length === 4 && /[.!?]$/.test((words[i + 1] ?? "").replace(/\*/g, "")) && !/[.:,!?»]$/.test(w)) return;
     const plain = w.replace(/\*/g, "");
     const ends = /[.:,!?»]$/.test(plain) || /^\u00A0?[:?!]$/.test(plain);
     if (cur.length >= 4 || (ends && cur.length >= 2)) {
@@ -65,10 +78,11 @@ export const chunk = (text: string) => {
   return out;
 };
 const LEAD = 8;
-const captionTiming = (text: string, frames: number) => {
+const captionTiming = (text: string, frames: number, voix?: VoixScene) => {
   const chunks = chunk(text);
+  if (voix) return { chunks, beats: reperesVoix(chunks, text, voix) };
   const per = (frames - LEAD - 4) / chunks.length;
-  return { chunks, per, beats: chunks.map((_, i) => LEAD + i * per) };
+  return { chunks, beats: chunks.map((_, i) => LEAD + i * per) };
 };
 
 const PaperBg: React.FC<{ src: string; mode: "dark" | "light"; seed: string }> = ({ src, mode, seed }) => {
@@ -467,13 +481,13 @@ const DoodleView: React.FC<{ d: Doodle; theme: Theme; ink: string; i: number }> 
 
 // Légende en pastilles noires, 2 à 4 mots à la fois ; chaque pastille entre
 // d'un côté différent pour ne pas répéter le même geste.
-const Captions: React.FC<{ text: string; frames: number; theme: Theme; top: number }> = ({ text, frames, theme, top }) => {
+const Captions: React.FC<{ text: string; frames: number; theme: Theme; top: number; voix?: VoixScene }> = ({ text, frames, theme, top, voix }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const { chunks, per } = captionTiming(text, frames);
-  if (frame < LEAD) return null;
-  const idx = Math.min(chunks.length - 1, Math.floor((frame - LEAD) / per));
-  const local = frame - LEAD - idx * per;
+  const { chunks, beats } = captionTiming(text, frames, voix);
+  if (frame < beats[0]) return null;
+  const idx = beats.reduce((acc, b, i) => (frame >= b ? i : acc), 0);
+  const local = frame - beats[idx];
   const pop = spring({ frame: local, fps, config: { damping: 200, mass: 0.4 } });
   return (
     <div style={{ position: "absolute", left: 60, right: 60, top, display: "flex", justifyContent: "center" }}>
@@ -544,7 +558,20 @@ const Signoff: React.FC<{ frames: number; ink: string }> = ({ frames, ink }) => 
   );
 };
 
-export const Collage: React.FC<{ scene: CollageScene; theme: Theme; paper: string; index: number }> = ({ scene, theme, paper, index }) => {
+type CollageProps = { scene: CollageScene; theme: Theme; paper: string; index: number };
+
+export const Collage: React.FC<CollageProps> = (props) => (
+  <NiveauSfx.Provider value={props.scene.voix ? SOUS_VOIX : 1}>
+    <Feuille {...props} />
+    {props.scene.voix ? (
+      <Sequence from={DEPART_VOIX} layout="none">
+        <Audio src={staticFile(props.scene.voix.src)} />
+      </Sequence>
+    ) : null}
+  </NiveauSfx.Provider>
+);
+
+const Feuille: React.FC<CollageProps> = ({ scene, theme, paper, index }) => {
   const frame = useCurrentFrame();
   const m = MODES[scene.mode];
   const dateIn = spring({ frame: frame - 6, fps: 30, config: { damping: 12, mass: 0.5 } });
@@ -603,7 +630,7 @@ export const Collage: React.FC<{ scene: CollageScene; theme: Theme; paper: strin
           </span>
         </div>
       ) : null}
-      <Captions text={scene.caption} frames={scene.frames} theme={theme} top={scene.captionTop ?? 1430} />
+      <Captions text={scene.caption} frames={scene.frames} theme={theme} top={scene.captionTop ?? 1430} voix={scene.voix} />
       {scene.signoff ? <Signoff frames={scene.frames} ink={m.ink} /> : null}
       {scene.credit ? (
         <div style={{ position: "absolute", right: 60, top: 104, fontFamily: body, fontSize: 22, color: m.ink, opacity: 0.55 }}>{scene.credit}</div>

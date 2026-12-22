@@ -11,7 +11,7 @@ Chaque passage produit la prochaine vidéo « à produire » du calendrier, avec
 4. **Faits** : vérifier chaque date, chiffre et citation dans deux sources, dont une de référence (musée, archive, institution). Ce qui reste incertain est présenté comme tel ou retiré. Noter les sources en tête du fichier d'épisode.
 5. **Images** : `python3 outils/images.py chercher "<Catégorie Commons>" [filtre]`, puis `prendre <slug> <liste.json>`. Domaine public ou CC0 uniquement, l'outil refuse le reste. Compter 8 à 14 images. Regarder une planche avant de choisir.
 6. **Détourage** : `$PY outils/detourer.py portrait|objet|astre <photo>`. Vérifier chaque PNG ; un détourage raté devient une photo en bande ou en tirage.
-7. **Épisode** : `src/episodes/<slug>.ts`, à ajouter dans `src/Root.tsx`. Modèles : `lever-de-terre.ts`, `eiffel.ts`.
+7. **Épisode** : `src/episodes/<slug>.ts`, à ajouter dans `src/Root.tsx`. Modèles : `lever-de-terre.ts`, `eiffel.ts`. Puis la voix off (section « Son »), qui fixe les durées.
 8. **Aperçu** : `npx remotion render <slug> /tmp/apercu.mp4 --scale=0.25`, puis regarder au moins deux images par scène : textes coupés, éléments superposés, sujet caché, image vide.
 9. **Rendu** : `npx tsc --noEmit`, puis `npx remotion render <slug> out/<slug>.mp4 --crf=20` en arrière-plan (plusieurs minutes).
 10. **Contrôle** : `$PY outils/controle.py out/<slug>.mp4 /tmp/planche.jpg` doit réussir. Regarder la planche.
@@ -37,11 +37,21 @@ Organisation « My organization » `6b17effeaa0b5c0fc1f0d6fb`, canal Instagram `
 
 ## Son
 
-Par défaut, pas de voix off : les légendes portent le récit et les bruitages accompagnent l'image.
+Chaque vidéo a une voix off ElevenLabs (demande de Victor, 22/12/2026) : narrateur français posé, style documentaire,
+toujours la même voix. Les générations consomment ses crédits : relire le texte avant, une prise par scène, ne refaire
+que les scènes ratées.
 
-Étape optionnelle : si les outils ElevenLabs sont accessibles au début du passage, ajouter une voix française de
-narrateur posée, style documentaire. Un enregistrement par scène, durées et légendes calées sur la voix, bruitages
-baissés dessous. Sinon, continuer sans et ne pas reproposer le connecteur (demande de Victor, 22/12/2026).
+1. Texte lu dans `planning/voix/<slug>.json`, une entrée par scène. Même nombre de phrases que la légende, nombres et
+   dates en toutes lettres. Compter 52 à 62 s de lecture, environ 15 caractères par seconde.
+2. Générer un fichier par scène avec les outils ElevenLabs (`creative_generate_speech`), les ranger dans un dossier hors
+   du dépôt sous les noms `01.mp3`, `02.mp3`…
+3. `python3 outils/voix.py <slug> <dossier>` coupe les bords, règle le volume, repère les phrases et écrit
+   `public/voix/<slug>/` et `src/episodes/<slug>.voix.json`.
+4. Dans l'épisode, passer les scènes par `avecVoix(episode, voix)` (`src/reel/voix.ts`) : durées, légendes et repères
+   d'animation suivent la voix, les bruitages passent dessous.
+
+Si les outils ElevenLabs manquent au moment du passage, produire la vidéo sans voix, le dire à Victor en une phrase,
+et ne pas reproposer le connecteur.
 
 ## Règles de style
 

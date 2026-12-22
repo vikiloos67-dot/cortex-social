@@ -1,4 +1,5 @@
 import { ThemeSlug } from "./theme";
+import type { VoixScene } from "./voix";
 
 // Un épisode = une liste de scènes en collage.
 // Dans les légendes, *mot* passe en couleur de thématique.
@@ -131,6 +132,7 @@ export type CollageScene = {
   doodles?: Doodle[];
   illus?: AnyIllus | AnyIllus[];
   credit?: string;
+  voix?: VoixScene; // posé par avecVoix()
 };
 
 export type Scene = CollageScene;
