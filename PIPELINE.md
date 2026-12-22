@@ -1,5 +1,7 @@
 # Pipeline hebdomadaire Cortex (exécuté chaque jeudi)
 
+> En pause depuis le 22/12/2026 : uniquement des vidéos, voir `video/AGENT.md`.
+
 1. `bash setup.sh` puis lire `planning/planning-editorial.xlsx` : repérer la semaine suivante (lundi → dimanche).
 2. Écrire `engine/varW{N}.py` sur le modèle de `engine/varW1.py` (+ `vert_add.py` pour Reels/stories) :
    - 1 carrousel ou format par jour selon le planning (Lun Histoire, Mar Sciences/Reel, Mer Quiz + stories, Jeu Arts, Ven Géo/Reel, Sam Le mot, Dim Révision des 5 faits de la semaine).

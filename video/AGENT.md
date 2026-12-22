@@ -42,7 +42,8 @@ Organisation « My organization » `6b17effeaa0b5c0fc1f0d6fb`. La même vidéo p
   `automatique` : publication programmée. **Seul Victor fait passer ce réglage à `automatique`.**
 - Textes : l'accroche, une à trois phrases, une invitation à s'abonner, les crédits photo. Vouvoiement, espaces
   insécables, pas de tiret cadratin.
-- L'offre gratuite accepte 10 publications programmées par canal ; celles du jeudi comptent sur Instagram.
+- L'offre gratuite accepte 10 publications programmées par canal.
+- Uniquement des vidéos (décision de Victor du 22/12/2026) : aucun post photo, carrousel ou story en image. La production du jeudi est en pause ; ses anciens brouillons restent dans Buffer, ne pas les programmer.
 - Un canal refusé n'arrête pas les autres. Si Buffer refuse l'envoi, livrer la vidéo dans le fil avec ses textes.
 
 ## Son

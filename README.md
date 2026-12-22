@@ -11,6 +11,8 @@ Moteur de production des posts Instagram de **Cortex** (@cortexmemo.app) : cultu
 - `video/` : vidéo du jour (Remotion), mode opératoire dans `video/AGENT.md` ; calendrier dans `planning/videos.json`.
 
 ## Cycle hebdomadaire
+> En pause depuis le 22/12/2026 : Victor ne veut plus que des vidéos (voir `video/AGENT.md`).
+
 Chaque jeudi, une tâche planifiée lit le planning de la semaine suivante, génère et rend les visuels, monte les Reels, pousse ici, puis crée les publications dans Buffer.
 
 Limites : les stickers interactifs (quiz, sondage) des stories s'ajoutent à la main dans Instagram.
