@@ -19,7 +19,7 @@ Chaque passage produit la prochaine vidéo « à produire » du calendrier, avec
     - copier la vidéo dans `/mnt/project-files/videos/` et la joindre au message ;
     - image de couverture 480 px de large dans `planning/couvertures/<slug>.jpg` ;
     - Buffer (voir plus bas), puis `calendrier.py statut <slug> "à valider"` et `calendrier.py note <slug> buffer=<id>` ;
-    - `calendrier.py page <fichier>` et republier la page du calendrier ;
+    - `calendrier.py page <fichier>` sous `/home/user/`, puis mettre à jour l'artifact `320584c4-6df5-44d3-9b76-0c4a7fe572fa` (`publish_files`, avec sa version actuelle) ;
     - commit et push. Ne jamais mettre de MP4 dans le dépôt.
 12. **Message à Victor** : trois phrases au plus. Le sujet, la date de publication, ce qui demande son avis.
 
@@ -33,6 +33,12 @@ Organisation « My organization » `6b17effeaa0b5c0fc1f0d6fb`, canal Instagram `
 - Légende : l'accroche, deux ou trois phrases, une invitation à s'abonner, les crédits photo, 5 à 8 mots-dièse. Vouvoiement, espaces insécables, pas de tiret cadratin.
 - L'offre gratuite limite à 10 publications programmées, partagées avec la production du jeudi.
 - Si Buffer refuse l'envoi, livrer quand même la vidéo dans le fil et le dire.
+
+## Voix off
+
+Victor a choisi ElevenLabs, avec une voix française de narrateur posée, style documentaire. Tant que le connecteur
+n'est pas utilisable, livrer sans voix off et le dire. Une fois la voix en place : un enregistrement par scène,
+la durée de chaque scène et les légendes calées sur la voix, bruitages baissés dessous.
 
 ## Règles de style
 
