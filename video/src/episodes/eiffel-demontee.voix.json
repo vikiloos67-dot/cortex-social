@@ -2,15 +2,15 @@
   "scenes": [
     {
       "src": "voix/eiffel-demontee/01.mp3",
-      "duree": 3.744,
+      "duree": 5.424,
       "phrases": [
         [
           0,
-          1.803
+          2.96
         ],
         [
-          2.215,
-          3.744
+          3.506,
+          5.424
         ]
       ]
     },

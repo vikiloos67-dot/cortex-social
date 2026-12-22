@@ -16,17 +16,20 @@ const episode: Episode = {
   scenes: [
     {
       kind: "collage",
-      frames: 90,
+      frames: 170,
       mode: "dark",
-      big: "DÉMONTÉE",
-      bigTop: 600,
-      enter: { title: "letters", cut: "rise" },
+      big: "DISPARUE",
+      bigTop: 620,
+      enter: { title: "stamp", cut: "pop" },
       cut: { src: "eiffel/cut/tour-1909.png", height: 1290, bottom: 1440 },
       doodles: [
-        { kind: "arrow", from: [930, 1200], to: [660, 980], at: 24 },
-        { kind: "cutline", y: 1010, x0: 200, x1: 880, at: 46 },
+        { kind: "cutline", y: 1010, x0: 200, x1: 880, at: 20 },
+        { kind: "sticker", x: 90, y: 1090, text: "À démonter", style: "red", rotate: -5, size: 72, at: 40 },
+        { kind: "sticker", x: 700, y: 1120, text: `Dès 1910${n}?`, rotate: 4, size: 58, at: 62 },
+        { kind: "circle", cx: 790, cy: 400, rx: 170, ry: 130, at: 104 },
+        { kind: "sticker", x: 640, y: 540, text: `Invisible${n}!`, style: "red", rotate: 4, size: 72, at: 126 },
       ],
-      caption: "La tour Eiffel devait être *démontée*. Voici comment elle a *survécu*.",
+      caption: "La tour Eiffel aurait dû *disparaître* il y a plus de cent ans. Ce qui l'a sauvée est *invisible*.",
     },
     {
       kind: "collage",

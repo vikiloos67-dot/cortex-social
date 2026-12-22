@@ -398,7 +398,7 @@ const DoodleView: React.FC<{ d: Doodle; theme: Theme; ink: string; i: number }> 
     return (
       <AbsoluteFill>
         <Svg>
-          <line x1={d.x0} x2={x} y1={d.y} y2={d.y} stroke={theme.accent} strokeWidth={8} strokeDasharray="26 16" strokeLinecap="round" />
+          {p > 0 ? <line x1={d.x0} x2={x} y1={d.y} y2={d.y} stroke={theme.accent} strokeWidth={8} strokeDasharray="26 16" strokeLinecap="round" /> : null}
         </Svg>
         {p > 0 && p < 1.01 ? (
           <div style={{ position: "absolute", left: x - 34, top: d.y - 44, fontSize: 64, color: theme.accent, transform: "rotate(-90deg)", opacity: p >= 1 ? 0 : 1 }}>✂</div>
