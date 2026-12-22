@@ -1,0 +1,287 @@
+{
+ "heure": "12:30",
+ "fuseau": "Europe/Luxembourg",
+ "publication": "brouillon",
+ "videos": [
+  {
+   "date": "2026-12-24",
+   "slug": "lever-de-terre",
+   "theme": "voyages-decouvertes",
+   "accroche": "La photo de la Terre que personne n'avait prévue",
+   "sujet": "Apollo 8, 24 décembre 1968",
+   "anniversaire": true,
+   "illustrations": "Hublot, orbite, tirage qui passe en couleur",
+   "statut": "à valider"
+  },
+  {
+   "date": "2026-12-25",
+   "slug": "noel-25-decembre",
+   "theme": "histoire",
+   "accroche": "Pourquoi Noël tombe un 25 décembre",
+   "sujet": "Rome, IVe siècle ; présenter les deux hypothèses des historiens",
+   "anniversaire": true,
+   "illustrations": "Frise, calendrier romain, mosaïques",
+   "statut": "à produire"
+  },
+  {
+   "date": "2026-12-26",
+   "slug": "radium-curie",
+   "theme": "sciences",
+   "accroche": "Le métal qui brillait dans le noir",
+   "sujet": "Pierre et Marie Curie annoncent le radium, 26 décembre 1898",
+   "anniversaire": true,
+   "illustrations": "Tonnes de minerai contre décigramme, hangar de la rue Lhomond",
+   "statut": "à produire"
+  },
+  {
+   "date": "2026-12-27",
+   "slug": "beagle-darwin",
+   "theme": "nature-environnement",
+   "accroche": "Le voyage qui a changé notre place dans la nature",
+   "sujet": "Darwin embarque sur le Beagle, 27 décembre 1831",
+   "anniversaire": true,
+   "illustrations": "Carte du trajet, becs des pinsons",
+   "statut": "à produire"
+  },
+  {
+   "date": "2026-12-28",
+   "slug": "cinematographe-lumiere",
+   "theme": "cinema-musique",
+   "accroche": "33 spectateurs, un café, et le cinéma démarre",
+   "sujet": "Première séance publique payante, 28 décembre 1895",
+   "anniversaire": true,
+   "illustrations": "Pellicule, photogrammes, affiche",
+   "statut": "à produire"
+  },
+  {
+   "date": "2026-12-29",
+   "slug": "neurones-cajal",
+   "theme": "psychologie-esprit",
+   "accroche": "Il a dessiné votre cerveau avant tout le monde",
+   "sujet": "Santiago Ramón y Cajal et les 86 milliards de neurones",
+   "anniversaire": false,
+   "illustrations": "Dessins de Cajal, proportion",
+   "statut": "à produire"
+  },
+  {
+   "date": "2026-12-30",
+   "slug": "samoa-jour-saute",
+   "theme": "geographie-monde",
+   "accroche": "Le 30 décembre 2011 n'a jamais existé aux Samoa",
+   "sujet": "Changement de côté de la ligne de date",
+   "anniversaire": true,
+   "illustrations": "Carte, calendrier déchiré",
+   "statut": "à produire"
+  },
+  {
+   "date": "2026-12-31",
+   "slug": "edison-ampoule",
+   "theme": "technologie-ia",
+   "accroche": "La nuit où une rue s'est allumée",
+   "sujet": "Démonstration publique d'Edison à Menlo Park, 31 décembre 1879",
+   "anniversaire": true,
+   "illustrations": "Filament, rue qui s'éclaire",
+   "statut": "à produire"
+  },
+  {
+   "date": "2027-01-01",
+   "slug": "hubble-galaxies",
+   "theme": "sciences",
+   "accroche": "Le jour où l'Univers est devenu immense",
+   "sujet": "Les mesures de Hubble sur Andromède, présentées le 1er janvier 1925",
+   "anniversaire": true,
+   "illustrations": "Plaque photo annotée, échelle des distances",
+   "statut": "à produire"
+  },
+  {
+   "date": "2027-01-02",
+   "slug": "janvier-janus",
+   "theme": "litterature-langues",
+   "accroche": "Janvier porte le nom d'un dieu à deux visages",
+   "sujet": "Janus et l'origine des noms de mois",
+   "anniversaire": false,
+   "illustrations": "Statue détourée, mois en étiquettes",
+   "statut": "à produire"
+  },
+  {
+   "date": "2027-01-03",
+   "slug": "toutankhamon-sarcophage",
+   "theme": "histoire",
+   "accroche": "Un tombeau dans un tombeau dans un tombeau",
+   "sujet": "Carter atteint le sarcophage de Toutânkhamon, 3 janvier 1924",
+   "anniversaire": true,
+   "illustrations": "Coupe des chapelles emboîtées, photos de Burton",
+   "statut": "à produire"
+  },
+  {
+   "date": "2027-01-04",
+   "slug": "joconde-retour",
+   "theme": "arts-design",
+   "accroche": "Le vol qui a rendu la Joconde célèbre",
+   "sujet": "La Joconde revient au Louvre, 4 janvier 1914",
+   "anniversaire": true,
+   "illustrations": "Mur vide, trajet Paris-Florence, unes de presse",
+   "statut": "à produire"
+  },
+  {
+   "date": "2027-01-05",
+   "slug": "golden-gate",
+   "theme": "technologie-ia",
+   "accroche": "Le pont qu'on disait impossible",
+   "sujet": "Début du chantier du Golden Gate, 5 janvier 1933",
+   "anniversaire": true,
+   "illustrations": "Règle de hauteur, filet de sécurité",
+   "statut": "à produire"
+  },
+  {
+   "date": "2027-01-06",
+   "slug": "wegener-continents",
+   "theme": "geographie-monde",
+   "accroche": "On s'est moqué de lui pendant 50 ans",
+   "sujet": "Wegener présente la dérive des continents, 6 janvier 1912",
+   "anniversaire": true,
+   "illustrations": "Continents découpés qui s'emboîtent",
+   "statut": "à produire"
+  },
+  {
+   "date": "2027-01-07",
+   "slug": "galilee-jupiter",
+   "theme": "sciences",
+   "accroche": "Quatre points qui ont déplacé la Terre",
+   "sujet": "Galilée voit les lunes de Jupiter, 7 janvier 1610",
+   "anniversaire": true,
+   "illustrations": "Croquis de Galilée, orbites",
+   "statut": "à produire"
+  },
+  {
+   "date": "2027-01-08",
+   "slug": "palais-memoire",
+   "theme": "psychologie-esprit",
+   "accroche": "Une méthode de 2 500 ans pour tout retenir",
+   "sujet": "Simonide et la méthode des lieux",
+   "anniversaire": false,
+   "illustrations": "Plan de maison, objets posés",
+   "statut": "à produire"
+  },
+  {
+   "date": "2027-01-09",
+   "slug": "premiere-photo-humain",
+   "theme": "arts-design",
+   "accroche": "Le premier humain jamais photographié ignorait tout",
+   "sujet": "Boulevard du Temple, Daguerre, 1838",
+   "anniversaire": false,
+   "illustrations": "Zoom sur la silhouette, temps de pose",
+   "statut": "à produire"
+  },
+  {
+   "date": "2027-01-10",
+   "slug": "metro-londres",
+   "theme": "societe-politique",
+   "accroche": "Des trains à vapeur sous une ville",
+   "sujet": "Ouverture du premier métro, Londres, 10 janvier 1863",
+   "anniversaire": true,
+   "illustrations": "Coupe du tunnel, carte de la ligne",
+   "statut": "à produire"
+  },
+  {
+   "date": "2027-01-11",
+   "slug": "rubicon-cesar",
+   "theme": "histoire",
+   "accroche": "La petite rivière qui a fait tomber une République",
+   "sujet": "César franchit le Rubicon, janvier 49 av. J.-C.",
+   "anniversaire": true,
+   "illustrations": "Carte d'Italie, buste détouré",
+   "statut": "à produire"
+  },
+  {
+   "date": "2027-01-12",
+   "slug": "sommeil-souvenirs",
+   "theme": "sante-corps",
+   "accroche": "Votre cerveau révise pendant que vous dormez",
+   "sujet": "Sommeil et consolidation de la mémoire",
+   "anniversaire": false,
+   "illustrations": "Courbe de la nuit, comparaison avec et sans sommeil",
+   "statut": "à produire"
+  },
+  {
+   "date": "2027-01-13",
+   "slug": "j-accuse",
+   "theme": "litterature-langues",
+   "accroche": "Une lettre à la une, et la France se coupe en deux",
+   "sujet": "Zola publie « J'accuse…! », 13 janvier 1898",
+   "anniversaire": true,
+   "illustrations": "Vraie une de L'Aurore, tirage en proportion",
+   "statut": "à produire"
+  },
+  {
+   "date": "2027-01-14",
+   "slug": "proust-madeleine",
+   "theme": "litterature-langues",
+   "accroche": "Pourquoi une odeur réveille un souvenir",
+   "sujet": "Proust, la madeleine et la mémoire involontaire",
+   "anniversaire": false,
+   "illustrations": "Manuscrits, trajet du nez au cerveau",
+   "statut": "à produire"
+  },
+  {
+   "date": "2027-01-15",
+   "slug": "melasse-boston",
+   "theme": "histoire",
+   "accroche": "La vague de sucre qui a noyé un quartier",
+   "sujet": "Inondation de mélasse de Boston, 15 janvier 1919",
+   "anniversaire": true,
+   "illustrations": "Carte du quartier, hauteur de vague, vitesse",
+   "statut": "à produire"
+  },
+  {
+   "date": "2027-01-16",
+   "slug": "don-quichotte",
+   "theme": "litterature-langues",
+   "accroche": "Le roman qui se moque de lui-même",
+   "sujet": "Don Quichotte paraît à Madrid, janvier 1605",
+   "anniversaire": true,
+   "illustrations": "Gravures de Doré détourées",
+   "statut": "à produire"
+  },
+  {
+   "date": "2027-01-17",
+   "slug": "franklin-foudre",
+   "theme": "sciences",
+   "accroche": "Il a attrapé la foudre avec une clé",
+   "sujet": "Benjamin Franklin, né le 17 janvier 1706, et le paratonnerre",
+   "anniversaire": true,
+   "illustrations": "Cerf-volant dessiné, part de légende",
+   "statut": "à produire"
+  },
+  {
+   "date": "2027-01-18",
+   "slug": "bibliotheque-alexandrie",
+   "theme": "histoire",
+   "accroche": "La bibliothèque qui n'a pas brûlé en un jour",
+   "sujet": "Alexandrie : un déclin en plusieurs siècles",
+   "anniversaire": false,
+   "illustrations": "Frise, carte, rouleaux en proportion",
+   "statut": "à produire"
+  },
+  {
+   "date": "2027-01-19",
+   "slug": "repetition-espacee",
+   "theme": "psychologie-esprit",
+   "accroche": "Réviser moins, retenir plus",
+   "sujet": "Ebbinghaus et la répétition espacée",
+   "anniversaire": false,
+   "illustrations": "Courbe de l'oubli qui se redresse",
+   "statut": "à produire"
+  },
+  {
+   "date": "2027-01-20",
+   "slug": "jours-disparus-1582",
+   "theme": "societe-politique",
+   "accroche": "Dix jours effacés du calendrier",
+   "sujet": "Passage au calendrier grégorien, octobre 1582",
+   "anniversaire": false,
+   "illustrations": "Calendrier déchiré, dérive en jours",
+   "statut": "à produire"
+  }
+ ]
+}

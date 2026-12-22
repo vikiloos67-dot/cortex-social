@@ -1,0 +1,65 @@
+# Vidéo du jour : mode opératoire
+
+Une vidéo de culture générale par jour pour @cortexmemo.app, à 12 h 30 (Europe/Luxembourg).
+Chaque passage produit la prochaine vidéo « à produire » du calendrier, avec au moins un jour d'avance.
+
+## Le passage quotidien
+
+1. `git pull`, puis `video/installer.sh`. `PY=~/.outils-video/bin/python`.
+2. **Retours de Victor** : lire ses derniers messages. Un retour sur le style s'ajoute à « Règles de style » ci-dessous et vaut pour toutes les vidéos suivantes. Corriger d'abord une vidéo refusée.
+3. **Calendrier** : `python3 outils/calendrier.py prochain`. S'il reste moins de 14 sujets, en ajouter 14 dans `planning/videos.json` : anniversaires vérifiés en priorité, jamais deux fois la même thématique de suite, aucun sujet déjà traité dans `weeks/` ou `planning/planning-editorial.xlsx` la même semaine.
+4. **Faits** : vérifier chaque date, chiffre et citation dans deux sources, dont une de référence (musée, archive, institution). Ce qui reste incertain est présenté comme tel ou retiré. Noter les sources en tête du fichier d'épisode.
+5. **Images** : `python3 outils/images.py chercher "<Catégorie Commons>" [filtre]`, puis `prendre <slug> <liste.json>`. Domaine public ou CC0 uniquement, l'outil refuse le reste. Compter 8 à 14 images. Regarder une planche avant de choisir.
+6. **Détourage** : `$PY outils/detourer.py portrait|objet|astre <photo>`. Vérifier chaque PNG ; un détourage raté devient une photo en bande ou en tirage.
+7. **Épisode** : `src/episodes/<slug>.ts`, à ajouter dans `src/Root.tsx`. Modèles : `lever-de-terre.ts`, `eiffel.ts`.
+8. **Aperçu** : `npx remotion render <slug> /tmp/apercu.mp4 --scale=0.25`, puis regarder au moins deux images par scène : textes coupés, éléments superposés, sujet caché, image vide.
+9. **Rendu** : `npx tsc --noEmit`, puis `npx remotion render <slug> out/<slug>.mp4 --crf=20` en arrière-plan (plusieurs minutes).
+10. **Contrôle** : `$PY outils/controle.py out/<slug>.mp4 /tmp/planche.jpg` doit réussir. Regarder la planche.
+11. **Livraison** :
+    - copier la vidéo dans `/mnt/project-files/videos/` et la joindre au message ;
+    - image de couverture 480 px de large dans `planning/couvertures/<slug>.jpg` ;
+    - Buffer (voir plus bas), puis `calendrier.py statut <slug> "à valider"` et `calendrier.py note <slug> buffer=<id>` ;
+    - `calendrier.py page <fichier>` et republier la page du calendrier ;
+    - commit et push. Ne jamais mettre de MP4 dans le dépôt.
+12. **Message à Victor** : trois phrases au plus. Le sujet, la date de publication, ce qui demande son avis.
+
+## Buffer
+
+Organisation « My organization » `6b17effeaa0b5c0fc1f0d6fb`, canal Instagram `6b17f0ad5ead0a865d57e24d`.
+
+- `upload_asset` avec `file` (nom, taille exacte), puis `curl --fail-with-body -X PUT --data-binary @<mp4> "<url>"`, puis `list_assets` jusqu'à « ready ».
+- `create_post` : type `reel`, `shouldShareToFeed: true`, `customScheduled` à 12 h 30 le jour prévu.
+- `publication` dans `planning/videos.json` décide du mode. `brouillon` : `saveToDraft: true`, Victor publie ou valide. `automatique` : publication programmée. **Seul Victor fait passer ce réglage à `automatique`.**
+- Légende : l'accroche, deux ou trois phrases, une invitation à s'abonner, les crédits photo, 5 à 8 mots-dièse. Vouvoiement, espaces insécables, pas de tiret cadratin.
+- L'offre gratuite limite à 10 publications programmées, partagées avec la production du jeudi.
+- Si Buffer refuse l'envoi, livrer quand même la vidéo dans le fil et le dire.
+
+## Règles de style
+
+Issues des retours de Victor sur les pilotes.
+
+- Collage : photo noir et blanc détourée devant un très gros titre, papier déchiré, parallaxe. La couleur vient de la thématique (`src/reel/theme.ts`).
+- Durée de 61 à 70 s. 9 à 11 scènes de 3 à 7 s, première phrase intrigante en moins de 3,5 s.
+- À chaque phrase, un nouvel élément visuel. Un chiffre, une distance ou une durée s'illustre : carte, règle, proportion, frise. À défaut, une photo.
+- Un élément entre, s'arrête, courte pause, puis la suite. Pas d'à-coup, pas de zoom rapide, pas de curseur ou de barre qui reste sur un titre.
+- Jamais plus d'une seconde figée : la caméra lente du gabarit s'en charge.
+- Varier : deux scènes voisines n'ont ni la même transition, ni la même apparition, ni le même fond.
+- Pas de carte Question/Réponse de l'application. La fin est le tampon Cortex (`signoff`).
+- Zones d'Instagram : rien d'important sous 1540 px ni au-dessus de 150 px. Garder les textes entre 70 et 1010 px.
+- Au moins une illustration nouvelle par semaine dans `src/reel/photo-illus.tsx`, écrite pour resservir.
+
+## Boîte à outils des scènes
+
+| Besoin | Élément |
+| --- | --- |
+| Distance sur une carte | `map` |
+| Avancée, front, région | `frontmap` |
+| Trajet avec compteur | `voyage` |
+| Hauteur comparée | `ruler`, `obelisk` |
+| Part d'un tout | `proportion` |
+| Répétition, rotation | `orbite` |
+| Apparition derrière un horizon, vue par un hublot | `lever` |
+| Une photo vedette, passage en couleur | `tirage` |
+| Plusieurs photos datées | `stack` |
+| Durée, échéance | `timeline` |
+| Nom, citation, chiffre | `sticker` |

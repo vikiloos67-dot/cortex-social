@@ -10,8 +10,10 @@ couleur de la thématique (charte Cortex, `src/reel/theme.ts`).
   (faits avec `rembg`, modèles `u2net_human_seg` pour les portraits, `isnet-general-use` pour les objets).
 - Polices embarquées dans `public/fonts/` (Inter Tight, Inter).
 
+Production quotidienne : voir [AGENT.md](AGENT.md). Outils : `outils/` (images, détourage, contrôle, calendrier).
+
 ```bash
-npm i
+./installer.sh
 npx remotion studio                                   # aperçu
 npx remotion render eiffel-demontee out/eiffel.mp4    # rendu
 ```

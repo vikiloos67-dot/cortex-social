@@ -8,6 +8,7 @@ Moteur de production des posts Instagram de **Cortex** (@cortexmemo.app) : cultu
 - `render/` : rendu PNG (Playwright + Chrome) et montage des Reels (`make_reel.py`, ffmpeg).
 - `assets/pd/` : images du domaine public (atlas 1886, gravures, portraits) ; `assets/gen/` : autres visuels.
 - `weeks/SXX/` : visuels prêts à publier, servis à Buffer via `raw.githubusercontent.com`.
+- `video/` : vidéo du jour (Remotion), mode opératoire dans `video/AGENT.md` ; calendrier dans `planning/videos.json`.
 
 ## Cycle hebdomadaire
 Chaque jeudi, une tâche planifiée lit le planning de la semaine suivante, génère et rend les visuels, monte les Reels, pousse ici, puis crée les publications dans Buffer.
