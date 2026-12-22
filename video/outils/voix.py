@@ -2,6 +2,7 @@
 """Prépare la voix off d'un épisode à partir de la lecture ElevenLabs.
 
   voix.py <slug> <lecture.mp3 | dossier>
+  voix.py <slug> <extrait.mp3> --scene N    refait une seule scène (une accroche, par exemple)
 
 Soit une lecture complète, coupée sur les longues pauses entre scènes, soit un
 dossier avec 01.mp3, 02.mp3… dans l'ordre de planning/voix/<slug>.json.
@@ -65,6 +66,27 @@ def couper(f, n):
     return dossier
 
 
+def preparer(slug, i, brut, texte):
+    final = VIDEO / "public" / "voix" / slug / f"{i:02d}.mp3"
+    ff("-i", brut, "-af", f"{BORDS},areverse,{BORDS},areverse,loudnorm=I=-16:TP=-1.5:LRA=7", "-ar", 48000, "-ac", 1, "-b:a", "128k", final)
+    t = duree(final)
+    scene = {"src": f"voix/{slug}/{i:02d}.mp3", "duree": round(t, 3), "phrases": reperes(final, texte, t)}
+    print(f"{i:02d}  {t:5.2f} s  {len(texte) / t:4.1f} car./s  {scene['phrases']}")
+    return scene
+
+
+def ecrire(slug, scenes):
+    (VIDEO / "src" / "episodes" / f"{slug}.voix.json").write_text(json.dumps({"scenes": scenes}, indent=2, ensure_ascii=False) + "\n")
+    print(f"voix : {sum(s['duree'] for s in scenes):.1f} s au total")
+
+
+def une_scene(slug, source, n):
+    textes = json.loads((VIDEO.parent / "planning" / "voix" / f"{slug}.json").read_text())["scenes"]
+    scenes = json.loads((VIDEO / "src" / "episodes" / f"{slug}.voix.json").read_text())["scenes"]
+    scenes[n - 1] = preparer(slug, n, source, textes[n - 1])
+    ecrire(slug, scenes)
+
+
 def main(slug, source):
     textes = json.loads((VIDEO.parent / "planning" / "voix" / f"{slug}.json").read_text())["scenes"]
     dossier = Path(source) if Path(source).is_dir() else couper(source, len(textes))
@@ -75,16 +97,14 @@ def main(slug, source):
         brut = next(iter(sorted(dossier.glob(f"{i:02d}.*"))), None)
         if brut is None:
             sys.exit(f"enregistrement {i:02d} absent de {dossier}")
-        final = sortie / f"{i:02d}.mp3"
-        ff("-i", brut, "-af", f"{BORDS},areverse,{BORDS},areverse,loudnorm=I=-16:TP=-1.5:LRA=7", "-ar", 48000, "-ac", 1, "-b:a", "128k", final)
-        t = duree(final)
-        scenes.append({"src": f"voix/{slug}/{i:02d}.mp3", "duree": round(t, 3), "phrases": reperes(final, texte, t)})
-        print(f"{i:02d}  {t:5.2f} s  {len(texte) / t:4.1f} car./s  {scenes[-1]['phrases']}")
-    (VIDEO / "src" / "episodes" / f"{slug}.voix.json").write_text(json.dumps({"scenes": scenes}, indent=2, ensure_ascii=False) + "\n")
-    print(f"voix : {sum(s['duree'] for s in scenes):.1f} s au total")
+        scenes.append(preparer(slug, i, brut, texte))
+    ecrire(slug, scenes)
 
 
 if __name__ == "__main__":
+    if len(sys.argv) == 5 and sys.argv[3] == "--scene":
+        une_scene(sys.argv[1], sys.argv[2], int(sys.argv[4]))
+        sys.exit()
     if len(sys.argv) != 3:
         sys.exit(__doc__)
     main(*sys.argv[1:])

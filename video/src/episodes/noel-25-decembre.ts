@@ -20,19 +20,19 @@ const episode: Episode = {
   scenes: [
     {
       kind: "collage",
-      frames: 186,
+      frames: 180,
       mode: "dark",
       big: `25${n}DÉC.`,
       bigTop: 1120,
-      bigDelay: 84,
       enter: { title: "stamp", band: "slap" },
       band: { src: `${d}/honthorst.jpg`, top: 240, height: 820, rotate: -2, focus: [62, 50] },
       doodles: [
-        { kind: "circle", cx: 660, cy: 780, rx: 260, ry: 150, at: 22 },
-        { kind: "sticker", x: 80, y: 330, text: `Né quand${n}?`, style: "red", rotate: -5, size: 72, at: 46 },
-        { kind: "sticker", x: 610, y: 1030, text: `Pourquoi${n}?`, rotate: 5, size: 64, at: 116 },
+        { kind: "underline", y: 1252, x0: 170, x1: 910, at: 30 },
+        { kind: "sticker", x: 90, y: 1010, text: `Mauvais jour${n}?`, style: "red", rotate: -5, size: 84, at: 44 },
+        { kind: "circle", cx: 660, cy: 780, rx: 260, ry: 150, at: 92 },
+        { kind: "sticker", x: 80, y: 330, text: `Né quand${n}?`, rotate: 4, size: 72, at: 124 },
       ],
-      caption: "La Bible ne dit *jamais* quand Jésus est né. Alors pourquoi fête-t-on Noël le *25 décembre*\u00A0?",
+      caption: `Et si on fêtait Noël le *mauvais jour*${n}? La Bible ne donne *aucune date* pour la naissance de Jésus.`,
       credit: "Gerard van Honthorst, 1622",
     },
     {

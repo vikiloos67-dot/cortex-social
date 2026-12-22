@@ -20,20 +20,18 @@ const episode: Episode = {
   scenes: [
     {
       kind: "collage",
-      frames: 228,
+      frames: 220,
       mode: "dark",
       big: "ENNEMIS",
       bigTop: 1180,
-      bigDelay: 34,
       enter: { title: "stamp", band: "slap" },
-      band: { src: `${d}/villiers.jpg`, top: 230, height: 900, rotate: -2, focus: [50, 28] },
+      band: { src: `${d}/friede.jpg`, top: 265, height: 860, rotate: -2, focus: [78, 40] },
+      illus: { kind: "ciseaux", depuis: "gauche", x: 565, y: 470, at: 2, every: 26, coupes: 4 },
       doodles: [
-        { kind: "sticker", x: 80, y: 1050, text: `24${n}décembre 1914`, style: "red", rotate: -3, size: 54, at: 16 },
-        { kind: "circle", cx: 520, cy: 480, rx: 130, ry: 170, at: 122 },
-        { kind: "sticker", x: 600, y: 300, text: `Un sapin${n}!`, rotate: 5, size: 54, at: 142 },
+        { kind: "sticker", x: 80, y: 1050, text: `24${n}décembre 1914`, style: "red", rotate: -3, size: 60, at: 140 },
       ],
-      caption: `Le 24${n}décembre 1914, c'est la *guerre*. Pourtant, des ennemis vont fêter *Noël ensemble*.`,
-      credit: "Dessin de Frederic Villiers",
+      caption: "Un soldat *coupe les cheveux* de l'ennemi qu'il est *censé tuer*. Tout a commencé la *veille de Noël*, en 1914.",
+      credit: "Photo : trêve de Noël 1914",
     },
     {
       kind: "collage",

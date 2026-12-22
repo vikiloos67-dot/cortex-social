@@ -121,7 +121,8 @@ export type ExplainIllus =
       nuit?: boolean;
       chant?: number; // image où le chant part de la droite
       reponse?: number; // image où la gauche répond
-    };
+    }
+  | { kind: "ciseaux"; x: number; y: number; at: number; every: number; coupes: number; depuis?: "gauche" | "droite" }; // ciseaux qui coupent, pointes en (x, y), mèches qui tombent
 
 export type AnyIllus = Illus | PhotoIllus | ExplainIllus;
 

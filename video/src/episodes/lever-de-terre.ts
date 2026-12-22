@@ -19,14 +19,19 @@ const episode: Episode = {
   scenes: [
     {
       kind: "collage",
-      frames: 105,
+      frames: 170,
       mode: "dark",
-      big: "IMPRÉVUE",
-      bigTop: 330,
-      enter: { title: "letters" },
-      illus: { kind: "lever", sol: "apollo8/cut/lever-terre.png", astre: "apollo8/cut/lever-terre-2.png", size: 430, x: 540, y: 800, depart: 1330, horizon: 1010, at: 0, dur: 70 },
-      doodles: [{ kind: "circle", cx: 540, cy: 810, rx: 290, ry: 230, at: 62 }],
-      caption: "Cette photo de la Terre est mythique. Elle n'était *pas prévue*.",
+      big: "RATÉE",
+      bigTop: 300,
+      enter: { title: "stamp" },
+      illus: { kind: "lever", sol: "apollo8/cut/lever-terre.png", astre: "apollo8/cut/lever-terre-2.png", size: 480, x: 540, y: 810, depart: 1060, horizon: 1010, at: 0, dur: 80 },
+      doodles: [
+        { kind: "sticker", x: 80, y: 1090, text: `1${n}fois`, rotate: -5, size: 64, at: 26 },
+        { kind: "sticker", x: 400, y: 1150, text: `2${n}fois`, rotate: 3, size: 64, at: 42 },
+        { kind: "sticker", x: 720, y: 1080, text: `3${n}fois${n}!`, style: "red", rotate: -4, size: 72, at: 58 },
+        { kind: "sticker", x: 300, y: 1280, text: "Pellicule noir et blanc", rotate: 2, size: 54, at: 122 },
+      ],
+      caption: "Ils ont raté cette photo *trois fois*. La quatrième, leur appareil est chargé en *noir et blanc*.",
     },
     {
       kind: "collage",

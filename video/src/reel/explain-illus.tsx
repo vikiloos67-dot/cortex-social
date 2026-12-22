@@ -276,6 +276,50 @@ const Tranchees: React.FC<Props<"tranchees">> = ({ il, theme, ink }) => {
   );
 };
 
+// Ciseaux de barbier : ils entrent par un côté, coupent, une mèche tombe à chaque coup.
+const Ciseaux: React.FC<Props<"ciseaux">> = ({ il, theme }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const s = spring({ frame: frame - il.at, fps, config: { damping: 18, mass: 0.7 } });
+  const coups = Array.from({ length: il.coupes }, (_, i) => il.at + 12 + i * il.every);
+  const cote = il.depuis === "gauche" ? -1 : 1;
+  // ouverture des lames : elles se ferment d'un coup, puis se rouvrent
+  const angle = coups.reduce((a, c) => (frame >= c - 6 ? interpolate(frame, [c - 6, c, c + 8], [13, 1, 13], clamp) : a), 13);
+  const lame = (sens: 1 | -1) => (
+    <g transform={`rotate(${sens * angle} 330 0)`}>
+      <path d={`M 0 0 Q 170 ${sens * -34} 350 ${sens * -20} L 350 ${sens * 16} Z`} fill={PAPIER} stroke={ENCRE} strokeWidth={7} strokeLinejoin="round" />
+      <path d={`M 340 0 L 500 ${sens * 26}`} stroke={ENCRE} strokeWidth={36} strokeLinecap="round" />
+      <path d={`M 340 0 L 500 ${sens * 26}`} stroke={theme.accent} strokeWidth={22} strokeLinecap="round" />
+      <ellipse cx={582} cy={sens * 56} rx={84} ry={58} fill="none" stroke={ENCRE} strokeWidth={42} />
+      <ellipse cx={582} cy={sens * 56} rx={84} ry={58} fill="none" stroke={theme.accent} strokeWidth={28} />
+    </g>
+  );
+  return (
+    <AbsoluteFill>
+      {coups.map((c) => (
+        <Sfx key={c} at={c - 3} name="switch" volume={0.7} />
+      ))}
+      <svg style={plein}>
+        {coups.map((c, i) =>
+          [0, 1, 2, 3, 4, 5].map((k) => {
+            const t = frame - c;
+            if (t < 0) return null;
+            const h = (nom: string) => random(`meche${i}${k}${nom}`) - 0.5;
+            const px = il.x + cote * 10 + h("x") * 90 + h("v") * t * 9;
+            const py = il.y + 40 + h("y") * 70 + t * 4 + t * t * 0.4;
+            return <path key={`${i}${k}`} transform={`translate(${px} ${py}) rotate(${h("r") * 300 + t * h("w") * 9})`} d="M -26 6 Q 0 -16 26 4" stroke={ENCRE} strokeWidth={7} strokeLinecap="round" fill="none" />;
+          }),
+        )}
+        <g transform={`translate(${il.x + cote * (1 - s) * 900} ${il.y}) scale(${cote} 1) rotate(-13)`}>
+          {lame(1)}
+          {lame(-1)}
+          <circle cx={330} cy={0} r={15} fill={ENCRE} />
+        </g>
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
 export const ExplainIllusView: React.FC<{ il: ExplainIllus; theme: Theme; ink: string }> = ({ il, theme, ink }) => {
   switch (il.kind) {
     case "ephemeride":
@@ -286,6 +330,8 @@ export const ExplainIllusView: React.FC<{ il: ExplainIllus; theme: Theme; ink: s
       return <Solstice il={il} theme={theme} ink={ink} />;
     case "mois":
       return <Mois il={il} theme={theme} ink={ink} />;
+    case "ciseaux":
+      return <Ciseaux il={il} theme={theme} ink={ink} />;
     case "tranchees":
       return <Tranchees il={il} theme={theme} ink={ink} />;
   }

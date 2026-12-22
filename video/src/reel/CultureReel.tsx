@@ -4,6 +4,7 @@ import { Collage, Sfx, SOUS_VOIX } from "./collage";
 import { Chrome } from "./chrome";
 import { EASE_OUT, THEMES } from "./theme";
 import { Episode, Transition } from "./types";
+import { AVANCE } from "./voix";
 
 // Durée d'une transition (images). La scène suivante démarre TR images avant
 // la fin de la précédente ; chaque type règle l'entrée ET la sortie.
@@ -83,7 +84,15 @@ export const CultureReel: React.FC<{ episode: Episode }> = ({ episode }) => {
         const pIn = i === 0 ? 1 : interpolate(frame, [starts[i] - TR, starts[i]], [0, 1], clamp);
         const nextStart = starts[i] + s.frames;
         const pOut = next ? interpolate(frame, [nextStart - TR, nextStart], [0, 1], clamp) : 0;
-        const view = <Collage scene={s} theme={theme} paper={episode.paper} index={i} />;
+        // L'ouverture démarre AVANCE images plus loin, tout est déjà posé à la première image.
+        const view =
+          i === 0 && s.voix ? (
+            <Sequence from={-AVANCE}>
+              <Collage scene={{ ...s, frames: s.frames + AVANCE }} theme={theme} paper={episode.paper} index={i} />
+            </Sequence>
+          ) : (
+            <Collage scene={s} theme={theme} paper={episode.paper} index={i} />
+          );
         const style: React.CSSProperties = { ...(pIn < 1 ? enterStyle(inT, pIn, `s${i}`) : {}), ...(pOut > 0 ? exitStyle(outT, pOut) : {}) };
         // Sortie « coupée en deux » : la feuille se déchire au milieu et s'écarte.
         const splitting = pOut > 0 && outT === "split";

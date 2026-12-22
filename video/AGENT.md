@@ -67,12 +67,24 @@ Un nom propre difficile se vérifie par transcription du fichier audio (environ 
 Si les outils ElevenLabs manquent au moment du passage, produire la vidéo sans voix, le dire à Victor en une phrase,
 et ne pas reproposer le connecteur.
 
+## Accroche
+
+Demande de Victor du 22/12/2026 : l'ouverture doit pousser à la curiosité. Elle décide si la vidéo est regardée.
+
+- Écrire cinq accroches avant de choisir. Garder celle qui ouvre une question dont la réponse n'arrive que plus loin.
+- La première phrase tient en moins de 3 s et montre un fait concret et surprenant : une contradiction (« Un soldat coupe les cheveux de l'ennemi qu'il est censé tuer »), un échec (« Ils ont raté cette photo trois fois ») ou un doute sur une évidence (« Et si on fêtait Noël le mauvais jour ? »). La deuxième relance.
+- Jamais de date, de contexte ou de « Saviez-vous que » en ouverture. Jamais la réponse. La date vient à la deuxième phrase au plus tôt.
+- Tout doit être vrai et payé plus loin dans la vidéo. Une accroche exagérée est refusée, même si elle attire.
+- À l'image : gros titre d'un mot fort et sujet visibles dès la première image (le gabarit avance l'ouverture de 8 images, `AVANCE`), voix immédiate, un élément qui bouge avant 1 s. Regarder les images 0, 10, 25 et 55.
+- La même accroche ouvre les textes des trois plateformes et inspire le titre YouTube.
+- Refaire une accroche seule : générer l'extrait, puis `outils/voix.py <slug> <extrait.mp3> --scene 1`.
+
 ## Règles de style
 
 Issues des retours de Victor sur les pilotes.
 
 - Collage : photo noir et blanc détourée devant un très gros titre, papier déchiré, parallaxe. La couleur vient de la thématique (`src/reel/theme.ts`).
-- Durée de 61 à 70 s. 9 à 11 scènes de 3 à 7 s, première phrase intrigante en moins de 3,5 s.
+- Durée de 61 à 70 s. 9 à 11 scènes de 3 à 7 s, ouverture selon la section « Accroche ».
 - À chaque phrase, un nouvel élément visuel. Un chiffre, une distance ou une durée s'illustre : carte, règle, proportion, frise. À défaut, une photo.
 - Un élément entre, s'arrête, courte pause, puis la suite. Pas d'à-coup, pas de zoom rapide, pas de curseur ou de barre qui reste sur un titre.
 - Jamais plus d'une seconde figée : la caméra lente du gabarit s'en charge.
@@ -105,4 +117,5 @@ Issues des retours de Victor sur les pilotes.
 | Mois qui s'ajoutent entre deux dates | `mois` |
 | Durée du jour, solstice | `solstice` |
 | Deux camps face à face (distance, ou nuit et chants) | `tranchees` |
+| Coupe de cheveux, coupure | `ciseaux` |
 | Nom, citation, chiffre | `sticker` |

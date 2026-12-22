@@ -11,6 +11,7 @@ export type VoixScene = {
 
 const IPS = 30;
 export const DEPART_VOIX = 10; // la voix part quand la scène est presque en place
+export const AVANCE = 8; // la première scène s'ouvre déjà en place : ni image vide, ni silence
 const RESPIRATION = 14; // silence entre deux scènes
 const FIN = 40; // le tampon Cortex arrive après le dernier mot
 const RECOUVREMENT = 16; // durée d'une transition (TR dans CultureReel)
@@ -35,7 +36,7 @@ export const avecVoix = (ep: Episode, voix: { scenes: VoixScene[] }): Episode =>
       const attendu = phrasesDe(s.caption).length;
       if (attendu !== v.phrases.length) throw new Error(`${ep.id}, scène ${i + 1} : ${attendu} phrases en légende, ${v.phrases.length} dans la voix`);
       const derniere = i === ep.scenes.length - 1;
-      const frames = DEPART_VOIX + Math.ceil(v.duree * IPS) + (derniere ? FIN : RESPIRATION) + (i === 0 ? RECOUVREMENT : 0);
+      const frames = DEPART_VOIX + Math.ceil(v.duree * IPS) + (derniere ? FIN : RESPIRATION) + (i === 0 ? RECOUVREMENT - AVANCE : 0);
       const k = frames / s.frames;
       const illus = s.illus && (Array.isArray(s.illus) ? s.illus.map((x) => recaler(x, k)) : recaler(s.illus, k));
       return {

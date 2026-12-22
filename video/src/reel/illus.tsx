@@ -338,6 +338,6 @@ export const IllusView: React.FC<{ il: AnyIllus; theme: Theme; ink: string }> = 
   if (il.kind === "stack") return <PhotoStack il={il} theme={theme} />;
   if (il.kind === "frontmap") return <FrontMap il={il} theme={theme} />;
   if (il.kind === "morse") return <MorseDecode il={il} theme={theme} ink={ink} />;
-  if (il.kind === "ephemeride" || il.kind === "compte" || il.kind === "solstice" || il.kind === "mois" || il.kind === "tranchees") return <ExplainIllusView il={il} theme={theme} ink={ink} />;
+  if (il.kind === "ephemeride" || il.kind === "compte" || il.kind === "solstice" || il.kind === "mois" || il.kind === "tranchees" || il.kind === "ciseaux") return <ExplainIllusView il={il} theme={theme} ink={ink} />;
   return <PhotoIllusView il={il} theme={theme} ink={ink} />;
 };
