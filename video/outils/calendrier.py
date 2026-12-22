@@ -2,7 +2,7 @@
 """Calendrier des vidéos (planning/videos.json).
 
   calendrier.py prochain [AAAA-MM-JJ]          prochaine vidéo à produire à partir de cette date (défaut : demain)
-  calendrier.py statut <slug> "<statut>"       à produire · à valider · programmé · publié
+  calendrier.py statut <slug> "<statut>"       à produire · à valider · validé · programmé · publié
   calendrier.py note <slug> buffer=<id> ...    ajoute des informations à une vidéo
   calendrier.py page <sortie.html>             fabrique la page du calendrier
 """
@@ -11,7 +11,7 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[2]
 FICHIER = RACINE / "planning" / "videos.json"
-STATUTS = ("à produire", "à valider", "programmé", "publié")
+STATUTS = ("à produire", "à valider", "validé", "programmé", "publié")
 JOURS = ("lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche")
 MOIS = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre")
 

@@ -1,10 +1,22 @@
 # Vidéo du jour : mode opératoire
 
 Une vidéo de culture générale par jour pour Instagram (@cortexmemo.app), TikTok (@cortexmemo) et YouTube (Cortex Memory), à 12 h 30 (Europe/Luxembourg).
-Chaque passage produit la prochaine vidéo « à produire » du calendrier, avec au moins un jour d'avance.
+Victor valide chaque vidéo, en une fois par semaine : voir « Rythme de la semaine ».
+
+## Rythme de la semaine
+
+Organisation acceptée par Victor le 22/12/2026.
+
+- **Avance** : chaque passage produit deux vidéos, jusqu'à avoir toute la semaine suivante (lundi à dimanche) et deux vidéos de réserve. Ensuite, une par jour suffit.
+- **Dimanche** : le passage commence par la sélection de la semaine suivante, en un seul message : les vidéos « à valider » jointes, une ligne chacune (jour, accroche), et la demande de retours. La réserve est présentée à la suite.
+- **Après sa réponse** : corriger ce qu'il demande, passer les vidéos acceptées à « validé », les programmer dans Buffer, puis « programmé ». Une vidéo corrigée lui est remontrée, sauf s'il a dit de la programmer après correction.
+- **Sans accord, rien ne sort.** Un silence n'est pas un accord. Si le lendemain n'a pas de vidéo programmée, y placer une vidéo « validé » de la réserve et le dire ; sans réserve, prévenir Victor.
+- **Buffer** : rien n'y est envoyé avant l'accord. L'offre gratuite accepte 10 publications programmées par canal : programmer la semaine suivante (7), jamais la réserve.
+- **Autres jours** : pas de message si tout va bien, la liste de suivi suffit. Écrire pour un blocage, un échec de publication ou une vidéo à valider avant dimanche.
 
 ## Le passage quotidien
 
+0. **Publication de la veille** : vérifier dans Buffer que les trois canaux sont « sent », passer la vidéo à « publié », signaler un échec.
 1. `git pull`, puis `video/installer.sh`. `PY=~/.outils-video/bin/python`.
 2. **Retours de Victor** : lire ses derniers messages. Un retour sur le style s'ajoute à « Règles de style » ci-dessous et vaut pour toutes les vidéos suivantes. Corriger d'abord une vidéo refusée.
 3. **Calendrier** : `python3 outils/calendrier.py prochain`. S'il reste moins de 14 sujets, en ajouter 14 dans `planning/videos.json` : anniversaires vérifiés en priorité, jamais deux fois la même thématique de suite, aucun sujet déjà traité dans `weeks/` ou `planning/planning-editorial.xlsx` la même semaine.
@@ -17,12 +29,12 @@ Chaque passage produit la prochaine vidéo « à produire » du calendrier, avec
 10. **Contrôle** : `$PY outils/controle.py out/<slug>.mp4 /tmp/planche.jpg` doit réussir. Regarder la planche.
 11. **Livraison** :
     - trois textes dans `planning/legendes/` : `<slug>.txt`, `<slug>.tiktok.txt`, `<slug>.youtube.txt` ;
-    - copier la vidéo dans `/mnt/project-files/videos/` et la joindre au message ;
+    - copier la vidéo dans `/mnt/project-files/videos/`, elle sera jointe à la sélection du dimanche ;
     - image de couverture 480 px de large dans `planning/couvertures/<slug>.jpg` ;
-    - Buffer (voir plus bas), puis `calendrier.py statut <slug> "à valider"` et `calendrier.py note <slug> buffer_instagram=<id> buffer_tiktok=<id> buffer_youtube=<id>` ;
+    - `calendrier.py statut <slug> "à valider"` ; Buffer attend l'accord de Victor (voir plus bas), puis `calendrier.py note <slug> buffer_instagram=<id> buffer_tiktok=<id> buffer_youtube=<id>` ;
     - `calendrier.py page <fichier>` sous `/home/user/`, puis mettre à jour l'artifact `320584c4-6df5-44d3-9b76-0c4a7fe572fa` (`publish_files`, avec sa version actuelle) ;
     - commit et push. Ne jamais mettre de MP4 dans le dépôt.
-12. **Message à Victor** : trois phrases au plus. Le sujet, la date de publication, ce qui demande son avis.
+12. **Message à Victor** : seulement dans les cas de « Rythme de la semaine », trois phrases au plus hors sélection.
 
 ## Buffer
 
@@ -38,11 +50,10 @@ Organisation « My organization » `6b17effeaa0b5c0fc1f0d6fb`. La même vidéo p
   `curl --fail-with-body -X PUT --data-binary @<mp4> "<url>"`. La réponse donne « ready » et l'identifiant à joindre.
 - `create_post` : `schedulingType: automatic`, `mode: customScheduled`, `dueAt` avec le décalage de Luxembourg.
   `thumbnailOffset` (ms) sur Instagram et TikTok pour choisir une couverture où le gros titre est lisible.
-- `publication` dans `planning/videos.json` décide du mode. `brouillon` : `saveToDraft: true`, Victor publie ou valide.
+- `publication` dans `planning/videos.json` décide du mode. `brouillon` : chaque vidéo attend l'accord de Victor, puis elle est programmée.
   `automatique` : publication programmée. **Seul Victor fait passer ce réglage à `automatique`.**
 - Textes : l'accroche, une à trois phrases, une invitation à s'abonner, les crédits photo. Vouvoiement, espaces
   insécables, pas de tiret cadratin.
-- L'offre gratuite accepte 10 publications programmées par canal.
 - Uniquement des vidéos (décision de Victor du 22/12/2026) : aucun post photo, carrousel ou story en image. La production du jeudi est en pause ; ses anciens brouillons restent dans Buffer, ne pas les programmer.
 - Un canal refusé n'arrête pas les autres. Si Buffer refuse l'envoi, livrer la vidéo dans le fil avec ses textes.
 

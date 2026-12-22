@@ -44,22 +44,25 @@
   },
   {
    "date": "2026-12-26",
+   "slug": "eiffel-demontee",
+   "theme": "histoire",
+   "accroche": "La tour Eiffel aurait dû disparaître il y a plus de cent ans",
+   "sujet": "Le permis de vingt ans de Gustave Eiffel et la radio",
+   "anniversaire": false,
+   "illustrations": "Vraie photo du monument de Washington à la même échelle, portée radio sur une carte",
+   "statut": "programmé",
+   "buffer_instagram": "6b2a990ed65edebd813c3003",
+   "buffer_tiktok": "6b2a990f73c50221fe6e22c7",
+   "buffer_youtube": "6b2a990f351ed14987168944"
+  },
+  {
+   "date": "2026-12-27",
    "slug": "radium-curie",
    "theme": "sciences",
    "accroche": "Le métal qui brillait dans le noir",
    "sujet": "Pierre et Marie Curie annoncent le radium, 26 décembre 1898",
    "anniversaire": true,
    "illustrations": "Tonnes de minerai contre décigramme, hangar de la rue Lhomond",
-   "statut": "à produire"
-  },
-  {
-   "date": "2026-12-27",
-   "slug": "beagle-darwin",
-   "theme": "nature-environnement",
-   "accroche": "Le voyage qui a changé notre place dans la nature",
-   "sujet": "Darwin embarque sur le Beagle, 27 décembre 1831",
-   "anniversaire": true,
-   "illustrations": "Carte du trajet, becs des pinsons",
    "statut": "à produire"
   },
   {
@@ -74,12 +77,12 @@
   },
   {
    "date": "2026-12-29",
-   "slug": "neurones-cajal",
-   "theme": "psychologie-esprit",
-   "accroche": "Il a dessiné votre cerveau avant tout le monde",
-   "sujet": "Santiago Ramón y Cajal et les 86 milliards de neurones",
+   "slug": "beagle-darwin",
+   "theme": "nature-environnement",
+   "accroche": "Le voyage qui a changé notre place dans la nature",
+   "sujet": "Darwin embarque sur le Beagle, 27 décembre 1831",
    "anniversaire": false,
-   "illustrations": "Dessins de Cajal, proportion",
+   "illustrations": "Carte du trajet, becs des pinsons",
    "statut": "à produire"
   },
   {
@@ -301,6 +304,17 @@
    "anniversaire": false,
    "illustrations": "Calendrier déchiré, dérive en jours",
    "statut": "à produire"
+  },
+  {
+   "date": "2027-01-21",
+   "slug": "neurones-cajal",
+   "theme": "psychologie-esprit",
+   "accroche": "Il a dessiné votre cerveau avant tout le monde",
+   "sujet": "Santiago Ramón y Cajal et les 86 milliards de neurones",
+   "anniversaire": false,
+   "illustrations": "Dessins de Cajal, proportion",
+   "statut": "à produire"
   }
- ]
+ ],
+ "validation": "hebdomadaire, le dimanche"
 }
