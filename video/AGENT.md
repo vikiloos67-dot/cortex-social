@@ -16,6 +16,7 @@ Chaque passage produit la prochaine vidéo « à produire » du calendrier, avec
 9. **Rendu** : `npx tsc --noEmit`, puis `npx remotion render <slug> out/<slug>.mp4 --crf=20` en arrière-plan (plusieurs minutes).
 10. **Contrôle** : `$PY outils/controle.py out/<slug>.mp4 /tmp/planche.jpg` doit réussir. Regarder la planche.
 11. **Livraison** :
+    - légende dans `planning/legendes/<slug>.txt` ;
     - copier la vidéo dans `/mnt/project-files/videos/` et la joindre au message ;
     - image de couverture 480 px de large dans `planning/couvertures/<slug>.jpg` ;
     - Buffer (voir plus bas), puis `calendrier.py statut <slug> "à valider"` et `calendrier.py note <slug> buffer=<id>` ;
@@ -32,12 +33,15 @@ Organisation « My organization » `6b17effeaa0b5c0fc1f0d6fb`, canal Instagram `
 - `publication` dans `planning/videos.json` décide du mode. `brouillon` : `saveToDraft: true`, Victor publie ou valide. `automatique` : publication programmée. **Seul Victor fait passer ce réglage à `automatique`.**
 - Légende : l'accroche, deux ou trois phrases, une invitation à s'abonner, les crédits photo, 5 à 8 mots-dièse. Vouvoiement, espaces insécables, pas de tiret cadratin.
 - L'offre gratuite limite à 10 publications programmées, partagées avec la production du jeudi.
-- Si Buffer refuse l'envoi, livrer quand même la vidéo dans le fil et le dire.
+- Si Buffer refuse l'envoi, livrer la vidéo dans le fil avec sa légende prête à copier, pour une publication à la main.
 
 ## Son
 
-Pas de voix off pour l'instant : le 22/12/2026, Victor a demandé de continuer sans le connecteur ElevenLabs. Ne pas le
-reproposer. Les légendes portent donc tout le récit et les bruitages accompagnent l'image.
+Par défaut, pas de voix off : les légendes portent le récit et les bruitages accompagnent l'image.
+
+Étape optionnelle : si les outils ElevenLabs sont accessibles au début du passage, ajouter une voix française de
+narrateur posée, style documentaire. Un enregistrement par scène, durées et légendes calées sur la voix, bruitages
+baissés dessous. Sinon, continuer sans et ne pas reproposer le connecteur (demande de Victor, 22/12/2026).
 
 ## Règles de style
 
