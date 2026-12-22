@@ -1,6 +1,6 @@
 # Vidéo du jour : mode opératoire
 
-Une vidéo de culture générale par jour pour @cortexmemo.app, à 12 h 30 (Europe/Luxembourg).
+Une vidéo de culture générale par jour pour Instagram (@cortexmemo.app), TikTok (@cortexmemo) et YouTube (Cortex Memory), à 12 h 30 (Europe/Luxembourg).
 Chaque passage produit la prochaine vidéo « à produire » du calendrier, avec au moins un jour d'avance.
 
 ## Le passage quotidien
@@ -16,24 +16,34 @@ Chaque passage produit la prochaine vidéo « à produire » du calendrier, avec
 9. **Rendu** : `npx tsc --noEmit`, puis `npx remotion render <slug> out/<slug>.mp4 --crf=20` en arrière-plan (plusieurs minutes).
 10. **Contrôle** : `$PY outils/controle.py out/<slug>.mp4 /tmp/planche.jpg` doit réussir. Regarder la planche.
 11. **Livraison** :
-    - légende dans `planning/legendes/<slug>.txt` ;
+    - trois textes dans `planning/legendes/` : `<slug>.txt`, `<slug>.tiktok.txt`, `<slug>.youtube.txt` ;
     - copier la vidéo dans `/mnt/project-files/videos/` et la joindre au message ;
     - image de couverture 480 px de large dans `planning/couvertures/<slug>.jpg` ;
-    - Buffer (voir plus bas), puis `calendrier.py statut <slug> "à valider"` et `calendrier.py note <slug> buffer=<id>` ;
+    - Buffer (voir plus bas), puis `calendrier.py statut <slug> "à valider"` et `calendrier.py note <slug> buffer_instagram=<id> buffer_tiktok=<id> buffer_youtube=<id>` ;
     - `calendrier.py page <fichier>` sous `/home/user/`, puis mettre à jour l'artifact `320584c4-6df5-44d3-9b76-0c4a7fe572fa` (`publish_files`, avec sa version actuelle) ;
     - commit et push. Ne jamais mettre de MP4 dans le dépôt.
 12. **Message à Victor** : trois phrases au plus. Le sujet, la date de publication, ce qui demande son avis.
 
 ## Buffer
 
-Organisation « My organization » `6b17effeaa0b5c0fc1f0d6fb`, canal Instagram `6b17f0ad5ead0a865d57e24d`.
+Organisation « My organization » `6b17effeaa0b5c0fc1f0d6fb`. La même vidéo part sur trois canaux, à 12 h 30 le jour prévu.
 
-- `upload_asset` avec `file` (nom, taille exacte), puis `curl --fail-with-body -X PUT --data-binary @<mp4> "<url>"`, puis `list_assets` jusqu'à « ready ».
-- `create_post` : type `reel`, `shouldShareToFeed: true`, `customScheduled` à 12 h 30 le jour prévu.
-- `publication` dans `planning/videos.json` décide du mode. `brouillon` : `saveToDraft: true`, Victor publie ou valide. `automatique` : publication programmée. **Seul Victor fait passer ce réglage à `automatique`.**
-- Légende : l'accroche, deux ou trois phrases, une invitation à s'abonner, les crédits photo, 5 à 8 mots-dièse. Vouvoiement, espaces insécables, pas de tiret cadratin.
-- L'offre gratuite limite à 10 publications programmées, partagées avec la production du jeudi.
-- Si Buffer refuse l'envoi, livrer la vidéo dans le fil avec sa légende prête à copier, pour une publication à la main.
+| Canal | Identifiant | Réglages de `create_post` | Texte |
+| --- | --- | --- | --- |
+| Instagram | `6b17f0ad5ead0a865d57e24d` | `instagram: {type: reel, shouldShareToFeed: true}` | `<slug>.txt`, 5 à 8 mots-dièse |
+| TikTok | `6b2a4c8e01be4a856caefa8c` | `tiktok: {isAiGenerated: true}` (voix de synthèse) | `<slug>.tiktok.txt`, plus court, 5 mots-dièse |
+| YouTube Short | `6b2a4c7b01be4a856caef96f` | `youtube: {type: short, title, categoryId: "27", privacy: public, madeForKids: false}` | `<slug>.youtube.txt` : titre en première ligne (100 caractères au plus), puis description avec les sources, 3 mots-dièse |
+
+- Un seul envoi pour les trois : `upload_asset` avec `file` (nom, taille exacte), puis
+  `curl --fail-with-body -X PUT --data-binary @<mp4> "<url>"`. La réponse donne « ready » et l'identifiant à joindre.
+- `create_post` : `schedulingType: automatic`, `mode: customScheduled`, `dueAt` avec le décalage de Luxembourg.
+  `thumbnailOffset` (ms) sur Instagram et TikTok pour choisir une couverture où le gros titre est lisible.
+- `publication` dans `planning/videos.json` décide du mode. `brouillon` : `saveToDraft: true`, Victor publie ou valide.
+  `automatique` : publication programmée. **Seul Victor fait passer ce réglage à `automatique`.**
+- Textes : l'accroche, une à trois phrases, une invitation à s'abonner, les crédits photo. Vouvoiement, espaces
+  insécables, pas de tiret cadratin.
+- L'offre gratuite accepte 10 publications programmées par canal ; celles du jeudi comptent sur Instagram.
+- Un canal refusé n'arrête pas les autres. Si Buffer refuse l'envoi, livrer la vidéo dans le fil avec ses textes.
 
 ## Son
 
