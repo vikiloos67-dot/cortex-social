@@ -38,7 +38,7 @@ export const leverDeTerre: Episode = {
       cut: { src: "apollo8/cut/equipage.png", height: 980, bottom: 1500 },
       doodles: [
         { kind: "sticker", x: 70, y: 1010, text: "Anders", style: "red", rotate: -4, at: 62 },
-        { kind: "sticker", x: 440, y: 500, text: "Lovell", style: "red", rotate: 3, at: 78 },
+        { kind: "sticker", x: 450, y: 800, text: "Lovell", style: "red", rotate: 3, at: 78 },
         { kind: "sticker", x: 800, y: 1010, text: "Borman", style: "red", rotate: 4, at: 94 },
       ],
       caption: "Trois Américains quittent la Terre. Ils vont plus loin que *tout humain* avant eux.",
@@ -88,7 +88,7 @@ export const leverDeTerre: Episode = {
       mode: "dark",
       transition: "zoom",
       illus: { kind: "orbite", src: "apollo8/lune-3.jpg", cy: 740, r: 300, tours: 3, every: 44, label: "Tour", lointain: "apollo8/cut/lever-terre-2.png" },
-      doodles: [{ kind: "sticker", x: 90, y: 300, text: `Pas vue${n}!`, rotate: 4, size: 52, at: 138 }],
+      doodles: [{ kind: "sticker", x: 90, y: 340, text: `Pas vue${n}!`, rotate: 4, size: 52, at: 138 }],
       caption: "Trois fois, la Terre se lève derrière la Lune. Et *personne* ne la voit.",
     },
     {
@@ -107,7 +107,7 @@ export const leverDeTerre: Episode = {
         depart: 1080,
         horizon: 860,
         at: 40,
-        dur: 120,
+        dur: 150,
         hublot: { cx: 540, cy: 760, r: 390 },
       },
       doodles: [

@@ -59,7 +59,9 @@ export const chunk = (text: string) => {
       cur = report;
     }
   });
-  if (cur.length) out.push(cur);
+  // pas de dernier mot tout seul dans sa pastille
+  if (cur.length === 1 && out.length && out[out.length - 1].length <= 4) out[out.length - 1].push(cur[0]);
+  else if (cur.length) out.push(cur);
   return out;
 };
 const LEAD = 8;
@@ -136,7 +138,7 @@ const BigTitle: React.FC<{ scene: CollageScene; color: string; accent: string }>
       return (
         <div key={li} style={base}>
           {part}
-          {li === shown.length - 1 && n < text.length ? (
+          {li === shown.length - 1 && frame >= 0 && n < text.length ? (
             <span style={{ display: "inline-block", width: size * 0.08, height: size * 0.72, backgroundColor: accent, marginLeft: size * 0.04, verticalAlign: "-0.06em" }} />
           ) : null}
         </div>
