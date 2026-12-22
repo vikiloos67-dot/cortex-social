@@ -34,11 +34,10 @@ Organisation « My organization » `6b17effeaa0b5c0fc1f0d6fb`, canal Instagram `
 - L'offre gratuite limite à 10 publications programmées, partagées avec la production du jeudi.
 - Si Buffer refuse l'envoi, livrer quand même la vidéo dans le fil et le dire.
 
-## Voix off
+## Son
 
-Victor a choisi ElevenLabs, avec une voix française de narrateur posée, style documentaire. Tant que le connecteur
-n'est pas utilisable, livrer sans voix off et le dire. Une fois la voix en place : un enregistrement par scène,
-la durée de chaque scène et les légendes calées sur la voix, bruitages baissés dessous.
+Pas de voix off pour l'instant : le 22/12/2026, Victor a demandé de continuer sans le connecteur ElevenLabs. Ne pas le
+reproposer. Les légendes portent donc tout le récit et les bruitages accompagnent l'image.
 
 ## Règles de style
 
