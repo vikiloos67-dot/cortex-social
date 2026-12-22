@@ -1,4 +1,5 @@
-import { Composition } from "remotion";
+import { Composition, Still } from "remotion";
+import { Banniere } from "./Banniere";
 import { CultureReel, episodeFrames } from "./reel/CultureReel";
 import { eiffel } from "./episodes/eiffel";
 import { leverDeTerre } from "./episodes/lever-de-terre";
@@ -23,6 +24,8 @@ export const RemotionRoot: React.FC = () => {
           defaultProps={{ episode: ep }}
         />
       ))}
+      {/* Bannière de la chaîne YouTube : npx remotion still banniere-youtube out/banniere.png */}
+      <Still id="banniere-youtube" component={Banniere} width={2560} height={1440} defaultProps={{ reperes: false }} />
     </>
   );
 };

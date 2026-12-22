@@ -1,0 +1,34 @@
+{
+  "curie.jpg": {
+    "commons": "Marie Curie c1920.jpg",
+    "licence": "Public domain"
+  },
+  "aldrin.jpg": {
+    "commons": "Aldrin Apollo 11 original.jpg",
+    "licence": "Public domain"
+  },
+  "perle.jpg": {
+    "commons": "1665 Girl with a Pearl Earring.jpg",
+    "licence": "Public domain"
+  },
+  "beethoven.jpg": {
+    "commons": "Joseph Karl Stieler's Beethoven mit dem Manuskript der Missa solemnis.jpg",
+    "licence": "Public domain"
+  },
+  "vague.jpg": {
+    "commons": "Tsunami by hokusai 19th century.jpg",
+    "licence": "Public domain"
+  },
+  "saturne.jpg": {
+    "commons": "Saturn during Equinox.jpg",
+    "licence": "Public domain"
+  },
+  "herodote.jpg": {
+    "commons": "Marble bust of Herodotos MET DT11742.jpg",
+    "licence": "CC0"
+  },
+  "carte-monde.jpg": {
+    "commons": "World Map 1689.JPG",
+    "licence": "Public domain"
+  }
+}
