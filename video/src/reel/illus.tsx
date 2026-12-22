@@ -4,6 +4,7 @@ import type { FeatureCollection } from "geojson";
 import { AbsoluteFill, Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Sfx } from "./collage";
 import { draw, roughPath } from "./hand";
+import { ExplainIllusView } from "./explain-illus";
 import { PhotoIllusView } from "./photo-illus";
 import { AnyIllus, Illus } from "./types";
 import { display, EASE_OUT, Theme } from "./theme";
@@ -337,5 +338,6 @@ export const IllusView: React.FC<{ il: AnyIllus; theme: Theme; ink: string }> = 
   if (il.kind === "stack") return <PhotoStack il={il} theme={theme} />;
   if (il.kind === "frontmap") return <FrontMap il={il} theme={theme} />;
   if (il.kind === "morse") return <MorseDecode il={il} theme={theme} ink={ink} />;
+  if (il.kind === "ephemeride" || il.kind === "compte" || il.kind === "solstice" || il.kind === "mois" || il.kind === "tranchees") return <ExplainIllusView il={il} theme={theme} ink={ink} />;
   return <PhotoIllusView il={il} theme={theme} ink={ink} />;
 };

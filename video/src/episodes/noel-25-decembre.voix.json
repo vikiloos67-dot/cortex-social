@@ -1,0 +1,152 @@
+{
+  "scenes": [
+    {
+      "src": "voix/noel-25-decembre/01.mp3",
+      "duree": 4.872,
+      "phrases": [
+        [
+          0,
+          1.998
+        ],
+        [
+          2.378,
+          4.872
+        ]
+      ]
+    },
+    {
+      "src": "voix/noel-25-decembre/02.mp3",
+      "duree": 6.6,
+      "phrases": [
+        [
+          0,
+          2.513
+        ],
+        [
+          2.897,
+          4.268
+        ],
+        [
+          4.731,
+          6.6
+        ]
+      ]
+    },
+    {
+      "src": "voix/noel-25-decembre/03.mp3",
+      "duree": 4.824,
+      "phrases": [
+        [
+          0,
+          2.189
+        ],
+        [
+          2.487,
+          4.824
+        ]
+      ]
+    },
+    {
+      "src": "voix/noel-25-decembre/04.mp3",
+      "duree": 6.408,
+      "phrases": [
+        [
+          0,
+          3.842
+        ],
+        [
+          4.285,
+          6.408
+        ]
+      ]
+    },
+    {
+      "src": "voix/noel-25-decembre/05.mp3",
+      "duree": 7.44,
+      "phrases": [
+        [
+          0,
+          4.635
+        ],
+        [
+          4.893,
+          7.44
+        ]
+      ]
+    },
+    {
+      "src": "voix/noel-25-decembre/06.mp3",
+      "duree": 5.544,
+      "phrases": [
+        [
+          0,
+          3.453
+        ],
+        [
+          3.733,
+          5.544
+        ]
+      ]
+    },
+    {
+      "src": "voix/noel-25-decembre/07.mp3",
+      "duree": 4.68,
+      "phrases": [
+        [
+          0,
+          2.189
+        ],
+        [
+          2.433,
+          4.68
+        ]
+      ]
+    },
+    {
+      "src": "voix/noel-25-decembre/08.mp3",
+      "duree": 6.096,
+      "phrases": [
+        [
+          0,
+          1.873
+        ],
+        [
+          2.101,
+          4.907
+        ],
+        [
+          5.28,
+          6.096
+        ]
+      ]
+    },
+    {
+      "src": "voix/noel-25-decembre/09.mp3",
+      "duree": 4.224,
+      "phrases": [
+        [
+          0,
+          2.02
+        ],
+        [
+          2.443,
+          4.224
+        ]
+      ]
+    },
+    {
+      "src": "voix/noel-25-decembre/10.mp3",
+      "duree": 5.808,
+      "phrases": [
+        [
+          0,
+          1.822
+        ],
+        [
+          2.163,
+          5.808
+        ]
+      ]
+    }
+  ]
+}

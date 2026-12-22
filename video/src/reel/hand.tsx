@@ -28,8 +28,8 @@ export const roughPath = (pts: [number, number][], seed: string, jitter = 3) => 
   return d + ` L ${l[0]} ${l[1]}`;
 };
 
-const Stroke: React.FC<{ d: string; progress: number; color: string; width: number }> = ({ d, progress, color, width }) => (
-  <path
+const Stroke: React.FC<{ d: string; progress: number; color: string; width: number }> = ({ d, progress, color, width }) =>
+  progress > 0 ? <path
     d={d}
     pathLength={1}
     strokeDasharray="1 1"
@@ -39,8 +39,7 @@ const Stroke: React.FC<{ d: string; progress: number; color: string; width: numb
     strokeLinecap="round"
     strokeLinejoin="round"
     fill="none"
-  />
-);
+  /> : null;
 
 // Ondes radio dessinées une fois, puis immobiles.
 export const Waves: React.FC<{ x: number; y: number; color: string; start: number }> = ({ x, y, color, start }) => {

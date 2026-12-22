@@ -80,6 +80,11 @@ Issues des retours de Victor sur les pilotes.
 - Zones d'Instagram : rien d'important sous 1540 px ni au-dessus de 150 px. Garder les textes entre 70 et 1010 px.
 - Au moins une illustration nouvelle par semaine dans `src/reel/photo-illus.tsx`, écrite pour resservir.
 
+## Droits des images
+
+- Vérifier la page du fichier sur Commons : auteur, année de mort, date. Le « domaine public » affiché peut ne valoir qu'aux États-Unis ; en Europe, l'auteur doit être mort depuis plus de 70 ans, ou anonyme et publié depuis plus de 70 ans.
+- Le crédit affiché à l'écran reprend l'auteur indiqué par la page, jamais une supposition.
+
 ## Boîte à outils des scènes
 
 | Besoin | Élément |
@@ -94,4 +99,9 @@ Issues des retours de Victor sur les pilotes.
 | Une photo vedette, passage en couleur | `tirage` |
 | Plusieurs photos datées | `stack` |
 | Durée, échéance | `timeline` |
+| Dates proposées puis écartées | `ephemeride` |
+| Compte à rebours en jours | `compte` |
+| Mois qui s'ajoutent entre deux dates | `mois` |
+| Durée du jour, solstice | `solstice` |
+| Deux camps face à face (distance, ou nuit et chants) | `tranchees` |
 | Nom, citation, chiffre | `sticker` |

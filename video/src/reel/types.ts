@@ -104,7 +104,26 @@ export type PhotoIllus =
     }
   | { kind: "proportion"; top: number; total: number; lit: number; cols: number; legende: string }; // un point = une part du tout
 
-export type AnyIllus = Illus | PhotoIllus;
+// Schémas dessinés (src/reel/explain-illus.tsx).
+export type ExplainIllus =
+  | { kind: "ephemeride"; top: number; every: number; pages: { jour: string; mois: string; at?: number; barre?: boolean }[] } // feuillets qui se succèdent, barrés ou non
+  | { kind: "compte"; top: number; at: number; every: number; jours: { jour: string; mois: string }[] } // feuillets numérotés, le dernier en couleur
+  | { kind: "solstice"; top: number; at: number; dur: number; titre: string; debut: string; creux: string; fin: string } // durée du jour
+  | { kind: "mois"; top: number; at: number; every: number; mois: string[]; debut: string; fin: string } // mois ajoutés un à un
+  | {
+      kind: "tranchees"; // deux tranchées en coupe : distance mesurée, ou nuit avec sapins et chants
+      top: number;
+      at: number;
+      dur: number;
+      gauche: string;
+      droite: string;
+      metres?: number;
+      nuit?: boolean;
+      chant?: number; // image où le chant part de la droite
+      reponse?: number; // image où la gauche répond
+    };
+
+export type AnyIllus = Illus | PhotoIllus | ExplainIllus;
 
 // Apparitions, au choix par scène pour éviter la répétition.
 export type TitleIn = "letters" | "stamp" | "type" | "wipe";

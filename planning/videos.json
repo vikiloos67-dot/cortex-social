@@ -4,17 +4,27 @@
  "publication": "brouillon",
  "videos": [
   {
-   "date": "2026-12-24",
+   "date": "2026-12-23",
    "slug": "lever-de-terre",
    "theme": "voyages-decouvertes",
    "accroche": "La photo de la Terre que personne n'avait prévue",
    "sujet": "Apollo 8, 24 décembre 1968",
    "anniversaire": true,
    "illustrations": "Hublot, orbite, tirage qui passe en couleur",
-   "statut": "à valider",
+   "statut": "programmé",
    "buffer_instagram": "6b2a58d0450091ed15007993",
    "buffer_tiktok": "6b2a58d0c25139f5a6ea1947",
    "buffer_youtube": "6b2a58d00a319e7d2289edc1"
+  },
+  {
+   "date": "2026-12-24",
+   "slug": "treve-noel-1914",
+   "theme": "societe-politique",
+   "accroche": "Noël 1914 : les ennemis posent les armes",
+   "sujet": "Trêve de Noël, front de Belgique, 24 et 25 décembre 1914",
+   "anniversaire": true,
+   "illustrations": "Tranchées en coupe, sapins et chants, cent mille soldats en points",
+   "statut": "à produire"
   },
   {
    "date": "2026-12-25",
@@ -24,7 +34,10 @@
    "sujet": "Rome, IVe siècle ; présenter les deux hypothèses des historiens",
    "anniversaire": true,
    "illustrations": "Frise, calendrier romain, mosaïques",
-   "statut": "à produire"
+   "statut": "à valider",
+   "buffer_instagram": "6b2a61dac25139f5a6ee1346",
+   "buffer_tiktok": "6b2a61da450091ed1504090f",
+   "buffer_youtube": "6b2a61da0a319e7d228ddde1"
   },
   {
    "date": "2026-12-26",

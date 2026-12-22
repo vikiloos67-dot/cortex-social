@@ -321,9 +321,9 @@ const Cut: React.FC<{ scene: CollageScene }> = ({ scene }) => {
 const Svg: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <svg style={{ position: "absolute", inset: 0, width: "100%", height: "100%", overflow: "visible" }}>{children}</svg>
 );
-const Line: React.FC<{ d: string; p: number; color: string; w: number }> = ({ d, p, color, w }) => (
-  <path d={d} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - p} stroke={color} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" fill="none" />
-);
+const Line: React.FC<{ d: string; p: number; color: string; w: number }> = ({ d, p, color, w }) =>
+  // un trait pas encore commencé laisserait un point : son extrémité ronde
+  p > 0 ? <path d={d} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - p} stroke={color} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" fill="none" /> : null;
 
 // Un point qui parcourt la frise ; s'il y a des nombres aux extrémités, il les compte.
 const Traveller: React.FC<{ d: Extract<Doodle, { kind: "timeline" }>; x0: number; x1: number; y: number; color: string }> = ({ d, x0, x1, y, color }) => {
