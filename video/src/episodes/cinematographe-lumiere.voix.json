@@ -1,0 +1,160 @@
+{
+  "scenes": [
+    {
+      "src": "voix/cinematographe-lumiere/01.mp3",
+      "duree": 6.792,
+      "phrases": [
+        [
+          0,
+          3.273
+        ],
+        [
+          3.845,
+          6.792
+        ]
+      ]
+    },
+    {
+      "src": "voix/cinematographe-lumiere/02.mp3",
+      "duree": 7.992,
+      "phrases": [
+        [
+          0,
+          3.359
+        ],
+        [
+          3.59,
+          6.3
+        ],
+        [
+          6.819,
+          7.992
+        ]
+      ]
+    },
+    {
+      "src": "voix/cinematographe-lumiere/03.mp3",
+      "duree": 5.616,
+      "phrases": [
+        [
+          0,
+          1.81
+        ],
+        [
+          2.192,
+          5.616
+        ]
+      ]
+    },
+    {
+      "src": "voix/cinematographe-lumiere/04.mp3",
+      "duree": 4.608,
+      "phrases": [
+        [
+          0,
+          2.641
+        ],
+        [
+          3.064,
+          4.608
+        ]
+      ]
+    },
+    {
+      "src": "voix/cinematographe-lumiere/05.mp3",
+      "duree": 5.832,
+      "phrases": [
+        [
+          0,
+          2.291
+        ],
+        [
+          2.732,
+          5.832
+        ]
+      ]
+    },
+    {
+      "src": "voix/cinematographe-lumiere/06.mp3",
+      "duree": 2.904,
+      "phrases": [
+        [
+          0,
+          2.904
+        ]
+      ]
+    },
+    {
+      "src": "voix/cinematographe-lumiere/07.mp3",
+      "duree": 7.392,
+      "phrases": [
+        [
+          0,
+          2.595
+        ],
+        [
+          2.914,
+          4.511
+        ],
+        [
+          4.807,
+          5.637
+        ],
+        [
+          6.019,
+          7.392
+        ]
+      ]
+    },
+    {
+      "src": "voix/cinematographe-lumiere/08.mp3",
+      "duree": 6.048,
+      "phrases": [
+        [
+          0,
+          1.838
+        ],
+        [
+          2.252,
+          3.659
+        ],
+        [
+          4.109,
+          6.048
+        ]
+      ]
+    },
+    {
+      "src": "voix/cinematographe-lumiere/09.mp3",
+      "duree": 6.384,
+      "phrases": [
+        [
+          0,
+          2.975
+        ],
+        [
+          3.205,
+          4.551
+        ],
+        [
+          4.965,
+          6.384
+        ]
+      ]
+    },
+    {
+      "src": "voix/cinematographe-lumiere/10.mp3",
+      "duree": 5.376,
+      "phrases": [
+        [
+          0,
+          2.256
+        ],
+        [
+          2.677,
+          5.376
+        ]
+      ]
+    }
+  ]
+}

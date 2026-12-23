@@ -18,12 +18,13 @@ const RECOUVREMENT = 16; // durée d'une transition (TR dans CultureReel)
 
 const recaler = <T extends Doodle | AnyIllus>(o: T, k: number): T => {
   const c = { ...o } as T & Record<string, unknown>;
-  for (const cle of ["at", "turnAt", "colorAt", "dur", "every", "chant", "reponse"]) {
+  for (const cle of ["at", "turnAt", "colorAt", "dur", "every", "chant", "reponse", "foule"]) {
     const v = c[cle];
     if (typeof v === "number") (c as Record<string, unknown>)[cle] = Math.round(v * k);
   }
   if (Array.isArray(c.travel)) (c as Record<string, unknown>).travel = (c.travel as number[]).map((v) => Math.round(v * k));
   if (Array.isArray(c.pages)) (c as Record<string, unknown>).pages = (c.pages as { at?: number }[]).map((p) => (p.at === undefined ? p : { ...p, at: Math.round(p.at * k) }));
+  if (Array.isArray(c.vues)) (c as Record<string, unknown>).vues = (c.vues as { at: number }[]).map((v) => ({ ...v, at: Math.round(v.at * k) }));
   return c;
 };
 

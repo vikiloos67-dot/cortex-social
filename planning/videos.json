@@ -60,21 +60,21 @@
    "date": "2026-12-27",
    "slug": "radium-curie",
    "theme": "sciences",
-   "accroche": "Le métal qui brillait dans le noir",
+   "accroche": "Ce métal miracle brille tout seul dans le noir. Mais il est mortel",
    "sujet": "Pierre et Marie Curie annoncent le radium, 26 décembre 1898",
    "anniversaire": true,
    "illustrations": "Tonnes de minerai contre décigramme, hangar de la rue Lhomond",
-   "statut": "à produire"
+   "statut": "à valider"
   },
   {
    "date": "2026-12-28",
    "slug": "cinematographe-lumiere",
    "theme": "cinema-musique",
-   "accroche": "33 spectateurs, un café, et le cinéma démarre",
+   "accroche": "Le soir où le cinéma est né, la salle était presque vide",
    "sujet": "Première séance publique payante, 28 décembre 1895",
    "anniversaire": true,
    "illustrations": "Pellicule, photogrammes, affiche",
-   "statut": "à produire"
+   "statut": "à valider"
   },
   {
    "date": "2026-12-29",

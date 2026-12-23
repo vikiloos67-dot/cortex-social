@@ -1,0 +1,201 @@
+import { Episode } from "../reel/types";
+import { avecVoix } from "../reel/voix";
+import voix from "./radium-curie.voix.json";
+
+// « Le métal qui brillait dans le noir » (≈ 1 min).
+// Sources : Marie Curie, « Pierre Curie » (hangar au toit qui fuit, tonnes de résidus,
+// 20 kg à la fois, barre de fer, lueurs du soir) ; Université PSL, exposition Marie Curie
+// (26 décembre 1898, un décigramme en 1902) ; NIST, New Jersey's Radium Girls (pinceaux
+// affinés aux lèvres, maladies, décès) ; Live Science (anémie aplasique, 1934) ; BnF,
+// Les carnets de Marie Curie (contamination). Radium 226 : 1 600 ans de demi-vie.
+// Un grain de riz pèse environ 25 mg : quatre grains font un décigramme.
+// Images : Wikimedia Commons, domaine public (public/radium-curie/credits.json).
+const n = "\u00A0";
+const d = "radium-curie";
+
+const episode: Episode = {
+  id: d,
+  theme: "sciences",
+  paper: `${d}/these.jpg`,
+  scenes: [
+    {
+      kind: "collage",
+      frames: 200,
+      mode: "dark",
+      bigAvant: "MIRACLE",
+      big: "MORTEL",
+      bigTop: 230,
+      bigDelay: 134,
+      enter: { title: "stamp", cut: "rise" },
+      cut: { src: `${d}/cut/marie-1903.png`, height: 1080, bottom: 1440, x: -170 },
+      illus: { kind: "lueurs", at: 0, every: 10, flacons: [[850, 800, 340]] },
+      doodles: [
+        { kind: "sticker", x: 560, y: 1080, text: "Il brille tout seul", rotate: -4, size: 54, at: 34 },
+        { kind: "sticker", x: 590, y: 1220, text: `Tout le monde en veut${n}!`, style: "red", rotate: 3, size: 42, at: 94 },
+      ],
+      caption: "Ce métal *miracle* brille tout seul dans le noir. Tout le monde en veut. Mais il est *mortel*.",
+      credit: "Marie Curie",
+    },
+    {
+      kind: "collage",
+      frames: 252,
+      mode: "light",
+      transition: "push",
+      date: "Paris, 1898",
+      enter: { cut: "slide" },
+      cut: { src: `${d}/cut/marie-1898.png`, height: 1130, bottom: 1440, x: -210 },
+      illus: { kind: "tas", cx: 770, bas: 1130, at: 74, dur: 26, rangs: 2 },
+      doodles: [
+        { kind: "sticker", x: 640, y: 1170, text: "La pechblende", rotate: -3, size: 52, at: 116 },
+        { kind: "waves", x: 800, y: 760, at: 152 },
+        { kind: "sticker", x: 560, y: 420, text: `Trop de rayons${n}!`, style: "red", rotate: 4, size: 62, at: 178 },
+      ],
+      caption: "Paris, 1898. Marie Curie étudie un minerai *étrange*. Il est *plus radioactif* que l'uranium qu'il contient.",
+    },
+    {
+      kind: "collage",
+      frames: 183,
+      mode: "dark",
+      transition: "split",
+      date: "26 décembre 1898",
+      big: "RADIUM",
+      bigTop: 1110,
+      bigDelay: 128,
+      enter: { title: "letters", band: "slap" },
+      band: { src: `${d}/psm.png`, top: 270, height: 800, rotate: -2, focus: [60, 40] },
+      doodles: [
+        { kind: "sticker", x: 70, y: 800, text: "Pierre", rotate: -4, size: 56, at: 42 },
+        { kind: "sticker", x: 800, y: 820, text: "Marie", style: "red", rotate: 4, size: 56, at: 64 },
+        { kind: "sticker", x: 290, y: 970, text: "Élément inconnu", rotate: -3, size: 62, at: 96 },
+      ],
+      caption: `Le 26${n}décembre, avec son mari Pierre, elle annonce un élément inconnu${n}: le *radium*.`,
+    },
+    {
+      kind: "collage",
+      frames: 198,
+      mode: "light",
+      transition: "tear",
+      big: `INVISIBLE${n}?`,
+      bigTop: 250,
+      enter: { title: "type", band: "unroll" },
+      band: { src: `${d}/hangar.jpg`, top: 470, height: 760, rotate: 2, focus: [60, 40] },
+      doodles: [
+        { kind: "sticker", x: 80, y: 1140, text: "Leur laboratoire", style: "red", rotate: -4, size: 60, at: 92 },
+        { kind: "circle", cx: 640, cy: 560, rx: 300, ry: 90, at: 132 },
+        { kind: "arrow", from: [830, 1180], to: [740, 670], at: 146 },
+        { kind: "sticker", x: 630, y: 1190, text: "Il pleut dedans", rotate: 3, size: 54, at: 152 },
+      ],
+      caption: `Problème${n}: personne ne l'a *jamais vu*. Il faut l'extraire, dans un hangar où la *pluie* traverse le toit.`,
+      credit: "Le hangar, Œuvres de Pierre Curie, 1908",
+    },
+    {
+      kind: "collage",
+      frames: 194,
+      mode: "dark",
+      transition: "zoom",
+      big: "DES TONNES",
+      bigTop: 300,
+      enter: { title: "stamp" },
+      illus: { kind: "tas", bas: 1400, at: 14, dur: 74, rangs: 6 },
+      doodles: [
+        { kind: "sticker", x: 90, y: 560, text: `20${n}kg à la fois`, style: "red", rotate: -4, size: 62, at: 74 },
+        { kind: "sticker", x: 560, y: 680, text: "Des heures à remuer", rotate: 4, size: 46, at: 112 },
+        { kind: "sticker", x: 80, y: 800, text: "À la barre de fer", rotate: -4, size: 50, at: 150 },
+      ],
+      caption: `Elle traite des *tonnes* de minerai. Vingt kilos à la fois, remués *pendant des heures* avec une barre de fer.`,
+    },
+    {
+      kind: "collage",
+      frames: 170,
+      mode: "light",
+      transition: "push",
+      date: "1902",
+      big: `0,1${n}g`,
+      bigTop: 270,
+      bigDelay: 44,
+      enter: { title: "stamp" },
+      illus: { kind: "balance", top: 700, at: 106, every: 9, grains: 4 },
+      doodles: [
+        { kind: "sticker", x: 90, y: 1190, text: "Radium", style: "red", rotate: -4, size: 58, at: 62 },
+        { kind: "sticker", x: 660, y: 1190, text: `4${n}grains de riz`, rotate: 3, size: 48, at: 136 },
+      ],
+      caption: "En 1902, elle obtient enfin un *décigramme*. Le poids de *quatre grains de riz*.",
+    },
+    {
+      kind: "collage",
+      frames: 183,
+      mode: "dark",
+      transition: "tear",
+      date: "Le soir",
+      enter: { band: "drop" },
+      band: { src: `${d}/hangar.jpg`, top: 250, height: 1010, rotate: -2, focus: [30, 60] },
+      illus: { kind: "lueurs", at: 84, every: 8, voile: 0.72, flacons: [[180, 840, 130], [330, 900, 170], [520, 860, 140], [700, 940, 190], [880, 850, 140], [440, 660, 100], [790, 650, 100]] },
+      doodles: [{ kind: "sticker", x: 250, y: 1110, text: "Des lueurs dans la nuit", rotate: -3, size: 58, at: 130 }],
+      caption: "Le soir, Pierre et Marie *reviennent au hangar*. Juste pour voir leurs flacons *luire dans le noir*.",
+    },
+    {
+      kind: "collage",
+      frames: 163,
+      mode: "light",
+      transition: "flash",
+      enter: { band: "slap" },
+      band: { src: `${d}/undark.jpg`, top: 310, height: 520, rotate: 2, focus: [50, 100] },
+      illus: { kind: "cadran", cx: 540, cy: 1040, r: 250, at: 96 },
+      doodles: [
+        { kind: "sticker", x: 80, y: 260, text: `La folie du radium${n}!`, style: "red", rotate: -3, size: 60, at: 14 },
+        { kind: "sticker", x: 640, y: 700, text: "Publicité, 1921", rotate: 4, size: 44, at: 38 },
+      ],
+      caption: "Le radium devient une *folie*. On en peint les cadrans de montres, pour lire l'heure *la nuit*.",
+    },
+    {
+      kind: "collage",
+      frames: 207,
+      mode: "dark",
+      transition: "split",
+      date: "États-Unis, vers 1922",
+      big: "POISON",
+      bigTop: 1090,
+      bigDelay: 112,
+      enter: { title: "stamp", band: "unroll" },
+      band: { src: `${d}/girls.jpg`, top: 260, height: 780, rotate: -2, focus: [40, 50] },
+      doodles: [
+        { kind: "circle", cx: 400, cy: 590, rx: 300, ry: 130, at: 30 },
+        { kind: "sticker", x: 80, y: 860, text: "Le pinceau entre les lèvres", style: "red", rotate: -3, size: 54, at: 72 },
+        { kind: "sticker", x: 560, y: 1000, text: "Plusieurs mortes", rotate: 3, size: 56, at: 168 },
+      ],
+      caption: "Dans les usines, des ouvrières affinent leur pinceau *entre leurs lèvres*. Beaucoup tombent *malades*. Plusieurs en *meurent*.",
+      credit: "Ouvrières du radium, vers 1922",
+    },
+    {
+      kind: "collage",
+      frames: 305,
+      mode: "light",
+      transition: "zoom",
+      date: "1934",
+      big: `+1${n}000${n}ANS`,
+      bigTop: 1090,
+      bigDelay: 218,
+      enter: { title: "stamp" },
+      illus: {
+        kind: "stack",
+        top: 290,
+        every: 150,
+        photos: [
+          { src: `${d}/vieille.jpg`, date: "Marie Curie" },
+          { src: `${d}/carnet.jpg`, date: "Ses carnets" },
+        ],
+      },
+      doodles: [
+        { kind: "sticker", x: 90, y: 830, text: `66${n}ans`, rotate: -4, size: 64, at: 36 },
+        { kind: "sticker", x: 600, y: 340, text: "Maladie du sang", style: "red", rotate: 4, size: 56, at: 82 },
+        { kind: "sticker", x: 80, y: 980, text: "Toujours radioactifs", style: "red", rotate: -4, size: 58, at: 190 },
+        { kind: "circle", cx: 540, cy: 1195, rx: 490, ry: 140, at: 276 },
+      ],
+      caption: `Marie Curie meurt en 1934, d'une maladie du sang sans doute liée aux *radiations*. Ses carnets, eux, resteront radioactifs *plus de mille ans*.`,
+      credit: "Carnet : Gallica, BnF",
+      signoff: true,
+    },
+  ],
+};
+
+export const radiumCurie = avecVoix(episode, voix);

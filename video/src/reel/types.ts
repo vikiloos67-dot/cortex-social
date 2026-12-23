@@ -125,10 +125,24 @@ export type ExplainIllus =
       reponse?: number; // image où la gauche répond
     }
   | { kind: "tirs"; y: number; h: number; stop: number } // balles traçantes et éclairs dans les deux sens, puis plus rien à l'image `stop`
-  | { kind: "medaillons"; y: number; at: number; every: number; photos: { src: string; nom?: string }[] } // portraits ronds posés un à un
+  | { kind: "medaillons"; x?: number; d?: number; y: number; at: number; every: number; photos: { src: string; nom?: string }[] } // portraits ronds posés un à un ; x = centre du groupe, d = diamètre
   | { kind: "ciseaux"; x: number; y: number; at: number; every: number; coupes: number; depuis?: "gauche" | "droite" }; // ciseaux qui coupent, pointes en (x, y), mèches qui tombent
 
-export type AnyIllus = Illus | PhotoIllus | ExplainIllus;
+// Planche de photogrammes : taille de l'image, grille, première case et pas (px de l'original).
+export type Grille = { iw: number; cols: number; rangs: number; w: number; h: number; x0: number; y0: number; dx: number; dy: number };
+
+// Objets dessinés ou projetés (src/reel/objets-illus.tsx).
+export type ObjetIllus =
+  | { kind: "lueurs"; at: number; every: number; voile?: number; flacons: [number, number, number][] } // flacons [x, y, hauteur] qui s'allument ; voile = obscurité ajoutée (0 à 1)
+  | { kind: "tas"; cx?: number; bas: number; at: number; dur: number; rangs: number } // blocs de minerai qui s'empilent
+  | { kind: "balance"; top: number; at: number; every: number; grains: number } // une pincée contre des grains de riz
+  | { kind: "cadran"; cx: number; cy: number; r: number; at: number } // montre dont les chiffres luisent quand la lumière baisse
+  | { kind: "salle"; top: number; rangs: number; sieges: number; ecart: number; occupes: number; at: number; dur: number; foule?: number; legende?: string } // sièges occupés ; foule = image où la salle se remplit
+  | { kind: "ecran"; top: number; largeur?: number; vues: { src: string; at: number; titre?: string; focus?: [number, number]; grille?: Grille }[] } // vues projetées l'une après l'autre
+  | { kind: "pellicule"; src: string; x: number; dur: number; grille: Grille } // pellicule qui défile
+  | { kind: "boite"; top: number; at: number; every: number }; // kinétoscope d'Edison : un spectateur penché, les autres attendent
+
+export type AnyIllus = Illus | PhotoIllus | ExplainIllus | ObjetIllus;
 
 // Apparitions, au choix par scène pour éviter la répétition.
 export type TitleIn = "letters" | "stamp" | "type" | "wipe";

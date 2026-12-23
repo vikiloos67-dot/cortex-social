@@ -132,5 +132,13 @@ Issues des retours de Victor sur les pilotes.
 | Coupe de cheveux, coupure | `ciseaux` |
 | Échange de tirs, puis le silence | `tirs` |
 | Portraits d'un groupe | `medaillons` |
+| Lueurs ou flacons qui s'allument dans le noir | `lueurs` (`voile` assombrit la photo dessous) |
+| Quantité énorme de matière | `tas` |
+| Poids minuscule, comparé à des grains de riz | `balance` |
+| Objet qui luit la nuit (montre) | `cadran` |
+| Salle vide puis pleine | `salle` (`foule` = image où elle se remplit) |
+| Films ou vues projetés l'un après l'autre | `ecran` |
+| Cadence d'images, pellicule | `pellicule` |
+| Spectateur seul au kinétoscope | `boite` |
 | Titre qui en remplace un autre (guerre, silence) | `bigAvant` |
 | Nom, citation, chiffre | `sticker` |

@@ -1,0 +1,152 @@
+{
+  "scenes": [
+    {
+      "src": "voix/radium-curie/01.mp3",
+      "duree": 5.568,
+      "phrases": [
+        [
+          0,
+          2.547
+        ],
+        [
+          2.801,
+          3.696
+        ],
+        [
+          4.157,
+          5.568
+        ]
+      ]
+    },
+    {
+      "src": "voix/radium-curie/02.mp3",
+      "duree": 7.584,
+      "phrases": [
+        [
+          0,
+          1.941
+        ],
+        [
+          2.391,
+          4.668
+        ],
+        [
+          4.926,
+          7.584
+        ]
+      ]
+    },
+    {
+      "src": "voix/radium-curie/03.mp3",
+      "duree": 5.28,
+      "phrases": [
+        [
+          0,
+          5.28
+        ]
+      ]
+    },
+    {
+      "src": "voix/radium-curie/04.mp3",
+      "duree": 5.784,
+      "phrases": [
+        [
+          0,
+          2.244
+        ],
+        [
+          2.613,
+          5.784
+        ]
+      ]
+    },
+    {
+      "src": "voix/radium-curie/05.mp3",
+      "duree": 5.664,
+      "phrases": [
+        [
+          0,
+          1.729
+        ],
+        [
+          1.997,
+          5.664
+        ]
+      ]
+    },
+    {
+      "src": "voix/radium-curie/06.mp3",
+      "duree": 4.848,
+      "phrases": [
+        [
+          0,
+          3.063
+        ],
+        [
+          3.428,
+          4.848
+        ]
+      ]
+    },
+    {
+      "src": "voix/radium-curie/07.mp3",
+      "duree": 5.28,
+      "phrases": [
+        [
+          0,
+          2.477
+        ],
+        [
+          2.83,
+          5.28
+        ]
+      ]
+    },
+    {
+      "src": "voix/radium-curie/08.mp3",
+      "duree": 4.632,
+      "phrases": [
+        [
+          0,
+          1.62
+        ],
+        [
+          1.954,
+          4.632
+        ]
+      ]
+    },
+    {
+      "src": "voix/radium-curie/09.mp3",
+      "duree": 6.072,
+      "phrases": [
+        [
+          0,
+          3.426
+        ],
+        [
+          3.835,
+          4.869
+        ],
+        [
+          5.236,
+          6.072
+        ]
+      ]
+    },
+    {
+      "src": "voix/radium-curie/10.mp3",
+      "duree": 8.496,
+      "phrases": [
+        [
+          0,
+          4.602
+        ],
+        [
+          5.141,
+          8.496
+        ]
+      ]
+    }
+  ]
+}

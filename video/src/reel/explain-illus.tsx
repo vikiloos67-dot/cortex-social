@@ -352,13 +352,13 @@ const Tirs: React.FC<Props<"tirs">> = ({ il }) => {
 const Medaillons: React.FC<Props<"medaillons">> = ({ il, theme }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const D = 270;
+  const D = il.d ?? 270;
   return (
     <AbsoluteFill>
       {il.photos.map((ph, i) => {
         const at = il.at + i * il.every;
         const s = spring({ frame: frame - at, fps, config: { damping: 12, mass: 0.6 } });
-        const cx = 540 + (i - (il.photos.length - 1) / 2) * (D + 50);
+        const cx = (il.x ?? 540) + (i - (il.photos.length - 1) / 2) * (D + 50);
         return (
           <React.Fragment key={ph.src}>
             <Sfx at={at + 2} name="mouse-click" volume={0.6} />
