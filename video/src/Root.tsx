@@ -3,6 +3,8 @@ import { CultureReel, episodeFrames } from "./reel/CultureReel";
 import { eiffel } from "./episodes/eiffel";
 import { leverDeTerre } from "./episodes/lever-de-terre";
 import { noel25Decembre } from "./episodes/noel-25-decembre";
+import { beagleDarwin } from "./episodes/beagle-darwin";
+import { samoaJourSaute } from "./episodes/samoa-jour-saute";
 import { cinematographeLumiere } from "./episodes/cinematographe-lumiere";
 import { radiumCurie } from "./episodes/radium-curie";
 import { treveNoel1914 } from "./episodes/treve-noel-1914";
@@ -10,7 +12,7 @@ import { Episode } from "./reel/types";
 
 // Un épisode = une composition 1080×1920 à 30 i/s. Pour en ajouter un,
 // créer src/episodes/<slug>.ts et l'ajouter à cette liste.
-const EPISODES: Episode[] = [eiffel, leverDeTerre, treveNoel1914, noel25Decembre, radiumCurie, cinematographeLumiere];
+const EPISODES: Episode[] = [eiffel, leverDeTerre, treveNoel1914, noel25Decembre, radiumCurie, cinematographeLumiere, beagleDarwin, samoaJourSaute];
 
 export const RemotionRoot: React.FC = () => {
   return (

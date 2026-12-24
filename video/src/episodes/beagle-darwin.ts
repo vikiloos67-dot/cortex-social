@@ -1,0 +1,213 @@
+import { Episode } from "../reel/types";
+import { avecVoix } from "../reel/voix";
+import voix from "./beagle-darwin.voix.json";
+
+// « Le nez de Darwin » (≈ 1 min).
+// Sources : Charles Darwin, Autobiographie (le nez, le refus du père, l'oncle Josiah
+// Wedgwood, « my nose had spoken falsely ») ; NEH, Darwin the Young Adventurer (22 ans, objections
+// du père, cinq semaines aux Galápagos) ; Wikipédia, Second voyage of HMS Beagle (deux ans
+// prévus, 27 décembre 1831 au 2 octobre 1836, pinsons non étiquetés par île) ; London Review of
+// Books, Darwin's trouble with the finches (John Gould, mars 1837).
+// Images : Wikimedia Commons, domaine public ou CC0 (public/beagle-darwin/credits.json).
+const n = "\u00A0";
+const d = "beagle-darwin";
+
+const episode: Episode = {
+  id: d,
+  theme: "nature-environnement",
+  paper: `${d}/carte-galapagos.jpg`,
+  scenes: [
+    {
+      kind: "collage",
+      frames: 192,
+      mode: "dark",
+      bigAvant: "DARWIN",
+      big: `SON${n}NEZ`,
+      bigTop: 230,
+      bigDelay: 122,
+      enter: { title: "stamp", cut: "rise" },
+      cut: { src: `${d}/cut/richmond.png`, height: 1300, bottom: 1600, x: 0 },
+      doodles: [
+        { kind: "sticker", x: 70, y: 700, text: "Un voyage\nhistorique", rotate: -4, size: 54, at: 26 },
+        { kind: "sticker", x: 690, y: 780, text: `Presque raté${n}!`, style: "red", rotate: 4, size: 50, at: 86 },
+        { kind: "circle", cx: 536, cy: 562, rx: 66, ry: 66, at: 130 },
+      ],
+      caption: "Ce voyage va *bouleverser la science*. Et Darwin a failli le rater, à cause de *son nez*.",
+      credit: "Charles Darwin, par George Richmond",
+    },
+    {
+      kind: "collage",
+      frames: 241,
+      mode: "light",
+      transition: "push",
+      date: "Angleterre, 1831",
+      big: `TOUR${n}DU${n}MONDE`,
+      bigTop: 1110,
+      bigDelay: 146,
+      enter: { title: "letters", band: "unroll" },
+      band: { src: `${d}/beagle-martens.jpg`, top: 280, height: 780, rotate: -2, focus: [80, 50] },
+      doodles: [
+        { kind: "sticker", x: 80, y: 400, text: `22${n}ans`, style: "red", rotate: -5, size: 76, at: 84 },
+        { kind: "circle", cx: 760, cy: 700, rx: 230, ry: 250, at: 186 },
+        { kind: "sticker", x: 90, y: 950, text: "Le Beagle", rotate: 3, size: 58, at: 200 },
+      ],
+      caption: "Angleterre, 1831. Charles Darwin a *vingt-deux ans*. On lui propose un *tour du monde* sur un navire, le Beagle.",
+      credit: "Le Beagle, par Conrad Martens",
+    },
+    {
+      kind: "collage",
+      frames: 197,
+      mode: "dark",
+      transition: "split",
+      bigAvant: "REFUSÉ",
+      big: "ACCEPTÉ",
+      bigTop: 250,
+      bigDelay: 150,
+      enter: { title: "stamp" },
+      illus: { kind: "medaillons", y: 800, d: 400, at: 8, every: 128, photos: [{ src: `${d}/pere.jpg`, nom: "Son père" }, { src: `${d}/oncle.jpg`, nom: "Son oncle" }] },
+      doodles: [
+        { kind: "sticker", x: 90, y: 1160, text: "Il le veut pasteur", rotate: -3, size: 54, at: 58 },
+        { kind: "sticker", x: 560, y: 1240, text: "Pas aventurier", style: "red", rotate: 3, size: 54, at: 90 },
+      ],
+      caption: "Son père *refuse*. Il l'imagine *pasteur*, pas aventurier. C'est son oncle qui le fait *changer d'avis*.",
+    },
+    {
+      kind: "collage",
+      frames: 240,
+      mode: "light",
+      transition: "tear",
+      big: `SANS${n}ÉNERGIE`,
+      bigTop: 250,
+      bigDelay: 190,
+      enter: { title: "wipe", cut: "slide" },
+      cut: { src: `${d}/cut/fitzroy3.png`, height: 900, bottom: 1440, x: -120 },
+      doodles: [
+        { kind: "sticker", x: 70, y: 1190, text: "Le capitaine", style: "red", rotate: -4, size: 58, at: 34 },
+        { kind: "sticker", x: 600, y: 560, text: "Il lit les visages", rotate: 4, size: 52, at: 92 },
+        { kind: "sticker", x: 640, y: 690, text: `Ce nez${n}? Non.`, style: "red", rotate: -3, size: 56, at: 146 },
+      ],
+      caption: "Reste le capitaine, *FitzRoy*. Il juge les gens à *leur visage*. Et ce nez, pour lui, annonce un homme *sans énergie*.",
+      credit: "Robert FitzRoy",
+    },
+    {
+      kind: "collage",
+      frames: 145,
+      mode: "dark",
+      transition: "push",
+      date: "27 décembre 1831",
+      big: `EN${n}MER`,
+      bigTop: 1090,
+      bigDelay: 92,
+      enter: { title: "letters", band: "slap" },
+      band: { src: `${d}/beagle-magellan.jpg`, top: 280, height: 760, rotate: 2, focus: [50, 45] },
+      doodles: [{ kind: "sticker", x: 90, y: 400, text: `Accepté quand même${n}!`, style: "red", rotate: -4, size: 56, at: 16 }],
+      caption: `Il l'accepte *quand même*. Le 27${n}décembre, le Beagle *prend la mer*.`,
+      credit: "Le Beagle au détroit de Magellan",
+    },
+    {
+      kind: "collage",
+      frames: 133,
+      mode: "light",
+      transition: "zoom",
+      illus: {
+        kind: "periple",
+        top: 430,
+        at: 10,
+        dur: 78,
+        annees: 5,
+        route: [[-4, 50.4, "Plymouth", 40, -30], [-23.5, 15], [-38.5, -13], [-43, -23, "Rio", 60, -20], [-56, -35], [-62, -50], [-67, -56], [-76, -50], [-72, -33], [-77, -12], [-91, -0.5, "Galápagos", -70, -30], [-149.5, -17.6, "Tahiti", 0, -30], [174, -35], [151, -34, "Sydney", 0, 56], [147, -43], [118, -35], [97, -12], [57.5, -20, "Maurice", 0, 56], [18.4, -34, "Le Cap", 0, 56], [-5.7, -16], [-38.5, -13], [-27, 38.7], [-5, 50.1]],
+      },
+      doodles: [
+        { kind: "sticker", x: 90, y: 290, text: `Prévu${n}: 2${n}ans`, rotate: -3, size: 60, at: 14 },
+        { kind: "sticker", x: 560, y: 340, text: `Retour${n}: 1836`, style: "red", rotate: 4, size: 56, at: 100 },
+      ],
+      caption: "Le voyage devait durer *deux ans*. Il en durera *presque cinq*.",
+    },
+    {
+      kind: "collage",
+      frames: 180,
+      mode: "dark",
+      transition: "split",
+      date: "Galápagos, 1835",
+      big: `OUBLI${n}!`,
+      bigTop: 1100,
+      bigDelay: 100,
+      enter: { title: "stamp", band: "drop" },
+      band: { src: `${d}/carte-galapagos.jpg`, top: 270, height: 780, rotate: -2, focus: [40, 50] },
+      doodles: [
+        { kind: "sticker", x: 90, y: 400, text: "Des oiseaux", style: "red", rotate: -4, size: 58, at: 46 },
+        { kind: "sticker", x: 690, y: 500, text: `Île${n}?`, rotate: 5, size: 62, at: 112 },
+        { kind: "sticker", x: 180, y: 640, text: `Île${n}?`, rotate: -5, size: 62, at: 126 },
+        { kind: "sticker", x: 740, y: 850, text: `Île${n}?`, rotate: 3, size: 62, at: 140 },
+      ],
+      caption: "Aux *Galápagos*, Darwin ramasse des oiseaux. Mais il *oublie de noter* de quelle île vient chaque pinson.",
+      credit: "Carte de FitzRoy, 1841",
+    },
+    {
+      kind: "collage",
+      frames: 188,
+      mode: "light",
+      transition: "tear",
+      date: "Londres, 1837",
+      big: `UNE${n}FAMILLE`,
+      bigTop: 1130,
+      bigDelay: 134,
+      enter: { title: "wipe", band: "unroll" },
+      band: { src: `${d}/pinsons-gould.jpg`, top: 290, height: 800, rotate: 0, focus: [50, 30] },
+      illus: { kind: "medaillons", x: 870, y: 890, d: 250, at: 30, every: 10, photos: [{ src: `${d}/gould.jpg`, nom: "John Gould" }] },
+      doodles: [
+        { kind: "circle", cx: 200, cy: 500, rx: 170, ry: 150, at: 82 },
+        { kind: "circle", cx: 700, cy: 810, rx: 130, ry: 100, at: 102 },
+      ],
+      caption: "À Londres, *un expert* les examine. Des *becs très différents*, mais une seule et *même famille*.",
+      credit: "Pinsons de Darwin, par John Gould",
+    },
+    {
+      kind: "collage",
+      frames: 251,
+      mode: "dark",
+      transition: "flash",
+      big: `+20${n}ANS`,
+      bigTop: 250,
+      bigDelay: 170,
+      enter: { title: "stamp", cut: "rise" },
+      cut: { src: `${d}/cut/maull.png`, height: 950, bottom: 1440, x: 0 },
+      doodles: [
+        { kind: "sticker", x: 70, y: 520, text: "Une idée folle", rotate: -4, size: 56, at: 30 },
+        { kind: "sticker", x: 510, y: 760, text: "Les espèces changent", style: "red", rotate: 3, size: 46, at: 108 },
+        { kind: "sticker", x: 330, y: 1200, text: "Il hésite à publier", rotate: -3, size: 54, at: 196 },
+      ],
+      caption: `Une idée grandit${n}: les espèces ne sont *pas fixes*. Elles se *transforment*. Darwin attendra plus de *vingt ans* avant de tout publier.`,
+      credit: "Darwin, 1855",
+    },
+    {
+      kind: "collage",
+      frames: 265,
+      mode: "light",
+      transition: "push",
+      date: "1859",
+      bigAvant: `LE${n}LIVRE`,
+      big: `IL${n}A${n}MENTI`,
+      bigTop: 1080,
+      bigDelay: 196,
+      enter: { title: "letters" },
+      illus: {
+        kind: "stack",
+        top: 270,
+        every: 124,
+        photos: [
+          { src: `${d}/origine2.png`, date: "L'Origine des espèces" },
+          { src: `${d}/vieux-net.jpg`, date: "Darwin, vers 1881" },
+        ],
+      },
+      doodles: [
+        { kind: "sticker", x: 600, y: 420, text: "Notre place\ndans la nature", rotate: 4, size: 48, at: 76 },
+        { kind: "sticker", x: 610, y: 900, text: `Et le nez${n}?`, style: "red", rotate: -4, size: 60, at: 140 },
+      ],
+      caption: "En 1859, son livre change *notre place* dans la nature. Quant au nez, écrira Darwin, il avait *menti*.",
+      signoff: true,
+    },
+  ],
+};
+
+export const beagleDarwin = avecVoix(episode, voix);

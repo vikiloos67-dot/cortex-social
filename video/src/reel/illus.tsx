@@ -5,6 +5,7 @@ import { AbsoluteFill, Easing, Img, interpolate, spring, staticFile, useCurrentF
 import { Sfx } from "./collage";
 import { draw, roughPath } from "./hand";
 import { ExplainIllusView } from "./explain-illus";
+import { CarteIllusView } from "./cartes-illus";
 import { ObjetIllusView } from "./objets-illus";
 import { PhotoIllusView } from "./photo-illus";
 import { AnyIllus, Illus } from "./types";
@@ -357,5 +358,6 @@ export const IllusView: React.FC<{ il: AnyIllus; theme: Theme; ink: string }> = 
   if (il.kind === "morse") return <MorseDecode il={il} theme={theme} ink={ink} />;
   if (il.kind === "ephemeride" || il.kind === "compte" || il.kind === "solstice" || il.kind === "mois" || il.kind === "tranchees" || il.kind === "ciseaux" || il.kind === "tirs" || il.kind === "medaillons") return <ExplainIllusView il={il} theme={theme} ink={ink} />;
   if (il.kind === "lueurs" || il.kind === "tas" || il.kind === "balance" || il.kind === "cadran" || il.kind === "salle" || il.kind === "ecran" || il.kind === "pellicule" || il.kind === "boite") return <ObjetIllusView il={il} theme={theme} ink={ink} />;
+  if (il.kind === "periple" || il.kind === "ligne" || il.kind === "feuillets" || il.kind === "semaines") return <CarteIllusView il={il} theme={theme} ink={ink} />;
   return <PhotoIllusView il={il} theme={theme} ink={ink} />;
 };

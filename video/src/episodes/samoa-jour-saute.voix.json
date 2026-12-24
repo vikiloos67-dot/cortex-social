@@ -1,0 +1,148 @@
+{
+  "scenes": [
+    {
+      "src": "voix/samoa-jour-saute/01.mp3",
+      "duree": 6.0,
+      "phrases": [
+        [
+          0,
+          1.729
+        ],
+        [
+          2.152,
+          3.646
+        ],
+        [
+          4.149,
+          6.0
+        ]
+      ]
+    },
+    {
+      "src": "voix/samoa-jour-saute/02.mp3",
+      "duree": 6.432,
+      "phrases": [
+        [
+          0,
+          2.275
+        ],
+        [
+          2.666,
+          6.432
+        ]
+      ]
+    },
+    {
+      "src": "voix/samoa-jour-saute/03.mp3",
+      "duree": 5.328,
+      "phrases": [
+        [
+          0,
+          1.656
+        ],
+        [
+          1.977,
+          3.482
+        ],
+        [
+          3.786,
+          5.328
+        ]
+      ]
+    },
+    {
+      "src": "voix/samoa-jour-saute/04.mp3",
+      "duree": 5.448,
+      "phrases": [
+        [
+          0,
+          5.448
+        ]
+      ]
+    },
+    {
+      "src": "voix/samoa-jour-saute/05.mp3",
+      "duree": 5.952,
+      "phrases": [
+        [
+          0,
+          2.346
+        ],
+        [
+          2.752,
+          5.952
+        ]
+      ]
+    },
+    {
+      "src": "voix/samoa-jour-saute/06.mp3",
+      "duree": 5.664,
+      "phrases": [
+        [
+          0,
+          2.312
+        ],
+        [
+          2.571,
+          5.664
+        ]
+      ]
+    },
+    {
+      "src": "voix/samoa-jour-saute/07.mp3",
+      "duree": 5.976,
+      "phrases": [
+        [
+          0,
+          2.834
+        ],
+        [
+          3.208,
+          5.976
+        ]
+      ]
+    },
+    {
+      "src": "voix/samoa-jour-saute/08.mp3",
+      "duree": 6.24,
+      "phrases": [
+        [
+          0,
+          1.479
+        ],
+        [
+          1.822,
+          6.24
+        ]
+      ]
+    },
+    {
+      "src": "voix/samoa-jour-saute/09.mp3",
+      "duree": 3.312,
+      "phrases": [
+        [
+          0,
+          0.713
+        ],
+        [
+          1.089,
+          3.312
+        ]
+      ]
+    },
+    {
+      "src": "voix/samoa-jour-saute/10.mp3",
+      "duree": 6.864,
+      "phrases": [
+        [
+          0,
+          3.36
+        ],
+        [
+          3.709,
+          6.864
+        ]
+      ]
+    }
+  ]
+}

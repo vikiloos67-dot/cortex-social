@@ -140,5 +140,9 @@ Issues des retours de Victor sur les pilotes.
 | Films ou vues projetés l'un après l'autre | `ecran` |
 | Cadence d'images, pellicule | `pellicule` |
 | Spectateur seul au kinétoscope | `boite` |
+| Tour du monde en bateau, avec compteur d'années | `periple` |
+| Ligne de changement de date autour des Samoa | `ligne` (`saut` = image où elle change de côté) |
+| Jours côte à côte, un jour arraché ou doublé | `feuillets` |
+| Deux semaines de travail décalées | `semaines` |
 | Titre qui en remplace un autre (guerre, silence) | `bigAvant` |
 | Nom, citation, chiffre | `sticker` |

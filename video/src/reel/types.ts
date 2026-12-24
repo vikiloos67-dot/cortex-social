@@ -142,7 +142,27 @@ export type ObjetIllus =
   | { kind: "pellicule"; src: string; x: number; dur: number; grille: Grille } // pellicule qui défile
   | { kind: "boite"; top: number; at: number; every: number }; // kinétoscope d'Edison : un spectateur penché, les autres attendent
 
-export type AnyIllus = Illus | PhotoIllus | ExplainIllus | ObjetIllus;
+// Cartes et calendriers animés (src/reel/cartes-illus.tsx).
+export type CarteIllus =
+  | { kind: "periple"; top: number; at: number; dur: number; annees: number; route: [number, number, string?, number?, number?][] } // tour du monde : [lon, lat, nom, décalage x, décalage y] et compteur d'années
+  | {
+      kind: "ligne"; // ligne de changement de date autour des Samoa
+      cy: number;
+      echelle?: number;
+      lat?: number; // inclinaison du globe
+      zoomDe?: number; // part serré, puis recule jusqu'à 1
+      zoomDur?: number;
+      zoomFin?: number; // agrandissement final (1 par défaut)
+      at: number; // la ligne se trace
+      cote: "est" | "ouest"; // côté où passe la ligne au départ, par rapport à l'archipel
+      saut?: number; // image où elle change de côté
+      jours?: { top: number; at: number; ecart?: number; gauche: string; droite: string };
+      villes?: { nom: string; lon: number; lat: number; at: number; dx?: number; dy?: number }[];
+    }
+  | { kind: "feuillets"; top: number; arrache?: number; jours: { semaine: string; jour: string; mois: string; at?: number; fort?: boolean }[] } // jours côte à côte ; arrache = image où celui du milieu disparaît
+  | { kind: "semaines"; top: number; at: number; perdus: number; noms: [string, string] }; // deux semaines décalées d'un jour
+
+export type AnyIllus = Illus | PhotoIllus | ExplainIllus | ObjetIllus | CarteIllus;
 
 // Apparitions, au choix par scène pour éviter la répétition.
 export type TitleIn = "letters" | "stamp" | "type" | "wipe";

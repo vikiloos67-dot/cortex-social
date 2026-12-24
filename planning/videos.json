@@ -80,21 +80,21 @@
    "date": "2026-12-29",
    "slug": "beagle-darwin",
    "theme": "nature-environnement",
-   "accroche": "Le voyage qui a changé notre place dans la nature",
+   "accroche": "Ce voyage va bouleverser la science. Et Darwin a failli le rater, à cause de son nez",
    "sujet": "Darwin embarque sur le Beagle, 27 décembre 1831",
    "anniversaire": false,
    "illustrations": "Carte du trajet, becs des pinsons",
-   "statut": "à produire"
+   "statut": "à valider"
   },
   {
    "date": "2026-12-30",
    "slug": "samoa-jour-saute",
    "theme": "geographie-monde",
-   "accroche": "Le 30 décembre 2011 n'a jamais existé aux Samoa",
+   "accroche": "Tout un pays s'endort un jeudi. Et se réveille un samedi",
    "sujet": "Changement de côté de la ligne de date",
    "anniversaire": true,
    "illustrations": "Carte, calendrier déchiré",
-   "statut": "à produire"
+   "statut": "à valider"
   },
   {
    "date": "2026-12-31",

@@ -165,7 +165,7 @@ const BigTitle: React.FC<{ scene: CollageScene; color: string; accent: string }>
     const barOut = interpolate(frame, [18, 28], [0, 1], { ...clamp, easing: ease });
     body = (
       <div style={{ position: "relative", display: "inline-block" }}>
-        <div style={{ ...base, clipPath: `inset(0 ${(1 - p) * 100}% 0 0)` }}>{shown.join("\n")}</div>
+        <div style={{ ...base, clipPath: `inset(-25% ${(1 - p) * 106 - 6}% -25% -6%)` }}>{shown.join("\n")}</div>
         <div
           style={{
             position: "absolute",
@@ -186,7 +186,7 @@ const BigTitle: React.FC<{ scene: CollageScene; color: string; accent: string }>
         {[...line].map((ch) => {
           const s = spring({ frame: frame - 2 - k++ * 1.6, fps, config: { damping: 200, mass: 0.7 } });
           return (
-            <span key={k} style={{ ...base, display: "inline-block", transform: `translateY(${(1 - s) * 105}%)` }}>
+            <span key={k} style={{ ...base, display: "inline-block", transform: `translateY(${(1 - s) * 105}%)`, opacity: s > 0.001 ? 1 : 0 }}>
               {ch}
             </span>
           );

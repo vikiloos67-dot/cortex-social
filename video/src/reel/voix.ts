@@ -13,17 +13,24 @@ const IPS = 30;
 export const DEPART_VOIX = 10; // la voix part quand la scène est presque en place
 export const AVANCE = 8; // la première scène s'ouvre déjà en place : ni image vide, ni silence
 const RESPIRATION = 14; // silence entre deux scènes
-const FIN = 40; // le tampon Cortex arrive après le dernier mot
+const FIN = 30; // le tampon Cortex arrive après le dernier mot
 const RECOUVREMENT = 16; // durée d'une transition (TR dans CultureReel)
 
 const recaler = <T extends Doodle | AnyIllus>(o: T, k: number): T => {
   const c = { ...o } as T & Record<string, unknown>;
-  for (const cle of ["at", "turnAt", "colorAt", "dur", "every", "chant", "reponse", "foule"]) {
+  for (const cle of ["at", "turnAt", "colorAt", "dur", "every", "chant", "reponse", "foule", "saut", "arrache", "perdus"]) {
     const v = c[cle];
     if (typeof v === "number") (c as Record<string, unknown>)[cle] = Math.round(v * k);
   }
   if (Array.isArray(c.travel)) (c as Record<string, unknown>).travel = (c.travel as number[]).map((v) => Math.round(v * k));
   if (Array.isArray(c.pages)) (c as Record<string, unknown>).pages = (c.pages as { at?: number }[]).map((p) => (p.at === undefined ? p : { ...p, at: Math.round(p.at * k) }));
+  if (c.jours && !Array.isArray(c.jours)) {
+    const j = c.jours as { at: number; ecart?: number };
+    (c as Record<string, unknown>).jours = { ...j, at: Math.round(j.at * k), ecart: Math.round((j.ecart ?? 0) * k) };
+  }
+  for (const liste of ["villes", "jours"]) {
+    if (Array.isArray(c[liste])) (c as Record<string, unknown>)[liste] = (c[liste] as { at?: number }[]).map((v) => (v.at === undefined ? v : { ...v, at: Math.round(v.at * k) }));
+  }
   if (Array.isArray(c.vues)) (c as Record<string, unknown>).vues = (c.vues as { at: number }[]).map((v) => ({ ...v, at: Math.round(v.at * k) }));
   return c;
 };

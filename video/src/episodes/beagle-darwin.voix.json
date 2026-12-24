@@ -1,0 +1,160 @@
+{
+  "scenes": [
+    {
+      "src": "voix/beagle-darwin/01.mp3",
+      "duree": 5.328,
+      "phrases": [
+        [
+          0,
+          2.179
+        ],
+        [
+          2.58,
+          5.328
+        ]
+      ]
+    },
+    {
+      "src": "voix/beagle-darwin/02.mp3",
+      "duree": 7.224,
+      "phrases": [
+        [
+          0,
+          1.861
+        ],
+        [
+          2.382,
+          3.927
+        ],
+        [
+          4.367,
+          7.224
+        ]
+      ]
+    },
+    {
+      "src": "voix/beagle-darwin/03.mp3",
+      "duree": 5.76,
+      "phrases": [
+        [
+          0,
+          1.058
+        ],
+        [
+          1.336,
+          3.539
+        ],
+        [
+          4.15,
+          5.76
+        ]
+      ]
+    },
+    {
+      "src": "voix/beagle-darwin/04.mp3",
+      "duree": 7.2,
+      "phrases": [
+        [
+          0,
+          2.007
+        ],
+        [
+          2.452,
+          3.998
+        ],
+        [
+          4.334,
+          7.2
+        ]
+      ]
+    },
+    {
+      "src": "voix/beagle-darwin/05.mp3",
+      "duree": 4.008,
+      "phrases": [
+        [
+          0,
+          1.079
+        ],
+        [
+          1.501,
+          4.008
+        ]
+      ]
+    },
+    {
+      "src": "voix/beagle-darwin/06.mp3",
+      "duree": 3.624,
+      "phrases": [
+        [
+          0,
+          1.513
+        ],
+        [
+          1.95,
+          3.624
+        ]
+      ]
+    },
+    {
+      "src": "voix/beagle-darwin/07.mp3",
+      "duree": 5.184,
+      "phrases": [
+        [
+          0,
+          2.24
+        ],
+        [
+          2.596,
+          5.184
+        ]
+      ]
+    },
+    {
+      "src": "voix/beagle-darwin/08.mp3",
+      "duree": 5.448,
+      "phrases": [
+        [
+          0,
+          1.891
+        ],
+        [
+          2.237,
+          5.448
+        ]
+      ]
+    },
+    {
+      "src": "voix/beagle-darwin/09.mp3",
+      "duree": 7.56,
+      "phrases": [
+        [
+          0,
+          2.963
+        ],
+        [
+          3.217,
+          4.242
+        ],
+        [
+          4.585,
+          7.56
+        ]
+      ]
+    },
+    {
+      "src": "voix/beagle-darwin/10.mp3",
+      "duree": 7.152,
+      "phrases": [
+        [
+          0,
+          3.594
+        ],
+        [
+          4.143,
+          7.152
+        ]
+      ]
+    }
+  ]
+}
