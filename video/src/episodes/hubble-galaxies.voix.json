@@ -1,0 +1,152 @@
+{
+  "scenes": [
+    {
+      "src": "voix/hubble-galaxies/01.mp3",
+      "duree": 6.192,
+      "phrases": [
+        [
+          0,
+          3.881
+        ],
+        [
+          4.419,
+          6.192
+        ]
+      ]
+    },
+    {
+      "src": "voix/hubble-galaxies/02.mp3",
+      "duree": 6.816,
+      "phrases": [
+        [
+          0,
+          3.409
+        ],
+        [
+          3.964,
+          6.816
+        ]
+      ]
+    },
+    {
+      "src": "voix/hubble-galaxies/03.mp3",
+      "duree": 5.304,
+      "phrases": [
+        [
+          0,
+          2.481
+        ],
+        [
+          2.933,
+          5.304
+        ]
+      ]
+    },
+    {
+      "src": "voix/hubble-galaxies/04.mp3",
+      "duree": 5.928,
+      "phrases": [
+        [
+          0,
+          3.472
+        ],
+        [
+          3.821,
+          5.928
+        ]
+      ]
+    },
+    {
+      "src": "voix/hubble-galaxies/05.mp3",
+      "duree": 7.392,
+      "phrases": [
+        [
+          0,
+          2.981
+        ],
+        [
+          3.485,
+          4.461
+        ],
+        [
+          4.897,
+          7.392
+        ]
+      ]
+    },
+    {
+      "src": "voix/hubble-galaxies/06.mp3",
+      "duree": 6.528,
+      "phrases": [
+        [
+          0,
+          2.562
+        ],
+        [
+          2.908,
+          6.528
+        ]
+      ]
+    },
+    {
+      "src": "voix/hubble-galaxies/07.mp3",
+      "duree": 6.624,
+      "phrases": [
+        [
+          0,
+          2.954
+        ],
+        [
+          3.417,
+          6.624
+        ]
+      ]
+    },
+    {
+      "src": "voix/hubble-galaxies/08.mp3",
+      "duree": 5.424,
+      "phrases": [
+        [
+          0,
+          2.573
+        ],
+        [
+          2.781,
+          5.424
+        ]
+      ]
+    },
+    {
+      "src": "voix/hubble-galaxies/09.mp3",
+      "duree": 5.664,
+      "phrases": [
+        [
+          0,
+          0.95
+        ],
+        [
+          1.378,
+          5.664
+        ]
+      ]
+    },
+    {
+      "src": "voix/hubble-galaxies/10.mp3",
+      "duree": 8.304,
+      "phrases": [
+        [
+          0,
+          3.836
+        ],
+        [
+          4.26,
+          5.958
+        ],
+        [
+          6.327,
+          8.304
+        ]
+      ]
+    }
+  ]
+}

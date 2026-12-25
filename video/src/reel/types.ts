@@ -138,7 +138,7 @@ export type ObjetIllus =
   | { kind: "balance"; top: number; at: number; every: number; grains: number } // une pincée contre des grains de riz
   | { kind: "cadran"; cx: number; cy: number; r: number; at: number } // montre dont les chiffres luisent quand la lumière baisse
   | { kind: "salle"; top: number; rangs: number; sieges: number; ecart: number; occupes: number; at: number; dur: number; foule?: number; legende?: string } // sièges occupés ; foule = image où la salle se remplit
-  | { kind: "ecran"; top: number; largeur?: number; vues: { src: string; at: number; titre?: string; focus?: [number, number]; grille?: Grille }[] } // vues projetées l'une après l'autre
+  | { kind: "ecran"; top: number; largeur?: number; vues: { src: string; at: number; titre?: string; focus?: [number, number]; grille?: Grille; couleur?: boolean }[] } // vues projetées l'une après l'autre
   | { kind: "pellicule"; src: string; x: number; dur: number; grille: Grille } // pellicule qui défile
   | { kind: "boite"; top: number; at: number; every: number }; // kinétoscope d'Edison : un spectateur penché, les autres attendent
 
@@ -162,7 +162,36 @@ export type CarteIllus =
   | { kind: "feuillets"; top: number; arrache?: number; jours: { semaine: string; jour: string; mois: string; at?: number; fort?: boolean }[] } // jours côte à côte ; arrache = image où celui du milieu disparaît
   | { kind: "semaines"; top: number; at: number; perdus: number; noms: [string, string] }; // deux semaines décalées d'un jour
 
-export type AnyIllus = Illus | PhotoIllus | ExplainIllus | ObjetIllus | CarteIllus;
+// Lumière électrique (src/reel/lumiere-illus.tsx).
+export type LumiereIllus =
+  | { kind: "halo"; x: number; y: number; r: number; at: number } // lueur posée sur la photo d'une ampoule
+  | {
+      kind: "ampoule"; // ampoule dessinée : s'allume à `at`
+      x: number;
+      y: number;
+      h: number;
+      forme: "droit" | "fer"; // fil simple ou fer à cheval
+      at: number;
+      casse?: number; // image où le filament casse
+      eau?: number; // image où l'eau monte
+      heures?: { total: number; dur: number; top: number }; // compteur d'heures de fonctionnement
+    }
+  | { kind: "essais"; top: number; essais: { matiere: "soie" | "liege" | "barbe"; nom: string; at: number }[] } // trois matières essayées puis rejetées
+  | { kind: "chute"; top: number; at: number; dur: number } // cours de bourse qui plonge
+  | { kind: "train"; src: string; x: number; bas: number; largeur: number; dur: number; at: number } // locomotive qui arrive ; at = début de la tempête
+  | { kind: "rue"; sol: number; at: number; every: number; rue: number } // laboratoire puis lampadaires qui s'allument
+  | { kind: "ville"; sol: number; at: number; dur: number; feux: number }; // ville qui s'illumine, puis feux d'artifice
+
+// Astronomie (src/reel/ciel-illus.tsx).
+export type CielIllus =
+  | { kind: "univers"; src: string; cx: number; cy: number; r: number; at: number; sort?: number } // galaxie dans un cercle fermé ; sort = image où il éclate
+  | { kind: "plaque"; src: string; x?: number; top: number; largeur: number; pose?: number; at: number; barre?: number; variable?: number } // plaque photo annotée : N, barré, VAR!
+  | { kind: "battement"; top: number; at: number; dur: number } // étoile variable et sa courbe sur deux cycles de 31 jours
+  | { kind: "etalons"; top: number; at: number; loin: number; dur: number } // lente et puissante, rapide et faible, puis effet de la distance
+  | { kind: "echelle"; src: string; top: number; at: number; dur: number; compare: number } // distance d'Andromède contre la Voie lactée de Shapley
+  | { kind: "lettre"; top: number; at: number; dur: number; dechire: number; entete: string; lignes: string[] };
+
+export type AnyIllus = Illus | PhotoIllus | ExplainIllus | ObjetIllus | CarteIllus | LumiereIllus | CielIllus;
 
 // Apparitions, au choix par scène pour éviter la répétition.
 export type TitleIn = "letters" | "stamp" | "type" | "wipe";

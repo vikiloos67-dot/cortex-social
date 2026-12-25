@@ -25,7 +25,7 @@
    "sujet": "Trêve de Noël, front de Belgique, 24 et 25 décembre 1914",
    "anniversaire": true,
    "illustrations": "Tranchées en coupe, sapins et chants, cent mille soldats en points",
-   "statut": "programmé",
+   "statut": "publié",
    "buffer_instagram": "6b2a67918c14d634a861d242",
    "buffer_tiktok": "6b2a67913471993f9bfda97b",
    "buffer_youtube": "6b2a67917e85aa5318d0f9c5"
@@ -100,21 +100,21 @@
    "date": "2026-12-31",
    "slug": "edison-ampoule",
    "theme": "technologie-ia",
-   "accroche": "La nuit où une rue s'est allumée",
+   "accroche": "Edison n'a pas inventé l'ampoule. Il a changé nos nuits",
    "sujet": "Démonstration publique d'Edison à Menlo Park, 31 décembre 1879",
    "anniversaire": true,
    "illustrations": "Filament, rue qui s'éclaire",
-   "statut": "à produire"
+   "statut": "à valider"
   },
   {
    "date": "2027-01-01",
    "slug": "hubble-galaxies",
    "theme": "sciences",
-   "accroche": "Le jour où l'Univers est devenu immense",
+   "accroche": "Une seule photo a rendu l'Univers immense",
    "sujet": "Les mesures de Hubble sur Andromède, présentées le 1er janvier 1925",
    "anniversaire": true,
    "illustrations": "Plaque photo annotée, échelle des distances",
-   "statut": "à produire"
+   "statut": "à valider"
   },
   {
    "date": "2027-01-02",

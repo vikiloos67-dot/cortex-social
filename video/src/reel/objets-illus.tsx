@@ -248,7 +248,7 @@ const Ecran: React.FC<Props<"ecran">> = ({ il, theme }) => {
     const c = Math.floor(n / rangs);
     vue = <Img src={staticFile(v.src)} style={{ position: "absolute", width: v.grille.iw * k, maxWidth: "none", left: -(x0 + c * dx) * k, top: -(y0 + r * dy) * k + (H - h * k) / 2, filter: "grayscale(1) contrast(1.05)" }} />;
   } else {
-    vue = <Img src={staticFile(v.src)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: v.focus ? `${v.focus[0]}% ${v.focus[1]}%` : "50% 50%", filter: "grayscale(1) contrast(1.12)", transform: `scale(${1.05 + 0.0009 * local})` }} />;
+    vue = <Img src={staticFile(v.src)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: v.focus ? `${v.focus[0]}% ${v.focus[1]}%` : "50% 50%", filter: v.couleur ? "none" : "grayscale(1) contrast(1.12)", transform: `scale(${1.05 + 0.0009 * local})` }} />;
   }
   return (
     <AbsoluteFill>

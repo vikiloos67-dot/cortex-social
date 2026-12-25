@@ -109,6 +109,9 @@ const PaperBg: React.FC<{ src: string; mode: "dark" | "light"; seed: string }> =
   );
 };
 
+// Largeur approchée d'un titre en Inter Tight 600, en em : évite les mots coupés au bord.
+const largeurTitre = (ligne: string) => [...ligne].reduce((a, c) => a + (/[MW%]/.test(c) ? 0.88 : /[CDGNOQHU]/.test(c) ? 0.73 : /[I.,!'’:]/.test(c) ? 0.28 : /\s/.test(c) ? 0.25 : 0.62) - 0.045, 0);
+
 // Gros titre, quatre apparitions possibles ; en compteur si `count`.
 const BigTitle: React.FC<{ scene: CollageScene; color: string; accent: string }> = ({ scene, color, accent }) => {
   const frame = useCurrentFrame() - (scene.bigDelay ?? 0);
@@ -121,7 +124,8 @@ const BigTitle: React.FC<{ scene: CollageScene; color: string; accent: string }>
   }
   const lines = (scene.big ?? "").split("\n");
   const longest = Math.max(...lines.map((l) => l.length));
-  const size = Math.min(330, Math.floor(1720 / Math.max(longest, 4)));
+  const largeur = Math.max(...lines.map(largeurTitre), 1);
+  const size = Math.min(330, Math.floor(1720 / Math.max(longest, 4)), Math.floor(980 / largeur));
   const y = useSettle(70, 22, scene.bigDelay ?? 0);
   const base: React.CSSProperties = {
     fontFamily: display,
@@ -182,7 +186,7 @@ const BigTitle: React.FC<{ scene: CollageScene; color: string; accent: string }>
     // Lettres qui montent derrière un cache.
     let k = 0;
     body = shown.map((line, li) => (
-      <div key={li} style={{ overflow: "hidden", height: size * 1.1, paddingTop: size * 0.18, marginTop: -size * 0.18, boxSizing: "border-box" }}>
+      <div key={li} style={{ overflow: "hidden", height: size * 1.1, paddingTop: size * 0.18, marginTop: -size * 0.18, boxSizing: "border-box", whiteSpace: "nowrap" }}>
         {[...line].map((ch) => {
           const s = spring({ frame: frame - 2 - k++ * 1.6, fps, config: { damping: 200, mass: 0.7 } });
           return (

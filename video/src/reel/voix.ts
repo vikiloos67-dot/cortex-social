@@ -18,7 +18,7 @@ const RECOUVREMENT = 16; // durée d'une transition (TR dans CultureReel)
 
 const recaler = <T extends Doodle | AnyIllus>(o: T, k: number): T => {
   const c = { ...o } as T & Record<string, unknown>;
-  for (const cle of ["at", "turnAt", "colorAt", "dur", "every", "chant", "reponse", "foule", "saut", "arrache", "perdus"]) {
+  for (const cle of ["at", "turnAt", "colorAt", "dur", "every", "chant", "reponse", "foule", "saut", "arrache", "perdus", "casse", "eau", "rue", "feux", "sort", "pose", "barre", "variable", "loin", "compare", "dechire"]) {
     const v = c[cle];
     if (typeof v === "number") (c as Record<string, unknown>)[cle] = Math.round(v * k);
   }
@@ -28,7 +28,7 @@ const recaler = <T extends Doodle | AnyIllus>(o: T, k: number): T => {
     const j = c.jours as { at: number; ecart?: number };
     (c as Record<string, unknown>).jours = { ...j, at: Math.round(j.at * k), ecart: Math.round((j.ecart ?? 0) * k) };
   }
-  for (const liste of ["villes", "jours"]) {
+  for (const liste of ["villes", "jours", "essais"]) {
     if (Array.isArray(c[liste])) (c as Record<string, unknown>)[liste] = (c[liste] as { at?: number }[]).map((v) => (v.at === undefined ? v : { ...v, at: Math.round(v.at * k) }));
   }
   if (Array.isArray(c.vues)) (c as Record<string, unknown>).vues = (c.vues as { at: number }[]).map((v) => ({ ...v, at: Math.round(v.at * k) }));

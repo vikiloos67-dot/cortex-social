@@ -144,5 +144,16 @@ Issues des retours de Victor sur les pilotes.
 | Ligne de changement de date autour des Samoa | `ligne` (`saut` = image où elle change de côté) |
 | Jours côte à côte, un jour arraché ou doublé | `feuillets` |
 | Deux semaines de travail décalées | `semaines` |
+| Ampoule dessinée : s'allume, casse, compte les heures, passe sous l'eau | `ampoule` |
+| Trois matières essayées puis rejetées | `essais` |
+| Cours de bourse qui plonge | `chute` |
+| Train qui arrive sous la tempête | `train` |
+| Rue ou ville qui s'éclaire la nuit | `rue`, `ville` |
+| Galaxie enfermée dans un cercle, puis d'autres autour | `univers` |
+| Plaque photo annotée à la main | `plaque` |
+| Étoile variable et sa courbe | `battement` |
+| Étalon de lumière, puis effet de la distance | `etalons` |
+| Distance immense comparée à un repère | `echelle` |
+| Lettre qui s'écrit puis se déchire | `lettre` |
 | Titre qui en remplace un autre (guerre, silence) | `bigAvant` |
 | Nom, citation, chiffre | `sticker` |
