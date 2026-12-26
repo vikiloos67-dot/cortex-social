@@ -155,5 +155,9 @@ Issues des retours de Victor sur les pilotes.
 | Étalon de lumière, puis effet de la distance | `etalons` |
 | Distance immense comparée à un repère | `echelle` |
 | Lettre qui s'écrit puis se déchire | `lettre` |
+| Les douze mois en grille (hiver sans nom, mois ajoutés, noms latins) | `annee` |
+| Enveloppes emboîtées les unes dans les autres, avec compteur | `emboites` |
+| Poids d'or en lingots | `lingots` |
+| Trajet d'une ville à une autre sur une carte | `envoi` |
 | Titre qui en remplace un autre (guerre, silence) | `bigAvant` |
 | Nom, citation, chiffre | `sticker` |

@@ -1,0 +1,160 @@
+{
+  "scenes": [
+    {
+      "src": "voix/janvier-janus/01.mp3",
+      "duree": 6.216,
+      "phrases": [
+        [
+          0,
+          1.711
+        ],
+        [
+          2.103,
+          3.73
+        ],
+        [
+          4.121,
+          6.216
+        ]
+      ]
+    },
+    {
+      "src": "voix/janvier-janus/02.mp3",
+      "duree": 7.464,
+      "phrases": [
+        [
+          0,
+          1.479
+        ],
+        [
+          1.631,
+          5.703
+        ],
+        [
+          6.082,
+          7.464
+        ]
+      ]
+    },
+    {
+      "src": "voix/janvier-janus/03.mp3",
+      "duree": 6.384,
+      "phrases": [
+        [
+          0,
+          2.511
+        ],
+        [
+          2.926,
+          6.384
+        ]
+      ]
+    },
+    {
+      "src": "voix/janvier-janus/04.mp3",
+      "duree": 4.944,
+      "phrases": [
+        [
+          0,
+          1.221
+        ],
+        [
+          1.673,
+          2.436
+        ],
+        [
+          2.898,
+          3.207
+        ],
+        [
+          3.6,
+          4.944
+        ]
+      ]
+    },
+    {
+      "src": "voix/janvier-janus/05.mp3",
+      "duree": 5.832,
+      "phrases": [
+        [
+          0,
+          2.887
+        ],
+        [
+          3.176,
+          5.832
+        ]
+      ]
+    },
+    {
+      "src": "voix/janvier-janus/06.mp3",
+      "duree": 7.008,
+      "phrases": [
+        [
+          0,
+          3.652
+        ],
+        [
+          3.969,
+          7.008
+        ]
+      ]
+    },
+    {
+      "src": "voix/janvier-janus/07.mp3",
+      "duree": 4.968,
+      "phrases": [
+        [
+          0,
+          2.182
+        ],
+        [
+          2.537,
+          4.968
+        ]
+      ]
+    },
+    {
+      "src": "voix/janvier-janus/08.mp3",
+      "duree": 6.96,
+      "phrases": [
+        [
+          0,
+          3.956
+        ],
+        [
+          4.206,
+          6.96
+        ]
+      ]
+    },
+    {
+      "src": "voix/janvier-janus/09.mp3",
+      "duree": 4.584,
+      "phrases": [
+        [
+          0,
+          2.67
+        ],
+        [
+          3.036,
+          4.584
+        ]
+      ]
+    },
+    {
+      "src": "voix/janvier-janus/10.mp3",
+      "duree": 6.456,
+      "phrases": [
+        [
+          0,
+          3.893
+        ],
+        [
+          4.244,
+          6.456
+        ]
+      ]
+    }
+  ]
+}

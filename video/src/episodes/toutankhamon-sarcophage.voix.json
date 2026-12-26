@@ -1,0 +1,152 @@
+{
+  "scenes": [
+    {
+      "src": "voix/toutankhamon-sarcophage/01.mp3",
+      "duree": 6.792,
+      "phrases": [
+        [
+          0,
+          2.318
+        ],
+        [
+          2.743,
+          4.538
+        ],
+        [
+          4.933,
+          6.792
+        ]
+      ]
+    },
+    {
+      "src": "voix/toutankhamon-sarcophage/02.mp3",
+      "duree": 7.248,
+      "phrases": [
+        [
+          0,
+          1.601
+        ],
+        [
+          2.131,
+          5.464
+        ],
+        [
+          6.025,
+          7.248
+        ]
+      ]
+    },
+    {
+      "src": "voix/toutankhamon-sarcophage/03.mp3",
+      "duree": 7.536,
+      "phrases": [
+        [
+          0,
+          4.267
+        ],
+        [
+          4.867,
+          7.536
+        ]
+      ]
+    },
+    {
+      "src": "voix/toutankhamon-sarcophage/04.mp3",
+      "duree": 6.6,
+      "phrases": [
+        [
+          0,
+          3.847
+        ],
+        [
+          4.39,
+          6.6
+        ]
+      ]
+    },
+    {
+      "src": "voix/toutankhamon-sarcophage/05.mp3",
+      "duree": 5.952,
+      "phrases": [
+        [
+          0,
+          3.083
+        ],
+        [
+          3.536,
+          5.952
+        ]
+      ]
+    },
+    {
+      "src": "voix/toutankhamon-sarcophage/06.mp3",
+      "duree": 4.224,
+      "phrases": [
+        [
+          0,
+          2.897
+        ],
+        [
+          3.29,
+          4.224
+        ]
+      ]
+    },
+    {
+      "src": "voix/toutankhamon-sarcophage/07.mp3",
+      "duree": 7.968,
+      "phrases": [
+        [
+          0,
+          0.899
+        ],
+        [
+          1.272,
+          5.431
+        ],
+        [
+          5.779,
+          7.968
+        ]
+      ]
+    },
+    {
+      "src": "voix/toutankhamon-sarcophage/08.mp3",
+      "duree": 3.576,
+      "phrases": [
+        [
+          0,
+          1.875
+        ],
+        [
+          2.306,
+          3.576
+        ]
+      ]
+    },
+    {
+      "src": "voix/toutankhamon-sarcophage/09.mp3",
+      "duree": 6.408,
+      "phrases": [
+        [
+          0,
+          6.408
+        ]
+      ]
+    },
+    {
+      "src": "voix/toutankhamon-sarcophage/10.mp3",
+      "duree": 5.904,
+      "phrases": [
+        [
+          0,
+          3.353
+        ],
+        [
+          3.717,
+          5.904
+        ]
+      ]
+    }
+  ]
+}

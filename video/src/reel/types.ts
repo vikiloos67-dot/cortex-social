@@ -191,7 +191,24 @@ export type CielIllus =
   | { kind: "echelle"; src: string; top: number; at: number; dur: number; compare: number } // distance d'Andromède contre la Voie lactée de Shapley
   | { kind: "lettre"; top: number; at: number; dur: number; dechire: number; entete: string; lignes: string[] };
 
-export type AnyIllus = Illus | PhotoIllus | ExplainIllus | ObjetIllus | CarteIllus | LumiereIllus | CielIllus;
+// Antiquité (src/reel/antique-illus.tsx).
+export type AntiqueIllus =
+  | {
+      kind: "annee"; // douze mois numérotés ; l'année romaine part de mars, `moderne` part de janvier
+      top: number;
+      at: number;
+      every: number;
+      moderne?: boolean;
+      latin?: number[]; // images où septembre, octobre, novembre, décembre montrent leur chiffre
+      hiver?: number; // image où l'hiver sans nom apparaît
+      ajoute?: number; // image où janvier et février arrivent en fin d'année
+      decale?: number; // image où ils passent devant
+    }
+  | { kind: "emboites"; cy: number; echelle?: number; couches: number[]; compteur?: [number, number]; loin?: number; zoom?: number } // huit enveloppes : image d'arrivée de chacune (négatif = déjà là) ; zoom à partir de `loin`
+  | { kind: "lingots"; bas: number; at: number; every: number } // neuf lingots de 12,5 kg
+  | { kind: "envoi"; top: number; hauteur: number; centre: [number, number]; zoom: number; de: { nom: string; lieu: [number, number] }; vers: { nom: string; lieu: [number, number] }; at: number; dur: number };
+
+export type AnyIllus = AntiqueIllus | Illus | PhotoIllus | ExplainIllus | ObjetIllus | CarteIllus | LumiereIllus | CielIllus;
 
 // Apparitions, au choix par scène pour éviter la répétition.
 export type TitleIn = "letters" | "stamp" | "type" | "wipe";
