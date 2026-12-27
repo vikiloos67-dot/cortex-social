@@ -206,9 +206,41 @@ export type AntiqueIllus =
     }
   | { kind: "emboites"; cy: number; echelle?: number; couches: number[]; compteur?: [number, number]; loin?: number; zoom?: number } // huit enveloppes : image d'arrivée de chacune (négatif = déjà là) ; zoom à partir de `loin`
   | { kind: "lingots"; bas: number; at: number; every: number } // neuf lingots de 12,5 kg
-  | { kind: "envoi"; top: number; hauteur: number; centre: [number, number]; zoom: number; de: { nom: string; lieu: [number, number] }; vers: { nom: string; lieu: [number, number] }; at: number; dur: number };
+  | { kind: "envoi"; top: number; hauteur: number; centre: [number, number]; zoom: number; de: { nom: string; lieu: [number, number] }; vers: { nom: string; lieu: [number, number] }; at: number; dur: number; icone?: "bouclier" | "malle" };
 
-export type AnyIllus = AntiqueIllus | Illus | PhotoIllus | ExplainIllus | ObjetIllus | CarteIllus | LumiereIllus | CielIllus;
+// Musée (src/reel/musee-illus.tsx).
+export type MuseeIllus =
+  | {
+      kind: "decroche"; // photo de mur : un tableau y pend, se décroche à `at`, puis la foule vient voir le vide
+      top: number;
+      hauteur: number;
+      angle?: number;
+      mur: { src: string; largeur: number; haut: number }; // largeur de la photo (px) et première ligne montrée
+      place: [number, number, number, number]; // centre x, centre y, largeur, hauteur du tableau, en px de la photo
+      tableau?: string;
+      at?: number;
+      foule?: number; // image où les visiteurs arrivent
+    }
+  | { kind: "malle"; top: number; src: string; at: number; planche: number; affaires: number; compteur: { top: number; at: number; dur: number; mois: number } }; // tableau caché sous un double fond
+
+// Chantier d'un pont (src/reel/chantier-illus.tsx).
+export type ChantierIllus =
+  | {
+      kind: "filet"; // filet de sécurité sous un tablier de pont
+      top: number; // haut du tablier
+      ecart: number; // distance entre le tablier et le filet
+      chutes?: number[]; // image de chaque chute
+      compteur?: [number, number];
+      equipe?: number[]; // position des ouvriers debout sur le tablier
+      casques?: number; // image où les casques arrivent
+      tendu?: number; // image où le filet se tend
+      rompt?: number; // image où un échafaudage le déchire
+    }
+  | { kind: "jetee"; top: number; hauteur: number; percute: number; emporte: number } // un bateau la percute, puis la tempête en arrache un bout
+  | { kind: "risque"; top: number; at: number; croix: number; reste: number; every: number; total: number } // un mort attendu par million dépensé
+  | { kind: "tempete"; top: number; bas: number; vagues: number; orage: number; brume: number }; // gros temps posé sur une photo
+
+export type AnyIllus = MuseeIllus | ChantierIllus | AntiqueIllus | Illus | PhotoIllus | ExplainIllus | ObjetIllus | CarteIllus | LumiereIllus | CielIllus;
 
 // Apparitions, au choix par scène pour éviter la répétition.
 export type TitleIn = "letters" | "stamp" | "type" | "wipe";

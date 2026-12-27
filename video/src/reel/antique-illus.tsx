@@ -222,9 +222,19 @@ const Envoi: React.FC<Props<"envoi">> = ({ il, theme }) => {
         <circle cx={bx} cy={by} r={16} fill={theme.accent} opacity={monte(frame, il.at - 10, 8)} />
         {p > 0 ? (
           <g transform={`translate(${mx} ${my - 8})`}>
-            <rect x={-32} y={-52} width={64} height={104} rx={12} fill={theme.accent} stroke={NOIR} strokeWidth={7} />
-            <circle r={13} fill={PAPIER} stroke={NOIR} strokeWidth={5} />
-            <path d="M0 -40 V-20 M0 20 V40 M-22 -40 L-10 -26 M22 -40 L10 -26 M-22 40 L-10 26 M22 40 L10 26" stroke={PAPIER} strokeWidth={5} strokeLinecap="round" />
+            {il.icone === "malle" ? (
+              <>
+                <path d="M-26 -34 V-56 H26 V-34" fill="none" stroke={NOIR} strokeWidth={10} strokeLinejoin="round" />
+                <rect x={-62} y={-36} width={124} height={80} rx={10} fill={theme.accent} stroke={NOIR} strokeWidth={7} />
+                <path d="M-34 -34 V42 M34 -34 V42" stroke={PAPIER} strokeWidth={8} />
+              </>
+            ) : (
+              <>
+                <rect x={-32} y={-52} width={64} height={104} rx={12} fill={theme.accent} stroke={NOIR} strokeWidth={7} />
+                <circle r={13} fill={PAPIER} stroke={NOIR} strokeWidth={5} />
+                <path d="M0 -40 V-20 M0 20 V40 M-22 -40 L-10 -26 M22 -40 L10 -26 M-22 40 L-10 26 M22 40 L10 26" stroke={PAPIER} strokeWidth={5} strokeLinecap="round" />
+              </>
+            )}
           </g>
         ) : null}
         {nom(ax, ay + 72, il.de.nom, monte(frame, 8, 8), "middle")}

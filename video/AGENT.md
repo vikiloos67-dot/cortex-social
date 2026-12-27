@@ -159,5 +159,11 @@ Issues des retours de Victor sur les pilotes.
 | Enveloppes emboîtées les unes dans les autres, avec compteur | `emboites` |
 | Poids d'or en lingots | `lingots` |
 | Trajet d'une ville à une autre sur une carte | `envoi` |
+| Tableau décroché d'un vrai mur, puis foule devant le vide | `decroche` |
+| Objet caché dans une malle à double fond | `malle` |
+| Filet sous un pont : chutes, casques, filet tendu ou déchiré | `filet` |
+| Jetée percutée par un bateau, puis emportée par la tempête | `jetee` |
+| Prix en vies d'un chantier, par million dépensé | `risque` |
+| Gros temps posé sur une photo de mer | `tempete` |
 | Titre qui en remplace un autre (guerre, silence) | `bigAvant` |
 | Nom, citation, chiffre | `sticker` |

@@ -1,0 +1,160 @@
+{
+  "scenes": [
+    {
+      "src": "voix/joconde-retour/01.mp3",
+      "duree": 5.952,
+      "phrases": [
+        [
+          0,
+          2.462
+        ],
+        [
+          2.859,
+          5.952
+        ]
+      ]
+    },
+    {
+      "src": "voix/joconde-retour/02.mp3",
+      "duree": 8.712,
+      "phrases": [
+        [
+          0,
+          2.328
+        ],
+        [
+          2.79,
+          4.562
+        ],
+        [
+          4.838,
+          8.712
+        ]
+      ]
+    },
+    {
+      "src": "voix/joconde-retour/03.mp3",
+      "duree": 6.168,
+      "phrases": [
+        [
+          0,
+          1.854
+        ],
+        [
+          2.339,
+          6.168
+        ]
+      ]
+    },
+    {
+      "src": "voix/joconde-retour/04.mp3",
+      "duree": 5.88,
+      "phrases": [
+        [
+          0,
+          0.54
+        ],
+        [
+          1.052,
+          2.397
+        ],
+        [
+          2.68,
+          5.88
+        ]
+      ]
+    },
+    {
+      "src": "voix/joconde-retour/05.mp3",
+      "duree": 5.496,
+      "phrases": [
+        [
+          0,
+          1.495
+        ],
+        [
+          1.802,
+          5.496
+        ]
+      ]
+    },
+    {
+      "src": "voix/joconde-retour/06.mp3",
+      "duree": 6.936,
+      "phrases": [
+        [
+          0,
+          1.341
+        ],
+        [
+          1.712,
+          5.365
+        ],
+        [
+          5.921,
+          6.936
+        ]
+      ]
+    },
+    {
+      "src": "voix/joconde-retour/07.mp3",
+      "duree": 5.76,
+      "phrases": [
+        [
+          0,
+          4.016
+        ],
+        [
+          4.48,
+          5.76
+        ]
+      ]
+    },
+    {
+      "src": "voix/joconde-retour/08.mp3",
+      "duree": 7.056,
+      "phrases": [
+        [
+          0,
+          4.049
+        ],
+        [
+          4.418,
+          7.056
+        ]
+      ]
+    },
+    {
+      "src": "voix/joconde-retour/09.mp3",
+      "duree": 6.696,
+      "phrases": [
+        [
+          0,
+          3.439
+        ],
+        [
+          3.821,
+          6.696
+        ]
+      ]
+    },
+    {
+      "src": "voix/joconde-retour/10.mp3",
+      "duree": 6.768,
+      "phrases": [
+        [
+          0,
+          2.392
+        ],
+        [
+          2.934,
+          4.198
+        ],
+        [
+          4.504,
+          6.768
+        ]
+      ]
+    }
+  ]
+}

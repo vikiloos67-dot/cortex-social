@@ -51,7 +51,7 @@
    "sujet": "Le permis de vingt ans de Gustave Eiffel et la radio",
    "anniversaire": false,
    "illustrations": "Vraie photo du monument de Washington à la même échelle, portée radio sur une carte",
-   "statut": "programmé",
+   "statut": "publié",
    "buffer_instagram": "6b2a990ed65edebd813c3003",
    "buffer_tiktok": "6b2a990f73c50221fe6e22c7",
    "buffer_youtube": "6b2a990f351ed14987168944"
@@ -140,21 +140,21 @@
    "date": "2027-01-04",
    "slug": "joconde-retour",
    "theme": "arts-design",
-   "accroche": "Le vol qui a rendu la Joconde célèbre",
+   "accroche": "La Joconde n'a pas toujours été la star du Louvre. C'est un vol qui l'a rendue célèbre",
    "sujet": "La Joconde revient au Louvre, 4 janvier 1914",
    "anniversaire": true,
    "illustrations": "Mur vide, trajet Paris-Florence, unes de presse",
-   "statut": "à produire"
+   "statut": "à valider"
   },
   {
    "date": "2027-01-05",
    "slug": "golden-gate",
    "theme": "technologie-ia",
-   "accroche": "Le pont qu'on disait impossible",
+   "accroche": "19 ouvriers sont tombés de ce pont. Et ils ont tous survécu",
    "sujet": "Début du chantier du Golden Gate, 5 janvier 1933",
    "anniversaire": true,
    "illustrations": "Règle de hauteur, filet de sécurité",
-   "statut": "à produire"
+   "statut": "à valider"
   },
   {
    "date": "2027-01-06",
