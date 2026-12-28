@@ -1,0 +1,152 @@
+{
+  "scenes": [
+    {
+      "src": "voix/wegener-continents/01.mp3",
+      "duree": 5.64,
+      "phrases": [
+        [
+          0,
+          1.733
+        ],
+        [
+          2.168,
+          5.64
+        ]
+      ]
+    },
+    {
+      "src": "voix/wegener-continents/02.mp3",
+      "duree": 8.328,
+      "phrases": [
+        [
+          0,
+          1.387
+        ],
+        [
+          1.931,
+          3.891
+        ],
+        [
+          4.423,
+          8.328
+        ]
+      ]
+    },
+    {
+      "src": "voix/wegener-continents/03.mp3",
+      "duree": 5.544,
+      "phrases": [
+        [
+          0,
+          1.064
+        ],
+        [
+          1.411,
+          5.544
+        ]
+      ]
+    },
+    {
+      "src": "voix/wegener-continents/04.mp3",
+      "duree": 7.992,
+      "phrases": [
+        [
+          0,
+          6.112
+        ],
+        [
+          6.522,
+          7.992
+        ]
+      ]
+    },
+    {
+      "src": "voix/wegener-continents/05.mp3",
+      "duree": 6.48,
+      "phrases": [
+        [
+          0,
+          3.499
+        ],
+        [
+          3.854,
+          6.48
+        ]
+      ]
+    },
+    {
+      "src": "voix/wegener-continents/06.mp3",
+      "duree": 5.088,
+      "phrases": [
+        [
+          0,
+          1.41
+        ],
+        [
+          1.573,
+          5.088
+        ]
+      ]
+    },
+    {
+      "src": "voix/wegener-continents/07.mp3",
+      "duree": 7.632,
+      "phrases": [
+        [
+          0,
+          3.85
+        ],
+        [
+          4.366,
+          5.872
+        ],
+        [
+          6.377,
+          7.632
+        ]
+      ]
+    },
+    {
+      "src": "voix/wegener-continents/08.mp3",
+      "duree": 7.2,
+      "phrases": [
+        [
+          0,
+          2.677
+        ],
+        [
+          3.066,
+          7.2
+        ]
+      ]
+    },
+    {
+      "src": "voix/wegener-continents/09.mp3",
+      "duree": 4.92,
+      "phrases": [
+        [
+          0,
+          3.052
+        ],
+        [
+          3.51,
+          4.92
+        ]
+      ]
+    },
+    {
+      "src": "voix/wegener-continents/10.mp3",
+      "duree": 6.696,
+      "phrases": [
+        [
+          0,
+          4.269
+        ],
+        [
+          4.573,
+          6.696
+        ]
+      ]
+    }
+  ]
+}

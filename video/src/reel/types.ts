@@ -240,7 +240,25 @@ export type ChantierIllus =
   | { kind: "risque"; top: number; at: number; croix: number; reste: number; every: number; total: number } // un mort attendu par million dépensé
   | { kind: "tempete"; top: number; bas: number; vagues: number; orage: number; brume: number }; // gros temps posé sur une photo
 
-export type AnyIllus = MuseeIllus | ChantierIllus | AntiqueIllus | Illus | PhotoIllus | ExplainIllus | ObjetIllus | CarteIllus | LumiereIllus | CielIllus;
+// Terre (src/reel/terre-illus.tsx).
+export type TerreIllus =
+  | {
+      kind: "derive"; // continents qui glissent sur un globe : 0 = aujourd'hui, 1 = Atlantique refermé
+      cy: number;
+      r: number;
+      centre: [number, number]; // longitude et latitude au centre
+      de: number;
+      vers: number;
+      at: number;
+      dur: number;
+      arrive?: number; // degrés que le globe parcourt en tournant avant de s'arrêter
+      duo?: boolean; // seuls l'Amérique du Sud et l'Afrique ressortent
+      liens?: { sud: [number, number]; afrique: [number, number]; at: number }[]; // mêmes fossiles ou roches des deux côtés
+    }
+  | { kind: "dorsale"; top: number; hauteur: number; at: number; dur: number } // fond de l'océan qui s'ouvre
+  | { kind: "ongle"; top: number; at: number; dur: number }; // ongle qui pousse de 2,5 cm
+
+export type AnyIllus = TerreIllus | MuseeIllus | ChantierIllus | AntiqueIllus | Illus | PhotoIllus | ExplainIllus | ObjetIllus | CarteIllus | LumiereIllus | CielIllus;
 
 // Apparitions, au choix par scène pour éviter la répétition.
 export type TitleIn = "letters" | "stamp" | "type" | "wipe";

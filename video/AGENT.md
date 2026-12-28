@@ -165,5 +165,8 @@ Issues des retours de Victor sur les pilotes.
 | Jetée percutée par un bateau, puis emportée par la tempête | `jetee` |
 | Prix en vies d'un chantier, par million dépensé | `risque` |
 | Gros temps posé sur une photo de mer | `tempete` |
+| Continents qui se recollent ou s'écartent sur un globe, liens entre deux rives | `derive` |
+| Fond de l'océan qui s'ouvre | `dorsale` |
+| Vitesse des continents comparée à un ongle | `ongle` |
 | Titre qui en remplace un autre (guerre, silence) | `bigAvant` |
 | Nom, citation, chiffre | `sticker` |

@@ -31,7 +31,7 @@ const recaler = <T extends Doodle | AnyIllus>(o: T, k: number): T => {
     const j = c.jours as { at: number; ecart?: number };
     (c as Record<string, unknown>).jours = { ...j, at: Math.round(j.at * k), ecart: Math.round((j.ecart ?? 0) * k) };
   }
-  for (const liste of ["villes", "jours", "essais"]) {
+  for (const liste of ["villes", "jours", "essais", "liens"]) {
     if (Array.isArray(c[liste])) (c as Record<string, unknown>)[liste] = (c[liste] as { at?: number }[]).map((v) => (v.at === undefined ? v : { ...v, at: Math.round(v.at * k) }));
   }
   if (c.compteur && !Array.isArray(c.compteur)) {
