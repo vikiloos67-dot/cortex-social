@@ -258,7 +258,24 @@ export type TerreIllus =
   | { kind: "dorsale"; top: number; hauteur: number; at: number; dur: number } // fond de l'océan qui s'ouvre
   | { kind: "ongle"; top: number; at: number; dur: number }; // ongle qui pousse de 2,5 cm
 
-export type AnyIllus = TerreIllus | MuseeIllus | ChantierIllus | AntiqueIllus | Illus | PhotoIllus | ExplainIllus | ObjetIllus | CarteIllus | LumiereIllus | CielIllus;
+// Galilée et Jupiter (src/reel/jupiter-illus.tsx).
+export type JupiterIllus =
+  | {
+      kind: "nuits"; // vue dans la lunette : quatre points autour de Jupiter, une position par nuit
+      cy: number;
+      r: number;
+      nuits: { at: number; date: string; lunes: (number | null)[] }[]; // position en part du rayon, null = invisible
+      notes?: number; // haut des bandes de papier où chaque nuit est notée
+      manque?: number; // image où un cercle pointillé marque le point disparu
+      fil?: number; // image où une ligne relie les points
+      fin?: number; // image où la lunette disparaît
+    }
+  | { kind: "systeme"; cy: number; r: number; fond?: string; bascule?: number } // Terre au centre ; bascule = image où le Soleil prend sa place
+  | { kind: "ronde"; cy: number; r: number; at: number } // les quatre lunes en photo autour de Jupiter
+  | { kind: "barreaux"; top: number; hauteur: number; at: number } // barreaux qui tombent devant une image
+  | { kind: "jumelles"; cy: number; r: number; at: number }; // vue aux jumelles
+
+export type AnyIllus = JupiterIllus | TerreIllus | MuseeIllus | ChantierIllus | AntiqueIllus | Illus | PhotoIllus | ExplainIllus | ObjetIllus | CarteIllus | LumiereIllus | CielIllus;
 
 // Apparitions, au choix par scène pour éviter la répétition.
 export type TitleIn = "letters" | "stamp" | "type" | "wipe";

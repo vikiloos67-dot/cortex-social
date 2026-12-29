@@ -168,5 +168,10 @@ Issues des retours de Victor sur les pilotes.
 | Continents qui se recollent ou s'écartent sur un globe, liens entre deux rives | `derive` |
 | Fond de l'océan qui s'ouvre | `dorsale` |
 | Vitesse des continents comparée à un ongle | `ongle` |
+| Vue dans une lunette, nuit après nuit, avec carnet de notes | `nuits` |
+| Terre au centre, puis Soleil au centre | `systeme` (`bascule`) |
+| Quatre lunes en photo autour de Jupiter | `ronde` |
+| Enfermement, prison | `barreaux` |
+| Ciel vu aux jumelles | `jumelles` |
 | Titre qui en remplace un autre (guerre, silence) | `bigAvant` |
 | Nom, citation, chiffre | `sticker` |

@@ -1,0 +1,152 @@
+{
+  "scenes": [
+    {
+      "src": "voix/galilee-jupiter/01.mp3",
+      "duree": 6.72,
+      "phrases": [
+        [
+          0,
+          3.536
+        ],
+        [
+          3.952,
+          6.72
+        ]
+      ]
+    },
+    {
+      "src": "voix/galilee-jupiter/02.mp3",
+      "duree": 6.168,
+      "phrases": [
+        [
+          0,
+          6.168
+        ]
+      ]
+    },
+    {
+      "src": "voix/galilee-jupiter/03.mp3",
+      "duree": 5.712,
+      "phrases": [
+        [
+          0,
+          4.117
+        ],
+        [
+          4.521,
+          5.712
+        ]
+      ]
+    },
+    {
+      "src": "voix/galilee-jupiter/04.mp3",
+      "duree": 4.968,
+      "phrases": [
+        [
+          0,
+          2.729
+        ],
+        [
+          3.103,
+          4.968
+        ]
+      ]
+    },
+    {
+      "src": "voix/galilee-jupiter/05.mp3",
+      "duree": 6.624,
+      "phrases": [
+        [
+          0,
+          2.479
+        ],
+        [
+          3.056,
+          5.139
+        ],
+        [
+          5.774,
+          6.624
+        ]
+      ]
+    },
+    {
+      "src": "voix/galilee-jupiter/06.mp3",
+      "duree": 7.512,
+      "phrases": [
+        [
+          0,
+          1.997
+        ],
+        [
+          2.434,
+          4.699
+        ],
+        [
+          5.077,
+          7.512
+        ]
+      ]
+    },
+    {
+      "src": "voix/galilee-jupiter/07.mp3",
+      "duree": 5.784,
+      "phrases": [
+        [
+          0,
+          3.196
+        ],
+        [
+          3.642,
+          5.784
+        ]
+      ]
+    },
+    {
+      "src": "voix/galilee-jupiter/08.mp3",
+      "duree": 4.32,
+      "phrases": [
+        [
+          0,
+          1.871
+        ],
+        [
+          2.296,
+          4.32
+        ]
+      ]
+    },
+    {
+      "src": "voix/galilee-jupiter/09.mp3",
+      "duree": 9.936,
+      "phrases": [
+        [
+          0,
+          4.377
+        ],
+        [
+          4.813,
+          7.638
+        ],
+        [
+          8.079,
+          9.936
+        ]
+      ]
+    },
+    {
+      "src": "voix/galilee-jupiter/10.mp3",
+      "duree": 6.168,
+      "phrases": [
+        [
+          0,
+          2.047
+        ],
+        [
+          2.522,
+          6.168
+        ]
+      ]
+    }
+  ]
+}

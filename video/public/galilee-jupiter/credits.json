@@ -1,0 +1,62 @@
+{
+  "portrait4.jpg": {
+    "commons": "Galileo Donato.jpg",
+    "licence": "Public domain"
+  },
+  "bertini.jpg": {
+    "commons": "Bertini fresco of Galileo Galilei and Doge of Venice.jpg",
+    "licence": "Public domain"
+  },
+  "proces.jpg": {
+    "commons": "Galileo facing the Roman Inquisition.jpg",
+    "licence": "Public domain"
+  },
+  "manuscrit.jpg": {
+    "commons": "Galileo manuscript.png",
+    "licence": "Public domain"
+  },
+  "page.jpg": {
+    "commons": "Galileo Galilei - Sidereus Nuncius - Venice, 1610.jpg",
+    "licence": "Public domain"
+  },
+  "notes.jpg": {
+    "commons": "Galileo manuscript.png",
+    "licence": "Public domain"
+  },
+  "systeme.jpg": {
+    "commons": "1660 celestial map illustrating Claudius Ptolemy's model of the Universe.jpg",
+    "licence": "Public domain"
+  },
+  "cut/portrait.png": {
+    "commons": "Galileo-sustermans2.jpg",
+    "licence": "Public domain"
+  },
+  "cut/jupiter2.png": {
+    "commons": "Jupiter by Cassini-Huygens.jpg",
+    "licence": "Public domain"
+  },
+  "cut/soleil.png": {
+    "commons": "The Sun by the Atmospheric Imaging Assembly of NASA's Solar Dynamics Observatory - 20100819.jpg",
+    "licence": "Public domain"
+  },
+  "cut/terre.png": {
+    "commons": "The Earth seen from Apollo 17.jpg",
+    "licence": "Public domain"
+  },
+  "cut/io.png": {
+    "commons": "Galilean satellites.jpg",
+    "licence": "Public domain"
+  },
+  "cut/europe.png": {
+    "commons": "Galilean satellites.jpg",
+    "licence": "Public domain"
+  },
+  "cut/ganymede.png": {
+    "commons": "Galilean satellites.jpg",
+    "licence": "Public domain"
+  },
+  "cut/callisto.png": {
+    "commons": "Galilean satellites.jpg",
+    "licence": "Public domain"
+  }
+}

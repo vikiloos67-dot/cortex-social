@@ -8,6 +8,7 @@ import { ExplainIllusView } from "./explain-illus";
 import { AntiqueIllusView } from "./antique-illus";
 import { ChantierIllusView } from "./chantier-illus";
 import { MuseeIllusView } from "./musee-illus";
+import { JupiterIllusView } from "./jupiter-illus";
 import { TerreIllusView } from "./terre-illus";
 import { CarteIllusView } from "./cartes-illus";
 import { CielIllusView } from "./ciel-illus";
@@ -367,6 +368,7 @@ export const IllusView: React.FC<{ il: AnyIllus; theme: Theme; ink: string }> = 
   if (il.kind === "periple" || il.kind === "ligne" || il.kind === "feuillets" || il.kind === "semaines") return <CarteIllusView il={il} theme={theme} ink={ink} />;
   if (il.kind === "halo" || il.kind === "ampoule" || il.kind === "essais" || il.kind === "chute" || il.kind === "train" || il.kind === "rue" || il.kind === "ville") return <LumiereIllusView il={il} theme={theme} ink={ink} />;
   if (il.kind === "univers" || il.kind === "plaque" || il.kind === "battement" || il.kind === "etalons" || il.kind === "echelle" || il.kind === "lettre") return <CielIllusView il={il} theme={theme} ink={ink} />;
+  if (il.kind === "nuits" || il.kind === "systeme" || il.kind === "ronde" || il.kind === "barreaux" || il.kind === "jumelles") return <JupiterIllusView il={il} theme={theme} ink={ink} />;
   if (il.kind === "derive" || il.kind === "dorsale" || il.kind === "ongle") return <TerreIllusView il={il} theme={theme} ink={ink} />;
   if (il.kind === "decroche" || il.kind === "malle") return <MuseeIllusView il={il} theme={theme} ink={ink} />;
   if (il.kind === "filet" || il.kind === "jetee" || il.kind === "risque" || il.kind === "tempete") return <ChantierIllusView il={il} theme={theme} ink={ink} />;
