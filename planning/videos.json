@@ -180,21 +180,21 @@
    "date": "2027-01-08",
    "slug": "palais-memoire",
    "theme": "psychologie-esprit",
-   "accroche": "Une méthode de 2 500 ans pour tout retenir",
+   "accroche": "Vous pouvez retenir une longue liste. La méthode a 2 500 ans, et elle est née d'une catastrophe",
    "sujet": "Simonide et la méthode des lieux",
    "anniversaire": false,
    "illustrations": "Plan de maison, objets posés",
-   "statut": "à produire"
+   "statut": "à valider"
   },
   {
    "date": "2027-01-09",
    "slug": "premiere-photo-humain",
    "theme": "arts-design",
-   "accroche": "Le premier humain jamais photographié ignorait tout",
+   "accroche": "Voici la plus ancienne photo d'un humain. Il est entré dans l'histoire, et il ne l'a jamais su",
    "sujet": "Boulevard du Temple, Daguerre, 1838",
    "anniversaire": false,
    "illustrations": "Zoom sur la silhouette, temps de pose",
-   "statut": "à produire"
+   "statut": "à valider"
   },
   {
    "date": "2027-01-10",

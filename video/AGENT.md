@@ -173,5 +173,11 @@ Issues des retours de Victor sur les pilotes.
 | Quatre lunes en photo autour de Jupiter | `ronde` |
 | Enfermement, prison | `barreaux` |
 | Ciel vu aux jumelles | `jumelles` |
+| Liste cochée, ou lignes qui s'effacent | `liste` |
+| Bâtiment qui s'écroule derrière quelqu'un | `banquet` |
+| Convives retrouvés place par place | `places` |
+| Maison en coupe où l'on range des souvenirs | `maison` |
+| Score sur 72 mots, avant et après | `mots` |
+| Vieille photo explorée par étapes (zoom, passants fantômes, temps de pose, épingle) | `cliche` |
 | Titre qui en remplace un autre (guerre, silence) | `bigAvant` |
 | Nom, citation, chiffre | `sticker` |

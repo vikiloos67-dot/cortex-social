@@ -1,0 +1,164 @@
+{
+  "scenes": [
+    {
+      "src": "voix/premiere-photo-humain/01.mp3",
+      "duree": 6.6,
+      "phrases": [
+        [
+          0,
+          2.632
+        ],
+        [
+          3.084,
+          4.948
+        ],
+        [
+          5.462,
+          6.6
+        ]
+      ]
+    },
+    {
+      "src": "voix/premiere-photo-humain/02.mp3",
+      "duree": 6.432,
+      "phrases": [
+        [
+          0,
+          1.747
+        ],
+        [
+          2.072,
+          3.105
+        ],
+        [
+          3.637,
+          6.432
+        ]
+      ]
+    },
+    {
+      "src": "voix/premiere-photo-humain/03.mp3",
+      "duree": 7.2,
+      "phrases": [
+        [
+          0,
+          2.921
+        ],
+        [
+          3.343,
+          5.602
+        ],
+        [
+          6.066,
+          7.2
+        ]
+      ]
+    },
+    {
+      "src": "voix/premiere-photo-humain/04.mp3",
+      "duree": 4.296,
+      "phrases": [
+        [
+          0,
+          1.558
+        ],
+        [
+          1.879,
+          4.296
+        ]
+      ]
+    },
+    {
+      "src": "voix/premiere-photo-humain/05.mp3",
+      "duree": 3.96,
+      "phrases": [
+        [
+          0,
+          2.137
+        ],
+        [
+          2.596,
+          3.96
+        ]
+      ]
+    },
+    {
+      "src": "voix/premiere-photo-humain/06.mp3",
+      "duree": 5.16,
+      "phrases": [
+        [
+          0,
+          1.918
+        ],
+        [
+          2.281,
+          5.16
+        ]
+      ]
+    },
+    {
+      "src": "voix/premiere-photo-humain/07.mp3",
+      "duree": 5.664,
+      "phrases": [
+        [
+          0,
+          3.141
+        ],
+        [
+          3.519,
+          5.664
+        ]
+      ]
+    },
+    {
+      "src": "voix/premiere-photo-humain/08.mp3",
+      "duree": 8.76,
+      "phrases": [
+        [
+          0,
+          4.225
+        ],
+        [
+          4.646,
+          6.483
+        ],
+        [
+          6.831,
+          8.76
+        ]
+      ]
+    },
+    {
+      "src": "voix/premiere-photo-humain/09.mp3",
+      "duree": 6.624,
+      "phrases": [
+        [
+          0,
+          0.843
+        ],
+        [
+          1.338,
+          5.182
+        ],
+        [
+          5.573,
+          6.624
+        ]
+      ]
+    },
+    {
+      "src": "voix/premiere-photo-humain/10.mp3",
+      "duree": 4.584,
+      "phrases": [
+        [
+          0,
+          2.266
+        ],
+        [
+          2.676,
+          4.584
+        ]
+      ]
+    }
+  ]
+}

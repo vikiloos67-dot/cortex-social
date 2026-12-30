@@ -275,7 +275,38 @@ export type JupiterIllus =
   | { kind: "barreaux"; top: number; hauteur: number; at: number } // barreaux qui tombent devant une image
   | { kind: "jumelles"; cy: number; r: number; at: number }; // vue aux jumelles
 
-export type AnyIllus = JupiterIllus | TerreIllus | MuseeIllus | ChantierIllus | AntiqueIllus | Illus | PhotoIllus | ExplainIllus | ObjetIllus | CarteIllus | LumiereIllus | CielIllus;
+// Palais de mémoire (src/reel/memoire-illus.tsx).
+export type MemoireIllus =
+  | { kind: "liste"; top: number; at: number; every: number; oubli?: number; fin?: number } // liste de courses : cochée, ou effacée à partir de `oubli`
+  | { kind: "banquet"; top: number; toit: number } // salle à colonnes qui s'écroule derrière celui qui sort
+  | { kind: "places"; cy: number; yeux: number; at: number; every: number } // table vue de dessus : chaque place retrouve son nom
+  | {
+      kind: "maison"; // porte, couloir, salon, chambre : une image à retenir dans chaque pièce
+      top: number;
+      at?: number; // image d'arrivée (négatif = déjà là)
+      echelle?: number;
+      numeros?: boolean;
+      objets?: (number | null)[]; // image d'arrivée du pain, du lait, du poisson, des œufs (0 = déjà là)
+      visite?: number[]; // images où l'on passe dans chaque pièce
+    }
+  | { kind: "mots"; top: number; at: number; dur: number; avant: number }; // 72 mots, 62 retenus, puis 26 avant l'entraînement
+
+// Vieille photo explorée (src/reel/rue-illus.tsx).
+export type RueIllus = {
+  kind: "cliche";
+  src: string;
+  ratio: number; // largeur / hauteur de la photo
+  top: number;
+  hauteur: number;
+  largeur?: number;
+  deja?: boolean; // déjà en place au début de la scène
+  etapes: { at: number; dur?: number; x: number; y: number; z: number }[]; // point visé (part de la photo) et agrandissement
+  fantomes?: { n: number; efface: number; dur?: number }; // passants qui s'effacent
+  chrono?: { at: number; dur: number; x: number; y: number }; // minutes de pose
+  repere?: { at: number }; // épingle plantée au centre
+};
+
+export type AnyIllus = MemoireIllus | RueIllus | JupiterIllus | TerreIllus | MuseeIllus | ChantierIllus | AntiqueIllus | Illus | PhotoIllus | ExplainIllus | ObjetIllus | CarteIllus | LumiereIllus | CielIllus;
 
 // Apparitions, au choix par scène pour éviter la répétition.
 export type TitleIn = "letters" | "stamp" | "type" | "wipe";
