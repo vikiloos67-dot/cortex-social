@@ -179,5 +179,13 @@ Issues des retours de Victor sur les pilotes.
 | Maison en coupe où l'on range des souvenirs | `maison` |
 | Score sur 72 mots, avant et après | `mots` |
 | Vieille photo explorée par étapes (zoom, passants fantômes, temps de pose, épingle) | `cliche` |
+| Eau qui monte dans une photo ou une gravure | `cliche` avec `crue` |
+| Rue éventrée, rails, voûte (coupe en travers) | `coupe` |
+| Train à vapeur sous la ville, tunnel enfumé, flacon | `souterrain` |
+| Plan d'une ligne à sept gares, puis foule comptée | `lignemetro` |
+| Frontière interdite sur une carte (Rubicon) | `frontiere` |
+| Armée rangée devant une rivière, avec compteur | `legion` |
+| Deux dés lancés | `des` |
+| Trois rivières candidates | `rivieres` |
 | Titre qui en remplace un autre (guerre, silence) | `bigAvant` |
 | Nom, citation, chiffre | `sticker` |

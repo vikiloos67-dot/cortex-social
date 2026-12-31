@@ -60,6 +60,7 @@ export const RueIllusView: React.FC<Props> = ({ il, theme }) => {
   const haut = Math.min(0, Math.max(H - ih, H / 2 - y * ih));
   const f = il.fantomes;
   const vis = f ? 1 - interpolate(frame, [f.efface, f.efface + (f.dur ?? 34)], [0, 1], clamp) : 0;
+  const crue = il.crue ? interpolate(frame, [il.crue.at, il.crue.at + il.crue.dur], [0, 1], { ...clamp, easing: Easing.out(Easing.quad) }) : 0;
   const c = il.chrono;
   const t = c ? interpolate(frame, [c.at, c.at + c.dur], [0, 1], clamp) : 0;
   return (
@@ -81,6 +82,14 @@ export const RueIllusView: React.FC<Props> = ({ il, theme }) => {
                   <Silhouette type={type} pas={frame * 0.35 + i} />
                 </g>
               );
+            })}
+          </svg>
+        ) : null}
+        {crue > 0 ? (
+          <svg width={W} height={H} style={{ position: "absolute", left: -12, top: -12 }}>
+            {[0, 1, 2].map((i) => {
+              const y = H - crue * H * (il.crue?.haut ?? 0.5) + i * 30;
+              return <path key={i} d={`M${-240 + ((frame * (3 + i)) % 240)} ${y} ${Array.from({ length: 24 }, (_, k) => `q60 ${k % 2 ? 26 : -26} 120 0`).join(" ")} V${H + 60} H-240 Z`} fill={["#A9CBD8", "#3E7C9A", "#28566D"][i]} opacity={[0.55, 0.6, 0.6][i]} />;
             })}
           </svg>
         ) : null}

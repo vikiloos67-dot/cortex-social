@@ -1,0 +1,148 @@
+{
+  "scenes": [
+    {
+      "src": "voix/metro-londres/01.mp3",
+      "duree": 7.56,
+      "phrases": [
+        [
+          0,
+          2.745
+        ],
+        [
+          3.027,
+          5.142
+        ],
+        [
+          5.558,
+          7.56
+        ]
+      ]
+    },
+    {
+      "src": "voix/metro-londres/02.mp3",
+      "duree": 6.48,
+      "phrases": [
+        [
+          0,
+          2.905
+        ],
+        [
+          3.294,
+          6.48
+        ]
+      ]
+    },
+    {
+      "src": "voix/metro-londres/03.mp3",
+      "duree": 5.304,
+      "phrases": [
+        [
+          0,
+          5.304
+        ]
+      ]
+    },
+    {
+      "src": "voix/metro-londres/04.mp3",
+      "duree": 6.48,
+      "phrases": [
+        [
+          0,
+          1.717
+        ],
+        [
+          2.101,
+          6.48
+        ]
+      ]
+    },
+    {
+      "src": "voix/metro-londres/05.mp3",
+      "duree": 5.328,
+      "phrases": [
+        [
+          0,
+          2.565
+        ],
+        [
+          2.879,
+          5.328
+        ]
+      ]
+    },
+    {
+      "src": "voix/metro-londres/06.mp3",
+      "duree": 3.768,
+      "phrases": [
+        [
+          0,
+          1.718
+        ],
+        [
+          2.045,
+          3.768
+        ]
+      ]
+    },
+    {
+      "src": "voix/metro-londres/07.mp3",
+      "duree": 9.48,
+      "phrases": [
+        [
+          0,
+          3.425
+        ],
+        [
+          3.871,
+          6.543
+        ],
+        [
+          6.988,
+          9.48
+        ]
+      ]
+    },
+    {
+      "src": "voix/metro-londres/08.mp3",
+      "duree": 7.176,
+      "phrases": [
+        [
+          0,
+          1.981
+        ],
+        [
+          2.247,
+          3.458
+        ],
+        [
+          3.723,
+          7.176
+        ]
+      ]
+    },
+    {
+      "src": "voix/metro-londres/09.mp3",
+      "duree": 4.344,
+      "phrases": [
+        [
+          0,
+          4.344
+        ]
+      ]
+    },
+    {
+      "src": "voix/metro-londres/10.mp3",
+      "duree": 5.496,
+      "phrases": [
+        [
+          0,
+          2.446
+        ],
+        [
+          2.879,
+          5.496
+        ]
+      ]
+    }
+  ]
+}

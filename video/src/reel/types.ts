@@ -304,9 +304,23 @@ export type RueIllus = {
   fantomes?: { n: number; efface: number; dur?: number }; // passants qui s'effacent
   chrono?: { at: number; dur: number; x: number; y: number }; // minutes de pose
   repere?: { at: number }; // épingle plantée au centre
+  crue?: { at: number; dur: number; haut: number }; // eau qui monte dans l'image, jusqu'à cette part de sa hauteur
 };
 
-export type AnyIllus = MemoireIllus | RueIllus | JupiterIllus | TerreIllus | MuseeIllus | ChantierIllus | AntiqueIllus | Illus | PhotoIllus | ExplainIllus | ObjetIllus | CarteIllus | LumiereIllus | CielIllus;
+// Premier métro (src/reel/metro-illus.tsx).
+export type MetroIllus =
+  | { kind: "coupe"; top: number; hauteur: number; at: number; rails: number; voute: number } // rue éventrée, rails, puis voûte de briques
+  | { kind: "souterrain"; top: number; hauteur: number; at: number; dur: number; arret?: number; deja?: boolean; fumee?: number; flacon?: number } // train à vapeur sous la ville ; fumee = image où elle remplit le tunnel
+  | { kind: "lignemetro"; top: number; at: number; dur: number; foule: number }; // sept gares reliées, puis 38 000 voyageurs
+
+// César et le Rubicon (src/reel/rubicon-illus.tsx).
+export type RubiconIllus =
+  | { kind: "frontiere"; top: number; hauteur: number; at: number; marche: number; interdit: number } // province de César, Italie, et la rivière entre les deux
+  | { kind: "legion"; top: number; hauteur: number; at: number; dur: number } // cinquante boucliers de cent hommes devant l'eau
+  | { kind: "des"; bas: number; at: number } // deux dés lancés
+  | { kind: "rivieres"; top: number; at: number; every: number; elu: number }; // trois rivières candidates
+
+export type AnyIllus = MetroIllus | RubiconIllus | MemoireIllus | RueIllus | JupiterIllus | TerreIllus | MuseeIllus | ChantierIllus | AntiqueIllus | Illus | PhotoIllus | ExplainIllus | ObjetIllus | CarteIllus | LumiereIllus | CielIllus;
 
 // Apparitions, au choix par scène pour éviter la répétition.
 export type TitleIn = "letters" | "stamp" | "type" | "wipe";

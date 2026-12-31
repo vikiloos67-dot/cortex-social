@@ -200,21 +200,21 @@
    "date": "2027-01-10",
    "slug": "metro-londres",
    "theme": "societe-politique",
-   "accroche": "Des trains à vapeur sous une ville",
+   "accroche": "Le premier métro du monde roulait à la vapeur, sous terre, et tout Londres s'est précipité dedans",
    "sujet": "Ouverture du premier métro, Londres, 10 janvier 1863",
    "anniversaire": true,
-   "illustrations": "Coupe du tunnel, carte de la ligne",
-   "statut": "à produire"
+   "illustrations": "Coupe du tunnel, train à vapeur, plan de la ligne",
+   "statut": "à valider"
   },
   {
    "date": "2027-01-11",
    "slug": "rubicon-cesar",
    "theme": "histoire",
-   "accroche": "La petite rivière qui a fait tomber une République",
+   "accroche": "Traverser cette petite rivière, c'était risquer la mort. César l'a fait quand même",
    "sujet": "César franchit le Rubicon, janvier 49 av. J.-C.",
    "anniversaire": true,
-   "illustrations": "Carte d'Italie, buste détouré",
-   "statut": "à produire"
+   "illustrations": "Carte de la frontière, légion, dés, bustes détourés",
+   "statut": "à valider"
   },
   {
    "date": "2027-01-12",
