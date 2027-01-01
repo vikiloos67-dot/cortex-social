@@ -60,7 +60,7 @@ Organisation « My organization » `6b17effeaa0b5c0fc1f0d6fb`. La même vidéo p
 ## Son
 
 Chaque vidéo a une voix off ElevenLabs (demande de Victor, 22/12/2026), toujours la même : « Guillaume »,
-`ohItIVrXTBI80RrUECOD`, modèle `eleven_v4`, `language_code: fr`. Une lecture coûte environ 550 crédits, le forfait en
+`ohItIVrXTBI80RrUECOD`, modèle `eleven_v4`, `language_code: fr`. Une lecture coûte environ 1 430 crédits depuis le 1er janvier 2027 (630 avant, avec remise), le forfait en
 donne 40 000 par mois : relire le texte avant de générer, `generations_count: 1`, pas de seconde prise sans raison.
 
 1. Texte lu dans `planning/voix/<slug>.json`, une entrée par scène. Même nombre de phrases que la légende, nombres et
@@ -187,5 +187,11 @@ Issues des retours de Victor sur les pilotes.
 | Armée rangée devant une rivière, avec compteur | `legion` |
 | Deux dés lancés | `des` |
 | Trois rivières candidates | `rivieres` |
+| Mots qui s'effacent et tombent | `perte` |
+| Courbe de l'oubli, éveillé ou endormi | `oubli` |
+| Rat dans un enclos et cellules qui s'allument, puis rejouent la nuit | `cellules` (`nuit`) |
+| Cerveau ouvert, hippocampe qui transmet au cortex | `hippocampe` |
+| Parfum, paires de cartes, deux scores comparés | `parfum` |
+| Courbe d'une nuit, sommeil profond | `hypno` |
 | Titre qui en remplace un autre (guerre, silence) | `bigAvant` |
 | Nom, citation, chiffre | `sticker` |

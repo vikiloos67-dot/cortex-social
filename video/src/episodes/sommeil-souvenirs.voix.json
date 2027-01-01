@@ -1,0 +1,168 @@
+{
+  "scenes": [
+    {
+      "src": "voix/sommeil-souvenirs/01.mp3",
+      "duree": 7.2,
+      "phrases": [
+        [
+          0,
+          3.585
+        ],
+        [
+          4.044,
+          6.133
+        ],
+        [
+          6.56,
+          7.2
+        ]
+      ]
+    },
+    {
+      "src": "voix/sommeil-souvenirs/02.mp3",
+      "duree": 7.8,
+      "phrases": [
+        [
+          0,
+          2.22
+        ],
+        [
+          2.585,
+          4.384
+        ],
+        [
+          4.74,
+          7.8
+        ]
+      ]
+    },
+    {
+      "src": "voix/sommeil-souvenirs/03.mp3",
+      "duree": 5.688,
+      "phrases": [
+        [
+          0,
+          3.12
+        ],
+        [
+          3.524,
+          5.688
+        ]
+      ]
+    },
+    {
+      "src": "voix/sommeil-souvenirs/04.mp3",
+      "duree": 4.392,
+      "phrases": [
+        [
+          0,
+          0.6
+        ],
+        [
+          1.092,
+          3.157
+        ],
+        [
+          3.548,
+          4.392
+        ]
+      ]
+    },
+    {
+      "src": "voix/sommeil-souvenirs/05.mp3",
+      "duree": 6.888,
+      "phrases": [
+        [
+          0,
+          4.413
+        ],
+        [
+          4.576,
+          6.888
+        ]
+      ]
+    },
+    {
+      "src": "voix/sommeil-souvenirs/06.mp3",
+      "duree": 6.96,
+      "phrases": [
+        [
+          0,
+          1.167
+        ],
+        [
+          1.507,
+          5.052
+        ],
+        [
+          5.456,
+          6.96
+        ]
+      ]
+    },
+    {
+      "src": "voix/sommeil-souvenirs/07.mp3",
+      "duree": 6.456,
+      "phrases": [
+        [
+          0,
+          2.228
+        ],
+        [
+          2.648,
+          6.456
+        ]
+      ]
+    },
+    {
+      "src": "voix/sommeil-souvenirs/08.mp3",
+      "duree": 9.624,
+      "phrases": [
+        [
+          0,
+          0.749
+        ],
+        [
+          1.196,
+          4.064
+        ],
+        [
+          4.313,
+          7.752
+        ],
+        [
+          8.181,
+          9.624
+        ]
+      ]
+    },
+    {
+      "src": "voix/sommeil-souvenirs/09.mp3",
+      "duree": 4.776,
+      "phrases": [
+        [
+          0,
+          2.737
+        ],
+        [
+          3.101,
+          4.776
+        ]
+      ]
+    },
+    {
+      "src": "voix/sommeil-souvenirs/10.mp3",
+      "duree": 5.856,
+      "phrases": [
+        [
+          0,
+          3.277
+        ],
+        [
+          3.69,
+          5.856
+        ]
+      ]
+    }
+  ]
+}

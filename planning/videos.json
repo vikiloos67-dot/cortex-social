@@ -220,11 +220,11 @@
    "date": "2027-01-12",
    "slug": "sommeil-souvenirs",
    "theme": "sante-corps",
-   "accroche": "Votre cerveau révise pendant que vous dormez",
+   "accroche": "Une seule nuit blanche, et vous retenez 40 % de mots en moins. La nuit, votre cerveau révise",
    "sujet": "Sommeil et consolidation de la mémoire",
    "anniversaire": false,
-   "illustrations": "Courbe de la nuit, comparaison avec et sans sommeil",
-   "statut": "à produire"
+   "illustrations": "Courbe de l'oubli, cellules du rat, hippocampe, courbe de la nuit",
+   "statut": "à valider"
   },
   {
    "date": "2027-01-13",

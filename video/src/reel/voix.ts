@@ -18,7 +18,7 @@ const RECOUVREMENT = 16; // durée d'une transition (TR dans CultureReel)
 
 const recaler = <T extends Doodle | AnyIllus>(o: T, k: number): T => {
   const c = { ...o } as T & Record<string, unknown>;
-  for (const cle of ["at", "turnAt", "colorAt", "dur", "every", "chant", "reponse", "foule", "saut", "arrache", "perdus", "casse", "eau", "rue", "feux", "sort", "pose", "barre", "variable", "loin", "compare", "dechire", "hiver", "ajoute", "decale", "planche", "affaires", "casques", "tendu", "rompt", "percute", "emporte", "croix", "reste", "vagues", "orage", "brume", "bascule", "oubli", "toit", "yeux", "avant", "manque", "fil", "fin", "rails", "voute", "fumee", "flacon", "marche", "interdit", "elu"]) {
+  for (const cle of ["at", "turnAt", "colorAt", "dur", "every", "chant", "reponse", "foule", "saut", "arrache", "perdus", "casse", "eau", "rue", "feux", "sort", "pose", "barre", "variable", "loin", "compare", "dechire", "hiver", "ajoute", "decale", "planche", "affaires", "casques", "tendu", "rompt", "percute", "emporte", "croix", "reste", "vagues", "orage", "brume", "bascule", "oubli", "toit", "yeux", "avant", "manque", "fil", "fin", "rails", "voute", "fumee", "flacon", "marche", "interdit", "elu", "dors", "envoi", "cartes", "avec", "sans", "debut"]) {
     const v = c[cle];
     if (typeof v === "number") (c as Record<string, unknown>)[cle] = Math.round(v * k);
   }

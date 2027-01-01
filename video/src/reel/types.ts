@@ -320,7 +320,16 @@ export type RubiconIllus =
   | { kind: "des"; bas: number; at: number } // deux dés lancés
   | { kind: "rivieres"; top: number; at: number; every: number; elu: number }; // trois rivières candidates
 
-export type AnyIllus = MetroIllus | RubiconIllus | MemoireIllus | RueIllus | JupiterIllus | TerreIllus | MuseeIllus | ChantierIllus | AntiqueIllus | Illus | PhotoIllus | ExplainIllus | ObjetIllus | CarteIllus | LumiereIllus | CielIllus;
+// Sommeil et mémoire (src/reel/sommeil-illus.tsx).
+export type SommeilIllus =
+  | { kind: "perte"; top: number; at: number } // cinquante mots, vingt tombent
+  | { kind: "oubli"; top: number; at: number; dors: number; dur: number } // courbe de l'oubli, éveillé puis endormi
+  | { kind: "cellules"; top: number; at: number; every: number; nuit?: boolean } // enclos du rat et cellules qui s'allument ; nuit = il dort, elles rejouent
+  | { kind: "hippocampe"; src: string; top: number; at: number; envoi: number } // l'hippocampe s'allume puis envoie vers le cortex
+  | { kind: "parfum"; src: string; top: number; cartes: number; avec: number; sans: number } // rose, paires de cartes, puis 97 % et 86 %
+  | { kind: "hypno"; top: number; at: number; dur: number; debut: number }; // courbe de la nuit, sommeil profond en début de nuit
+
+export type AnyIllus = SommeilIllus | MetroIllus | RubiconIllus | MemoireIllus | RueIllus | JupiterIllus | TerreIllus | MuseeIllus | ChantierIllus | AntiqueIllus | Illus | PhotoIllus | ExplainIllus | ObjetIllus | CarteIllus | LumiereIllus | CielIllus;
 
 // Apparitions, au choix par scène pour éviter la répétition.
 export type TitleIn = "letters" | "stamp" | "type" | "wipe";
