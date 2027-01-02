@@ -193,5 +193,13 @@ Issues des retours de Victor sur les pilotes.
 | Cerveau ouvert, hippocampe qui transmet au cortex | `hippocampe` |
 | Parfum, paires de cartes, deux scores comparés | `parfum` |
 | Courbe d'une nuit, sommeil profond | `hypno` |
+| Morceau d'image posé de travers, comme une coupure | `coupure` |
+| Lettre déchirée qui se recolle, loupe sur l'écriture | `recolle` |
+| De la France à l'île du Diable, compteur de kilomètres | `bagne` |
+| Sept juges militaires qui votent | `juges` |
+| Une de L'Aurore : titre barré, puis « J'accuse » | `manchette` |
+| Journaux imprimés, empilés, vendus | `rotative` |
+| Prison, exil à Londres, France fendue | `fracture` |
+| Étiquette qui s'efface pour laisser la place | sticker avec `out` |
 | Titre qui en remplace un autre (guerre, silence) | `bigAvant` |
 | Nom, citation, chiffre | `sticker` |

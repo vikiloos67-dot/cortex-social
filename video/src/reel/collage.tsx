@@ -354,7 +354,8 @@ const Sticker: React.FC<{ d: Extract<Doodle, { kind: "sticker" }>; theme: Theme;
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const s = spring({ frame: frame - start, fps, config: { damping: 12, mass: 0.5, stiffness: 190 } });
-  if (frame < start) return null;
+  const sortie = d.out === undefined ? 1 : interpolate(frame, [d.out, d.out + 8], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  if (frame < start || sortie <= 0) return null;
   const style = d.style ?? "paper";
   const size = d.size ?? 44;
   const look: React.CSSProperties =
@@ -377,8 +378,8 @@ const Sticker: React.FC<{ d: Extract<Doodle, { kind: "sticker" }>; theme: Theme;
           fontSize: size,
           letterSpacing: -size * 0.02,
           whiteSpace: "pre",
-          transform: `rotate(${(d.rotate ?? -3) + (1 - s) * 12}deg) scale(${1.5 - 0.5 * s})`,
-          opacity: Math.min(1, s * 3),
+          transform: `rotate(${(d.rotate ?? -3) + (1 - s) * 12}deg) scale(${(1.5 - 0.5 * s) * (0.7 + 0.3 * sortie)})`,
+          opacity: Math.min(1, s * 3) * sortie,
           ...look,
         }}
       >

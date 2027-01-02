@@ -27,7 +27,7 @@ export type Doodle = { at?: number } & (
   | { kind: "waves"; x: number; y: number }
   | { kind: "timeline"; y: number; from: string; to: string; mid: string; cross?: boolean; travel?: [number, number] }
   // étiquette collée : papier, tampon rouge ou pastille rouge
-  | { kind: "sticker"; x: number; y: number; text: string; style?: "paper" | "stamp" | "red"; rotate?: number; size?: number }
+  | { kind: "sticker"; x: number; y: number; text: string; style?: "paper" | "stamp" | "red"; rotate?: number; size?: number; out?: number }
   // ligne de découpe pointillée qui traverse le sujet
   | { kind: "cutline"; y: number; x0: number; x1: number }
   // obélisque dessiné (repère de hauteur)
@@ -329,7 +329,17 @@ export type SommeilIllus =
   | { kind: "parfum"; src: string; top: number; cartes: number; avec: number; sans: number } // rose, paires de cartes, puis 97 % et 86 %
   | { kind: "hypno"; top: number; at: number; dur: number; debut: number }; // courbe de la nuit, sommeil profond en début de nuit
 
-export type AnyIllus = SommeilIllus | MetroIllus | RubiconIllus | MemoireIllus | RueIllus | JupiterIllus | TerreIllus | MuseeIllus | ChantierIllus | AntiqueIllus | Illus | PhotoIllus | ExplainIllus | ObjetIllus | CarteIllus | LumiereIllus | CielIllus;
+// « J'accuse… ! » (src/reel/accuse-illus.tsx).
+export type AccuseIllus =
+  | { kind: "coupure"; src: string; ratio: number; x: number; top: number; largeur: number; tourne: number; at: number } // morceau d'image posé de travers
+  | { kind: "recolle"; src: string; ratio: number; x: number; top: number; hauteur: number; at: number; loupe: number } // lettre déchirée qui se recolle, puis loupe sur l'écriture
+  | { kind: "bagne"; top: number; hauteur: number; at: number; dur: number } // de la France à l'île du Diable
+  | { kind: "juges"; top: number; entree: number; at: number; every: number } // sept officiers lèvent le même carton
+  | { kind: "manchette"; src: string; top: number; barre: number; at: number } // titre barré, puis « J'accuse » se pose
+  | { kind: "rotative"; src: string; top: number; at: number; dur: number; vente: number } // journaux imprimés, empilés, puis vendus
+  | { kind: "fracture"; src: string; top: number; hauteur: number; at: number; exil: number; coupe: number }; // prison, exil à Londres, France fendue
+
+export type AnyIllus = AccuseIllus | SommeilIllus | MetroIllus | RubiconIllus | MemoireIllus | RueIllus | JupiterIllus | TerreIllus | MuseeIllus | ChantierIllus | AntiqueIllus | Illus | PhotoIllus | ExplainIllus | ObjetIllus | CarteIllus | LumiereIllus | CielIllus;
 
 // Apparitions, au choix par scène pour éviter la répétition.
 export type TitleIn = "letters" | "stamp" | "type" | "wipe";

@@ -13,6 +13,7 @@ import { edisonAmpoule } from "./episodes/edison-ampoule";
 import { hubbleGalaxies } from "./episodes/hubble-galaxies";
 import { wegenerContinents } from "./episodes/wegener-continents";
 import { metroLondres } from "./episodes/metro-londres";
+import { jAccuse } from "./episodes/j-accuse";
 import { rubiconCesar } from "./episodes/rubicon-cesar";
 import { sommeilSouvenirs } from "./episodes/sommeil-souvenirs";
 import { goldenGate } from "./episodes/golden-gate";
@@ -25,7 +26,7 @@ import { Episode } from "./reel/types";
 
 // Un épisode = une composition 1080×1920 à 30 i/s. Pour en ajouter un,
 // créer src/episodes/<slug>.ts et l'ajouter à cette liste.
-const EPISODES: Episode[] = [eiffel, leverDeTerre, treveNoel1914, noel25Decembre, radiumCurie, cinematographeLumiere, beagleDarwin, samoaJourSaute, edisonAmpoule, hubbleGalaxies, janvierJanus, toutankhamonSarcophage, jocondeRetour, goldenGate, wegenerContinents, galileeJupiter, palaisMemoire, premierePhotoHumain, metroLondres, rubiconCesar, sommeilSouvenirs];
+const EPISODES: Episode[] = [eiffel, leverDeTerre, treveNoel1914, noel25Decembre, radiumCurie, cinematographeLumiere, beagleDarwin, samoaJourSaute, edisonAmpoule, hubbleGalaxies, janvierJanus, toutankhamonSarcophage, jocondeRetour, goldenGate, wegenerContinents, galileeJupiter, palaisMemoire, premierePhotoHumain, metroLondres, rubiconCesar, sommeilSouvenirs, jAccuse];
 
 export const RemotionRoot: React.FC = () => {
   return (
